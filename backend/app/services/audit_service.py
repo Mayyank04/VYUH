@@ -1,7 +1,9 @@
 """Security audit logging service."""
 
+import json
 import logging
 import uuid
+from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -16,17 +18,19 @@ async def record_audit_event(
     outcome: str,
     actor_id: uuid.UUID | None = None,
     target_id: str | None = None,
-    details: str | None = None,
+    details: dict[str, Any] | str | None = None,
     ip_address: str | None = None,
     user_agent: str | None = None,
 ) -> AuditLog:
     """Records an immutable security audit event both to the database and structured logger."""
+    details_str = json.dumps(details) if isinstance(details, dict) else details
+
     entry = AuditLog(
         actor_id=actor_id,
         event_type=event_type,
         target_id=target_id,
         outcome=outcome,
-        details=details,
+        details=details_str,
         ip_address=ip_address,
         user_agent=user_agent,
     )

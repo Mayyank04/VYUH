@@ -88,9 +88,9 @@ class GraphService:
                     entity = target_entity
 
             # Update observation metadata
-            if obs_time > entity.last_seen:
+            if obs_time > _ensure_utc(entity.last_seen):
                 entity.last_seen = obs_time
-            if obs_time < entity.first_seen:
+            if obs_time < _ensure_utc(entity.first_seen):
                 entity.first_seen = obs_time
             return entity
 
@@ -168,9 +168,9 @@ class GraphService:
         if evidence_id:
             entity.evidence_count += 1
 
-        if obs_time > entity.last_seen:
+        if obs_time > _ensure_utc(entity.last_seen):
             entity.last_seen = obs_time
-        if obs_time < entity.first_seen:
+        if obs_time < _ensure_utc(entity.first_seen):
             entity.first_seen = obs_time
 
         await db.flush()

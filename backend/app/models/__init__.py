@@ -1,10 +1,24 @@
 """Centralized model exports for Alembic and application queries."""
 
 from app.models.audit import AuditLog
+from app.models.campaign import (
+    Campaign,
+    CampaignCandidateExplanation,
+    CampaignDetectionRun,
+    CampaignEntityMembership,
+    CampaignIncidentMembership,
+)
 from app.models.enums import (
     AccountStatus,
+    CampaignDetectionSource,
+    CampaignEntityRole,
+    CampaignMembershipStatus,
+    CampaignMembershipType,
+    CampaignStatus,
     ConfidenceLevel,
     CustodyAction,
+    DetectionRunMode,
+    DetectionRunStatus,
     EntityStatus,
     EntityType,
     EntityVerificationStatus,
@@ -26,6 +40,7 @@ from app.models.enums import (
     RiskLevel,
     ScanType,
     ScanVerdict,
+    SignalSpecificity,
     UserRole,
 )
 from app.models.evidence import EvidenceCustodyEvent, EvidenceItem
@@ -50,8 +65,20 @@ from app.models.user import User
 __all__ = [
     "AccountStatus",
     "AuditLog",
+    "Campaign",
+    "CampaignCandidateExplanation",
+    "CampaignDetectionRun",
+    "CampaignDetectionSource",
+    "CampaignEntityMembership",
+    "CampaignEntityRole",
+    "CampaignIncidentMembership",
+    "CampaignMembershipStatus",
+    "CampaignMembershipType",
+    "CampaignStatus",
     "ConfidenceLevel",
     "CustodyAction",
+    "DetectionRunMode",
+    "DetectionRunStatus",
     "EntityMergeHistory",
     "EntityObservation",
     "EntityStatus",
@@ -89,6 +116,7 @@ __all__ = [
     "ScanIndicator",
     "ScanType",
     "ScanVerdict",
+    "SignalSpecificity",
     "User",
     "UserRole",
     "UserSession",

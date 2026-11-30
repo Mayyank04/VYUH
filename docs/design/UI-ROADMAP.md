@@ -93,9 +93,13 @@ flowchart LR
 
 ---
 
-### Phase 7: Campaign Detection (PENDING)
-- Cross-incident correlation and temporal attack timeline visualization.
-- Clustering algorithms identifying coordinated threat actor campaigns.
+### Phase 7: Campaign Detection (COMPLETE)
+- **Analyst Campaign Workstation (`/analyst/campaigns`):** Dedicated threat clustering interface featuring operational telemetry chips, multi-filter candidate queue, detailed dossier inspector, and interactive SVG cluster mini-graph.
+- **Deterministic Candidate Detection Engine:** Versioned (`v1.0.0`) rule-based clustering connecting incident reports sharing validated Tier 1 infrastructure (UPI IDs, suspicious domains, phone numbers, crypto wallets).
+- **False-Positive Resistance & Generic Infrastructure Policy:** Automated detection and disqualification of public email providers (`gmail.com`), URL shorteners (`bit.ly`), and cloud/CDN resolver IPs.
+- **Structured Candidate Explanations:** Real-time generation of plain-English explanations citing actual incident report IDs, observation provenance, and mandatory investigative limitation disclosures.
+- **Analyst Lifecycle Review & Split/Merge Workflows:** Validated state transitions (`candidate`, `under_review`, `confirmed`, `rejected`, `monitoring`, `archived`), transactional cluster splits, and merges with mandatory rationale and immutable audit logging.
+- **Relational Data Model & Alembic Migration (`6f8a0b2c4d6e`):** Tables `campaigns`, `campaign_incident_memberships`, `campaign_entity_memberships`, `campaign_candidate_explanations`, and `campaign_detection_runs`.
 
 ---
 

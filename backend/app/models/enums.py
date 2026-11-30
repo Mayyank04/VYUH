@@ -290,4 +290,74 @@ class RelationshipReviewState(StrEnum):
     DISMISSED = "dismissed"
 
 
+class CampaignStatus(StrEnum):
+    """Operational lifecycle status of a threat campaign cluster."""
+
+    CANDIDATE = "candidate"
+    UNDER_REVIEW = "under_review"
+    CONFIRMED = "confirmed"
+    REJECTED = "rejected"
+    MONITORING = "monitoring"
+    INACTIVE = "inactive"
+    ARCHIVED = "archived"
+
+
+class CampaignDetectionSource(StrEnum):
+    """Origin mechanism for campaign cluster formation."""
+
+    AUTOMATED_DETECTION = "automated_detection"
+    ANALYST_CREATED = "analyst_created"
+    RECONCILIATION = "reconciliation"
+
+
+class CampaignMembershipType(StrEnum):
+    """Provenance of membership assignment to a campaign."""
+
+    AUTOMATED_DETECTION = "automated_detection"
+    MANUAL_ANALYST = "manual_analyst"
+
+
+class CampaignMembershipStatus(StrEnum):
+    """State of an incident or entity membership in a campaign."""
+
+    ACTIVE = "active"
+    REMOVED = "removed"
+
+
+class CampaignEntityRole(StrEnum):
+    """Functional role of an entity within a campaign cluster."""
+
+    PRIMARY_IDENTIFIER = "primary_identifier"
+    SUPPORTING_INFRASTRUCTURE = "supporting_infrastructure"
+    TARGETED_BRAND = "targeted_brand"
+    COMMUNICATION_CHANNEL = "communication_channel"
+
+
+class SignalSpecificity(StrEnum):
+    """Diagnostic specificity level of a threat intelligence signal."""
+
+    HIGH = "high"
+    MODERATE = "moderate"
+    LOW = "low"
+    GENERIC_INFRASTRUCTURE = "generic_infrastructure"
+
+
+class DetectionRunStatus(StrEnum):
+    """Execution status of a campaign detection or reconciliation job."""
+
+    PENDING = "pending"
+    RUNNING = "running"
+    COMPLETED = "completed"
+    FAILED = "failed"
+
+
+class DetectionRunMode(StrEnum):
+    """Execution mode of a campaign detection job."""
+
+    FULL_RECONCILE = "full_reconcile"
+    INCREMENTAL = "incremental"
+    MANUAL_TRIGGER = "manual_trigger"
+
+
+
 

@@ -93,6 +93,12 @@ export function ApplicationShell({ children }: { children: React.ReactNode }) {
             icon: Share2,
             isImplemented: true,
           },
+          {
+            label: "Campaign Analysis",
+            path: "/analyst/campaigns",
+            icon: Workflow,
+            isImplemented: true,
+          },
         ]
       : [
           {
@@ -102,13 +108,6 @@ export function ApplicationShell({ children }: { children: React.ReactNode }) {
             isImplemented: true,
           },
         ]),
-    {
-      label: "Campaign Detection",
-      path: "#campaigns",
-      icon: Workflow,
-      isImplemented: false,
-      phaseBadge: "Phase 7",
-    },
     {
       label: "Response Desk",
       path: "#response",
