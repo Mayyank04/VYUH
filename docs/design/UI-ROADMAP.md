@@ -60,9 +60,15 @@ flowchart LR
 
 ---
 
-### Phase 4: Incident Reporting & Indicator Extraction (PENDING)
-- Accessible incident reporting workflow for citizens and organizations.
-- Automated forensic indicator extraction from text, email headers, and file uploads.
+### Phase 4: Incident Reporting, Structured Fraud Intake & Analyst Triage (COMPLETE & OPERATIONAL)
+- **Structured Fraud Reporting Form (`/reports`):** 4-step progressive disclosure intake desk with supportive, victim-neutral language, active threat indicator, financial loss assessment, and privacy pledge.
+- **Data Minimization & Sanitization:** Automated scrubbing of payment card PANs (`[REDACTED-CARD-*XXXX]`) and Indian Aadhaar identifiers (`[REDACTED-AADHAAR-*XXXX]`), zero storage of PINs/CVVs/passwords.
+- **Static Indicator Extraction & Defanging:** Extraction of URLs, domains, IPv4, IPv6, email addresses, and phone numbers with provenance tracking (`source_field`, `context_snippet`, `confidence`) and zero outbound network probing.
+- **Reference ID & Deterministic Synopsis:** Collision-checked human-friendly IDs (`VYUH-YYYY-XXXXXX`) and deterministic incident summaries without black-box LLM dependencies.
+- **Status Lifecycle Workflow & State Machine:** Strictly enforced transitions (`SUBMITTED -> TRIAGE -> UNDER_REVIEW -> NEEDS_INFORMATION -> ESCALATED -> RESOLVED -> CLOSED`) with audit trail logging.
+- **Analyst Triage Queue (`/analyst/reports`):** Operational triage table with status, priority, category, active threat, and indicator count filters plus search.
+- **Analyst Investigation Workstation (`/analyst/reports/[id]`):** Dossier view, defanged observables, duplicate candidate detection, lifecycle transition governance, priority overrides, assignment claims, and private internal notes.
+- **Database Models & Alembic Migration (`3c5d7e9f1a2b`):** Tables `incident_reports`, `incident_report_indicators`, `incident_report_timeline`, `incident_report_notes`, and `incident_report_assignments`.
 
 ---
 

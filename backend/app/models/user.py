@@ -11,6 +11,7 @@ from app.db.base import Base
 from app.models.enums import AccountStatus, UserRole
 
 if TYPE_CHECKING:
+    from app.models.incident import IncidentReport
     from app.models.organization import OrganizationMembership
     from app.models.scan import Scan
     from app.models.session import UserSession
@@ -56,6 +57,12 @@ class User(Base):
     )
     scans: Mapped[list["Scan"]] = relationship(
         "Scan", back_populates="user"
+    )
+    reported_incidents: Mapped[list["IncidentReport"]] = relationship(
+        "IncidentReport", foreign_keys="IncidentReport.reporter_user_id", back_populates="reporter"
+    )
+    assigned_incidents: Mapped[list["IncidentReport"]] = relationship(
+        "IncidentReport", foreign_keys="IncidentReport.assigned_analyst_id", back_populates="assigned_analyst"
     )
 
     def is_active(self) -> bool:

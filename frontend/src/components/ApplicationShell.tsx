@@ -19,6 +19,7 @@ import {
   Share2,
   Workflow,
   Radio,
+  ShieldAlert,
 } from "lucide-react";
 
 interface NavItem {
@@ -68,11 +69,20 @@ export function ApplicationShell({ children }: { children: React.ReactNode }) {
     },
     {
       label: "Incident Reporting Desk",
-      path: "#incidents",
+      path: "/reports",
       icon: FileSpreadsheet,
-      isImplemented: false,
-      phaseBadge: "Phase 4",
+      isImplemented: true,
     },
+    ...(user?.role === "analyst" || user?.role === "administrator"
+      ? [
+          {
+            label: "Analyst Triage Queue",
+            path: "/analyst/reports",
+            icon: ShieldAlert,
+            isImplemented: true,
+          },
+        ]
+      : []),
     {
       label: "Evidence Vault",
       path: "#vault",
