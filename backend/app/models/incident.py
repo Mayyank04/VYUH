@@ -11,6 +11,7 @@ from app.db.base import Base
 from app.models.enums import IncidentCategory, IncidentChannel, IncidentPriority, IncidentStatus, ReportNoteType
 
 if TYPE_CHECKING:
+    from app.models.evidence import EvidenceItem
     from app.models.user import User
 
 
@@ -122,6 +123,12 @@ class IncidentReport(Base):
         back_populates="report",
         cascade="all, delete-orphan",
         order_by="desc(IncidentReportAssignment.assigned_at)",
+    )
+    evidence_items: Mapped[list["EvidenceItem"]] = relationship(
+        "EvidenceItem",
+        back_populates="incident",
+        cascade="all, delete-orphan",
+        order_by="desc(EvidenceItem.created_at)",
     )
 
 

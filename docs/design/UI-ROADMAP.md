@@ -1,21 +1,21 @@
 # VYUH — UI Roadmap & Evolution Plan
 
 **Date:** 2026-11-30  
-**Status:** Phase 3 Complete | Phase 2 Complete | Phase 1 Complete | Phases 4–12 Scheduled  
+**Status:** Phase 5 Complete | Phase 4 Complete | Phase 3 Complete | Phase 2 Complete | Phase 1 Complete | Phases 6–12 Scheduled  
 **Platform:** VYUH (Unified Digital Threat Intelligence & Protection Platform)  
 
 ---
 
 ## 1. Authoritative 12-Phase Roadmap Overview
 
-This roadmap defines the visual, experiential, and architectural evolution of the VYUH platform across its 12 engineering phases. **Phase 3 is complete and operational.** Phases 4 through 12 are scheduled sequentially.
+This roadmap defines the visual, experiential, and architectural evolution of the VYUH platform across its 12 engineering phases. **Phase 5 is complete and operational.** Phases 6 through 12 are scheduled sequentially.
 
 ```mermaid
 flowchart LR
     P1["Phase 1: Architecture & Setup (DONE)"] --> P2["Phase 2: Database, Auth, RBAC & Shell (DONE)"]
     P2 --> P3["Phase 3: Threat Scanner (DONE)"]
-    P3 --> P4["Phase 4: Incident Reporting & Extraction"]
-    P4 --> P5["Phase 5: Evidence Vault"]
+    P3 --> P4["Phase 4: Incident Reporting & Extraction (DONE)"]
+    P4 --> P5["Phase 5: Evidence Vault & Custody (DONE)"]
     P5 --> P6["Phase 6: ThreatGraph"]
     P6 --> P7["Phase 7: Campaign Detection"]
     P7 --> P8["Phase 8: Risk Engine"]
@@ -72,9 +72,15 @@ flowchart LR
 
 ---
 
-### Phase 5: Evidence Vault (PENDING)
-- Cryptographic evidence integrity ledger (immutable SHA-256 chain of custody).
-- Artifact download, integrity re-verification, and tamper detection markers.
+### Phase 5: Evidence Vault & Forensic Chain of Custody (COMPLETE & OPERATIONAL)
+- **Forensic Ingestion Pipeline:** Whitelist validation (`.png`, `.jpg`, `.jpeg`, `.webp`, `.pdf`, `.txt`, `.csv`, `.eml`), magic byte signature verification, SVG prohibition (Stored XSS mitigation), active malware executable rejection (PE, ELF, Mach-O).
+- **AES-256-GCM Storage at Rest:** Private partitioned filesystem storage under authenticated AES-256-GCM encryption with 12-byte random nonces and atomic `.tmp` writes with `0o600` POSIX permissions.
+- **Cryptographic Chain of Custody:** Hash-linked append-only ledger (`evidence_custody_events`) linking event $N$ to the canonical SHA-256 digest of event $N-1$ with unbroken sequential verification engine.
+- **Integrity Verification Engine:** Live byte-level SHA-256 verification against encrypted disk artifacts, detecting tamper events, disk corruption, or missing artifacts.
+- **Citizen Evidence Experience:** Integrated evidence dropzone on report detail views (`/reports/[id]`), allowed formats banner, safe in-browser previews, secure downloads, and GDPR/DPDP-aligned deletion requests.
+- **Analyst Investigation Station:** Evidence workspace on analyst reports (`/analyst/reports/[id]`), integrity verification triggers, custody ledger modal with sequential milestones, metadata editing with mandatory audit rationale, and flagging controls.
+- **Global Analyst Evidence Inventory (`/analyst/evidence`):** Centralized forensic dashboard with telemetry metric cards, multi-faceted filtering, and forensic wipe capabilities.
+- **Database Models & Alembic Migration (`4d6e8f0a2b3c`):** Tables `evidence_items` and `evidence_custody_events`.
 
 ---
 

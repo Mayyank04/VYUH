@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { ApplicationShell } from "@/components/ApplicationShell";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
+import { AnalystEvidenceSection } from "@/components/evidence/AnalystEvidenceSection";
 import { useAuth } from "@/context/AuthContext";
 import {
   addAnalystNote,
@@ -537,6 +538,9 @@ export default function AnalystReportDetailPage() {
                     </div>
                   )}
                 </div>
+
+                {/* Secure Evidence Vault & Custody Ledger */}
+                <AnalystEvidenceSection reportId={report.id} />
 
                 {/* Candidate Duplicates Panel */}
                 <div className="bg-vyuh-surface border border-vyuh-border rounded-lg overflow-hidden">

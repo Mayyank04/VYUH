@@ -81,15 +81,21 @@ export function ApplicationShell({ children }: { children: React.ReactNode }) {
             icon: ShieldAlert,
             isImplemented: true,
           },
+          {
+            label: "Global Evidence Vault",
+            path: "/analyst/evidence",
+            icon: FileCheck2,
+            isImplemented: true,
+          },
         ]
-      : []),
-    {
-      label: "Evidence Vault",
-      path: "#vault",
-      icon: FileCheck2,
-      isImplemented: false,
-      phaseBadge: "Phase 5",
-    },
+      : [
+          {
+            label: "Evidence Vault",
+            path: "/reports",
+            icon: FileCheck2,
+            isImplemented: true,
+          },
+        ]),
     {
       label: "ThreatGraph Canvas",
       path: "#graph",
@@ -214,7 +220,7 @@ export function ApplicationShell({ children }: { children: React.ReactNode }) {
 
               return (
                 <Link
-                  key={item.path}
+                  key={item.label}
                   href={item.path}
                   className={`flex items-center space-x-2 px-2.5 py-1.5 rounded-sm text-xs font-mono transition-colors ${
                     isActive
@@ -285,7 +291,7 @@ export function ApplicationShell({ children }: { children: React.ReactNode }) {
 
                   return (
                     <Link
-                      key={item.path}
+                      key={item.label}
                       href={item.path}
                       onClick={() => setMobileMenuOpen(false)}
                       className={`flex items-center space-x-2 px-2.5 py-2 rounded-sm text-xs font-mono ${

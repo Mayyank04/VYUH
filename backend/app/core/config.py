@@ -52,5 +52,25 @@ class Settings(BaseSettings):
     RATE_LIMIT_PER_MINUTE: int = 120
     AUTH_RATE_LIMIT_PER_MINUTE: int = 15
 
+    # Evidence Vault Settings (Phase 5)
+    EVIDENCE_STORAGE_PATH: str = Field(
+        default="data/evidence", description="Base private directory for encrypted evidence vault"
+    )
+    EVIDENCE_ENCRYPTION_KEY: str = Field(
+        default="", description="Base64 32-byte key for AES-256-GCM encryption at rest"
+    )
+    EVIDENCE_MAX_FILE_SIZE_BYTES: int = Field(
+        default=10 * 1024 * 1024, description="Max single file size: 10 MB"
+    )
+    EVIDENCE_MAX_BATCH_FILES: int = Field(
+        default=5, description="Max files per upload batch"
+    )
+    EVIDENCE_MAX_PER_INCIDENT: int = Field(
+        default=25, description="Max evidence items per incident report"
+    )
+    EVIDENCE_MAX_STORAGE_PER_USER_BYTES: int = Field(
+        default=100 * 1024 * 1024, description="Max storage quota per citizen user: 100 MB"
+    )
+
 
 settings = Settings()

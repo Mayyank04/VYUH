@@ -2,9 +2,9 @@
 
 > **"See the threat. Connect the evidence. Protect the next victim."**
 
-[![Status: Phase 4 Operational](https://img.shields.io/badge/Status-Phase%204%20Operational-0ea5e9?style=flat-square)](./docs/development/PHASE-4-REPORT.md)
+[![Status: Phase 5 Operational](https://img.shields.io/badge/Status-Phase%205%20Operational-0ea5e9?style=flat-square)](./docs/development/PHASE-5-REPORT.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=flat-square)](./LICENSE)
-[![Security: OWASP ASVS Aligned](https://img.shields.io/badge/Security-ASVS%20Aligned-f97316?style=flat-square)](./docs/security/PHASE-4-SECURITY-REVIEW.md)
+[![Security: OWASP ASVS Aligned](https://img.shields.io/badge/Security-ASVS%20Aligned-f97316?style=flat-square)](./docs/security/PHASE-5-SECURITY-REVIEW.md)
 [![Design Standard: Global Human-Quality](https://img.shields.io/badge/Design%20Standard-Antigravity%20Global-8b5cf6?style=flat-square)](./DESIGN.md)
 
 ---
@@ -48,6 +48,13 @@ VYUH is an open-source, local-first cybersecurity command-center and threat inte
 │   │   ├── INDICATOR-PROVENANCE.md           # Static extraction provenance & defanging
 │   │   ├── REPORT-PRIVACY.md                 # Secret scrubbing & private analyst notes
 │   │   └── ANALYST-TRIAGE.md                 # Triage queue operations & workstation
+│   ├── evidence/
+│   │   ├── EVIDENCE-VAULT-ARCHITECTURE.md    # Evidence vault system & ingestion gates
+│   │   ├── EVIDENCE-STORAGE.md               # Local AES-256-GCM storage abstraction
+│   │   ├── EVIDENCE-SECURITY.md              # Active malware & stored XSS prevention
+│   │   ├── EVIDENCE-CHAIN-OF-CUSTODY.md      # Hash-linked append-only forensic ledger
+│   │   ├── EVIDENCE-PRIVACY-RETENTION.md     # Citizen deletion requests & governance
+│   │   └── EVIDENCE-API.md                   # Citizen & analyst evidence API reference
 │   ├── design/
 │   │   ├── VYUH-DESIGN-AUDIT.md              # Route inventory & design audit
 │   │   ├── DESIGN-DECISIONS.md               # Architectural design rationale
@@ -55,12 +62,14 @@ VYUH is an open-source, local-first cybersecurity command-center and threat inte
 │   ├── security/
 │   │   ├── PHASE-2-SECURITY-REVIEW.md        # Authentication & RBAC security review
 │   │   ├── PHASE-3-SECURITY-REVIEW.md        # Scanner threat model & ReDoS/SSRF review
-│   │   └── PHASE-4-SECURITY-REVIEW.md        # Incident intake & triage security review
+│   │   ├── PHASE-4-SECURITY-REVIEW.md        # Incident intake & triage security review
+│   │   └── PHASE-5-SECURITY-REVIEW.md        # Evidence vault & custody security review
 │   └── development/
 │       ├── LOCAL-SETUP.md                    # Local development runbook
 │       ├── PHASE-2-REPORT.md                 # Phase 2 delivery report
 │       ├── PHASE-3-REPORT.md                 # Phase 3 master delivery report
-│       └── PHASE-4-REPORT.md                 # Phase 4 master delivery report
+│       ├── PHASE-4-REPORT.md                 # Phase 4 master delivery report
+│       └── PHASE-5-REPORT.md                 # Phase 5 master delivery report
 ├── frontend/                                 # Next.js 15, React 19, TypeScript, Tailwind, Vitest
 └── backend/                                  # Python 3.12, FastAPI, SQLAlchemy 2.0, Alembic, Pytest
 ```
@@ -73,7 +82,7 @@ VYUH is an open-source, local-first cybersecurity command-center and threat inte
 2. **Phase 2 — Database, Authentication, RBAC, Dashboard Shell & Navigation** *(Complete)*
 3. **Phase 3 — Threat Scanner** *(Operational & Verified)*
 4. **Phase 4 — Incident Reporting, Structured Fraud Intake & Analyst Triage** *(Operational & Verified)*
-5. **Phase 5 — Evidence Vault** *(Pending)*
+5. **Phase 5 — Evidence Vault & Forensic Chain of Custody** *(Operational & Verified)*
 6. **Phase 6 — ThreatGraph** *(Pending)*
 7. **Phase 7 — Campaign Detection** *(Pending)*
 8. **Phase 8 — Risk Engine** *(Pending)*

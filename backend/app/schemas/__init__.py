@@ -8,6 +8,19 @@ from app.schemas.auth import (
     UpdateProfileRequest,
     UserResponse,
 )
+from app.schemas.evidence import (
+    CustodyChainVerificationResponse,
+    EvidenceCustodyEventResponse,
+    EvidenceDeletionExecuteRequest,
+    EvidenceDeletionRequestPayload,
+    EvidenceFlagRequest,
+    EvidenceItemDetailResponse,
+    EvidenceItemResponse,
+    EvidenceListResponse,
+    EvidenceMetadataUpdateRequest,
+    EvidenceUploadMetadata,
+    EvidenceVerificationResultResponse,
+)
 from app.schemas.incident import (
     DuplicateCandidateResponse,
     IncidentAssignRequest,
@@ -37,7 +50,18 @@ from app.schemas.scanner import (
 __all__ = [
     "AuthSuccessResponse",
     "CombinedScanRequest",
+    "CustodyChainVerificationResponse",
     "DuplicateCandidateResponse",
+    "EvidenceCustodyEventResponse",
+    "EvidenceDeletionExecuteRequest",
+    "EvidenceDeletionRequestPayload",
+    "EvidenceFlagRequest",
+    "EvidenceItemDetailResponse",
+    "EvidenceItemResponse",
+    "EvidenceListResponse",
+    "EvidenceMetadataUpdateRequest",
+    "EvidenceUploadMetadata",
+    "EvidenceVerificationResultResponse",
     "FindingResponse",
     "IncidentAssignRequest",
     "IncidentIndicatorResponse",

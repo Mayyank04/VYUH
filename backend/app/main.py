@@ -8,8 +8,10 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.base import BaseHTTPMiddleware
 
+from app.api.v1.analyst_evidence import router as analyst_evidence_router
 from app.api.v1.analyst_incidents import router as analyst_incidents_router
 from app.api.v1.auth import router as auth_router
+from app.api.v1.evidence import router as evidence_router
 from app.api.v1.incidents import router as incidents_router
 from app.api.v1.scanner import router as scanner_router
 from app.api.v1.users import router as users_router
@@ -54,6 +56,8 @@ app.include_router(users_router, prefix="/api/v1")
 app.include_router(scanner_router, prefix="/api/v1")
 app.include_router(incidents_router, prefix="/api/v1")
 app.include_router(analyst_incidents_router, prefix="/api/v1")
+app.include_router(evidence_router, prefix="/api/v1")
+app.include_router(analyst_evidence_router, prefix="/api/v1")
 
 
 @app.get("/api/v1/health", tags=["System"])

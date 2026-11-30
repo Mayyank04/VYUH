@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { ApplicationShell } from "@/components/ApplicationShell";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
+import { CitizenEvidenceSection } from "@/components/evidence/CitizenEvidenceSection";
 import { fetchMyReportDetail } from "@/lib/incidentApi";
 import { IncidentPriority, IncidentReportDetail, IncidentStatus } from "@/types/incident";
 import {
@@ -243,6 +244,9 @@ export default function CitizenReportDetailPage() {
                   </div>
                 )}
               </div>
+
+              {/* Secure Evidence Vault */}
+              <CitizenEvidenceSection reportId={report.id} />
 
               {/* Lifecycle Timeline */}
               <div className="border border-vyuh-border-hairline bg-vyuh-elevated rounded-sm p-5 space-y-3">

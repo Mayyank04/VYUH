@@ -153,3 +153,62 @@ class ReportNoteType(StrEnum):
     RESOLUTION_SUMMARY = "resolution_summary"
 
 
+class EvidenceCategory(StrEnum):
+    """Forensic categories for incident evidence artifacts."""
+
+    SCREENSHOT = "screenshot"
+    MESSAGE = "message"
+    EMAIL = "email"
+    WEBSITE_CAPTURE = "website_capture"
+    PAYMENT_PROOF = "payment_proof"
+    CALL_RECORD = "call_record"
+    DOCUMENT = "document"
+    SOCIAL_MEDIA = "social_media"
+    OTHER = "other"
+
+
+class EvidenceStatus(StrEnum):
+    """Lifecycle preservation states for evidence records."""
+
+    UPLOADING = "uploading"
+    PRESERVED = "preserved"
+    AVAILABLE = "available"
+    FLAGGED = "flagged"
+    INTEGRITY_MISMATCH = "integrity_mismatch"
+    MISSING = "missing"
+    DELETION_REQUESTED = "deletion_requested"
+    RETENTION_REVIEW = "retention_review"
+    DELETED = "deleted"
+
+
+class IntegrityStatus(StrEnum):
+    """Cryptographic integrity verification state of evidence file."""
+
+    UNVERIFIED = "unverified"
+    VERIFIED = "verified"
+    INTEGRITY_MISMATCH = "integrity_mismatch"
+    MISSING = "missing"
+    ERROR = "error"
+
+
+class CustodyAction(StrEnum):
+    """Structured chain of custody audit actions."""
+
+    UPLOADED = "uploaded"
+    ATTACHED_TO_INCIDENT = "attached_to_incident"
+    METADATA_UPDATED = "metadata_updated"
+    PREVIEW_REQUESTED = "preview_requested"
+    DOWNLOADED = "downloaded"
+    VERIFICATION_INITIATED = "verification_initiated"
+    VERIFICATION_COMPLETED = "verification_completed"
+    INTEGRITY_MISMATCH_DETECTED = "integrity_mismatch_detected"
+    FLAGGED = "flagged"
+    UNFLAGGED = "unflagged"
+    ACCESS_DENIED = "access_denied"
+    DELETION_REQUESTED = "deletion_requested"
+    DELETION_APPROVED = "deletion_approved"
+    DELETED = "deleted"
+    RETENTION_EXTENDED = "retention_extended"
+
+
+

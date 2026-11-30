@@ -4,11 +4,15 @@ from app.models.audit import AuditLog
 from app.models.enums import (
     AccountStatus,
     ConfidenceLevel,
+    CustodyAction,
+    EvidenceCategory,
+    EvidenceStatus,
     IncidentCategory,
     IncidentChannel,
     IncidentPriority,
     IncidentStatus,
     IndicatorType,
+    IntegrityStatus,
     OrganizationRole,
     OrganizationStatus,
     ReportNoteType,
@@ -17,6 +21,7 @@ from app.models.enums import (
     ScanVerdict,
     UserRole,
 )
+from app.models.evidence import EvidenceCustodyEvent, EvidenceItem
 from app.models.incident import (
     IncidentReport,
     IncidentReportAssignment,
@@ -33,6 +38,11 @@ __all__ = [
     "AccountStatus",
     "AuditLog",
     "ConfidenceLevel",
+    "CustodyAction",
+    "EvidenceCategory",
+    "EvidenceCustodyEvent",
+    "EvidenceItem",
+    "EvidenceStatus",
     "IncidentCategory",
     "IncidentChannel",
     "IncidentPriority",
@@ -43,6 +53,7 @@ __all__ = [
     "IncidentReportTimelineEvent",
     "IncidentStatus",
     "IndicatorType",
+    "IntegrityStatus",
     "Organization",
     "OrganizationMembership",
     "OrganizationRole",

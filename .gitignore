@@ -56,11 +56,14 @@ wheels/
 *.key
 *.cert
 
-# Database
+# Database & Storage
 *.sqlite
 *.sqlite3
 *.db
 postgres-data/
+data/
+backend/data/
+*.enc
 
 # OS & Editor
 .DS_Store
