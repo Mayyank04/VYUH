@@ -2,114 +2,97 @@
 
 > **"See the threat. Connect the evidence. Protect the next victim."**
 
-[![Status: Phase 1 Operational](https://img.shields.io/badge/Status-Phase%201%20Operational-0ea5e9?style=flat-square)](./docs/design/UI-ROADMAP.md)
+[![Status: Phase 2 Operational](https://img.shields.io/badge/Status-Phase%202%20Operational-0ea5e9?style=flat-square)](./docs/development/PHASE-2-REPORT.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=flat-square)](./LICENSE)
+[![Security: OWASP ASVS Aligned](https://img.shields.io/badge/Security-ASVS%20Aligned-f97316?style=flat-square)](./docs/security/PHASE-2-SECURITY-REVIEW.md)
 [![Design Standard: Global Human-Quality](https://img.shields.io/badge/Design%20Standard-Antigravity%20Global-8b5cf6?style=flat-square)](./DESIGN.md)
 
 ---
 
 ## 1. Executive Overview
 
-VYUH is an open-source, local-first cybersecurity command-center and threat intelligence platform designed for security engineers, threat analysts, and digital forensics investigators. It replaces generic AI-generated dashboard patterns with an authentic, high-density, evidence-first investigation environment.
+VYUH is an open-source, local-first cybersecurity command-center and threat intelligence platform designed for citizens, security analysts, and enterprise investigators. It replaces generic AI-generated templates with an authentic, high-density, evidence-first investigation environment.
 
-### Core Platform Pillars:
-- **Evidence-First Provenance:** Every threat score, correlation, and attribution is cryptographically verifiable (SHA-256 / SHA-3) and logged in an immutable chain of custody.
-- **Deep Maritime Command-Center Aesthetic:** Purposefully designed on a `#080c14` maritime navy canvas with strict WCAG 2.1 AA text contrast (> 7:1) and crisp hairline borders (`#1f2d42`). No purple orbs, no glassmorphism, no fake metrics.
-- **Explainable Machine Learning:** Threat classifications disclose underlying feature attributions rather than opaque probability scores.
-- **Local-First & Zero-Telemetry:** Runs completely on your local workstation or private cloud without unprompted outbound data leakage.
+### Core Architectural Pillars:
+- **Hardened Authentication & Sessions:** Argon2id password hashing, 256-bit server-side session tokens, HttpOnly/SameSite cookies, CSRF protection, and in-memory rate limiting.
+- **Centralized RBAC Governance:** Explicit authorization policies (`Citizen`, `Analyst`, `Administrator`). Citizens cannot self-elevate to privileged roles.
+- **Deep Maritime Command-Center Aesthetic:** Grounded on a `#080c14` maritime navy foundation with strict WCAG 2.1 AA text contrast (> 7:1) and crisp hairline borders (`#1f2d42`). Zero purple orbs, zero glassmorphism, zero fake metrics.
+- **Local-First & Zero-Telemetry:** Runs completely on your local workstation without unprompted outbound data leakage or tracking pixels.
 
 ---
 
-## 2. Architecture & Tech Stack
+## 2. Platform Architecture & Documentation
 
 ```
 /Users/mayankgautam/Desktop/cyber/
-├── DESIGN.md                  # Comprehensive Design System Specification
+├── DESIGN.md                                 # Authoritative Design System Specification
 ├── docs/
 │   ├── architecture/
-│   │   └── ARCHITECTURE.md    # System topology, API contracts & security boundaries
-│   └── design/
-│       ├── VYUH-DESIGN-AUDIT.md # Baseline route inventory & audit scorecards
-│       ├── DESIGN-DECISIONS.md  # Architectural design rationale
-│       └── UI-ROADMAP.md        # 12-phase development roadmap
-├── frontend/                  # Next.js 15, React 19, TypeScript, Tailwind, Vitest
-└── backend/                   # Python 3.12, FastAPI, Pydantic, Pytest, Ruff
+│   │   ├── ARCHITECTURE.md                   # System topology & service boundaries
+│   │   ├── DATABASE.md                       # PostgreSQL/SQLite schema & Alembic models
+│   │   ├── AUTHENTICATION.md                 # Argon2id, session tokens, and cookie lifecycle
+│   │   └── AUTHORIZATION.md                  # Centralized RBAC policies & dependencies
+│   ├── design/
+│   │   ├── VYUH-DESIGN-AUDIT.md              # Route inventory & design audit
+│   │   ├── DESIGN-DECISIONS.md               # Architectural design rationale
+│   │   └── UI-ROADMAP.md                     # Authoritative 12-phase development roadmap
+│   ├── security/
+│   │   └── PHASE-2-SECURITY-REVIEW.md        # OWASP ASVS aligned security review
+│   └── development/
+│       ├── LOCAL-SETUP.md                    # Local development runbook
+│       └── PHASE-2-REPORT.md                 # Master delivery report
+├── frontend/                                 # Next.js 15, React 19, TypeScript, Tailwind, Vitest
+└── backend/                                  # Python 3.12, FastAPI, SQLAlchemy 2.0, Alembic, Pytest
 ```
-
-### Technology Matrix:
-| Layer | Technologies | Role |
-|-------|--------------|------|
-| **Frontend** | Next.js 15, React 19, TypeScript, Tailwind CSS, Lucide | High-density tactile command-center interface |
-| **Backend** | Python 3.12, FastAPI, Pydantic v2, Uvicorn | High-performance asynchronous REST & telemetry gateway |
-| **Persistence** | PostgreSQL 16 (Relational & JSONB), SQLite (Unit Tests) | Structured threat indicators & audit logging |
-| **Verification** | Vitest, Pytest, Ruff, TypeScript (`tsc --noEmit`) | Deterministic quality assurance & CI checks |
-| **Orchestration**| Docker & Docker Compose | Containerized local multi-service development |
 
 ---
 
-## 3. Local Development Quickstart
+## 3. Authoritative 12-Phase Roadmap
 
-### Prerequisites:
-- **Node.js:** v20+ (Verified on v24.15.0)
-- **Python:** 3.12+ (Verified on 3.12.4)
-- **Docker:** (Optional for containerized PostgreSQL)
+1. **Phase 1 — Repository, Architecture, Design System & Setup** *(Complete)*
+2. **Phase 2 — Database, Authentication, RBAC, Dashboard Shell & Navigation** *(Operational)*
+3. **Phase 3 — Threat Scanner** *(Pending)*
+4. **Phase 4 — Incident Reporting & Indicator Extraction** *(Pending)*
+5. **Phase 5 — Evidence Vault** *(Pending)*
+6. **Phase 6 — ThreatGraph** *(Pending)*
+7. **Phase 7 — Campaign Detection** *(Pending)*
+8. **Phase 8 — Risk Engine** *(Pending)*
+9. **Phase 9 — External Intelligence Integrations** *(Pending)*
+10. **Phase 10 — Response Desk** *(Pending)*
+11. **Phase 11 — Security Hardening & Research Evaluation** *(Pending)*
+12. **Phase 12 — Competition Demonstration, Documentation & Release** *(Pending)*
 
-### 3.1 Backend Setup & Execution
+---
+
+## 4. Local Development Quickstart
+
+Detailed step-by-step instructions are available in [docs/development/LOCAL-SETUP.md](./docs/development/LOCAL-SETUP.md).
+
+### Quick Commands:
 ```bash
-# Navigate to backend directory
+# 1. Backend setup & migrations
 cd backend
-
-# Create and activate virtual environment
-python3.12 -m venv .venv
-source .venv/bin/activate
-
-# Install dependencies
+python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-
-# Run linting and unit tests
-ruff check .
+DATABASE_URL="sqlite+aiosqlite:///vyuh_dev.db" alembic upgrade head
 pytest
 
-# Start development server on port 8000
+# 2. Start backend server (Port 8000)
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-```
-- API Health Check: `http://localhost:8000/api/v1/health`
-- Telemetry Overview: `http://localhost:8000/api/v1/telemetry`
-- System Info: `http://localhost:8000/api/v1/system/info`
 
-### 3.2 Frontend Setup & Execution
-```bash
-# Navigate to frontend directory
-cd frontend
-
-# Install dependencies
+# 3. Frontend setup & tests
+cd ../frontend
 npm install
-
-# Run typecheck and tests
 npm run typecheck
 npm run test
+npm run build
 
-# Start Next.js development server on port 3000
+# 4. Start frontend server (Port 3000)
 npm run dev
 ```
-- Open `http://localhost:3000` to inspect the Phase 1 Command Center.
-
----
-
-## 4. Phase 1 Implementation Status
-
-- [x] Workspace inspected and baseline documented.
-- [x] Global design skills verified (`humanizer`, `taste-skill`, `awesome-design-md`, `ponytail`, `impeccable`).
-- [x] Global Antigravity instructions backed up and updated (`~/.gemini/AGENTS.md`).
-- [x] Isolated Git repository initialized (`/Users/mayankgautam/Desktop/cyber`).
-- [x] Authoritative design system established in root (`DESIGN.md`).
-- [x] Design audit, architectural decisions, and UI roadmap authored (`docs/design/`).
-- [x] FastAPI backend scaffolded with health, telemetry, and strict security headers.
-- [x] Next.js 15 frontend scaffolded with semantic Tailwind tokens and tactile command center.
-- [x] Vitest and Pytest test suites written and passing.
 
 ---
 
 ## 5. License & Attribution
 
-VYUH is distributed under the MIT License. Design system patterns are informed by analytical research of production systems cataloged in `awesome-design-md` (including Linear, ClickHouse, and Supabase).
+VYUH is distributed under the MIT License. Design patterns are informed by analytical research of production systems cataloged in `awesome-design-md`.

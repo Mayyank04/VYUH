@@ -1,53 +1,56 @@
 "use client";
 
 import React, { useState } from "react";
-import { CommandCenterHeader } from "@/components/CommandCenterHeader";
+import Link from "next/link";
+import { ApplicationShell } from "@/components/ApplicationShell";
 import { ServiceStatusPanel } from "@/components/ServiceStatusPanel";
 import { TelemetryBadge } from "@/components/TelemetryBadge";
+import { useAuth } from "@/context/AuthContext";
 import {
-  FileText,
   CheckCircle,
   ExternalLink,
   Layers,
   Clock,
   Terminal,
+  KeyRound,
+  Shield,
+  ArrowRight,
 } from "lucide-react";
 
 export default function Home() {
+  const { isAuthenticated, user } = useAuth();
   const [activeTab, setActiveTab] = useState<"readiness" | "routes" | "audit">("readiness");
 
   const routesInventory = [
-    { name: "Landing Overview", path: "/", phase: "Phase 1", status: "Operational" },
-    { name: "Authentication / Login", path: "/login", phase: "Phase 2", status: "Queued" },
-    { name: "Registration", path: "/register", phase: "Phase 2", status: "Queued" },
-    { name: "Threat Command Dashboard", path: "/dashboard", phase: "Phase 2", status: "Queued" },
-    { name: "Threat IOC Scanner", path: "/scanner", phase: "Phase 3", status: "Queued" },
-    { name: "Incident Reporting Desk", path: "/incidents/report", phase: "Phase 6", status: "Queued" },
-    { name: "Threat Intelligence Feeds", path: "/intelligence", phase: "Phase 3", status: "Queued" },
-    { name: "ThreatGraph Canvas", path: "/graph", phase: "Phase 5", status: "Queued" },
-    { name: "Evidence Cryptographic Vault", path: "/vault", phase: "Phase 4", status: "Queued" },
-    { name: "Campaign Correlation Tree", path: "/campaigns", phase: "Phase 7", status: "Queued" },
-    { name: "Incident Response Desk", path: "/response", phase: "Phase 8", status: "Queued" },
-    { name: "Analyst Triage Queue", path: "/queue", phase: "Phase 6", status: "Queued" },
-    { name: "Platform Settings & RBAC", path: "/settings", phase: "Phase 2", status: "Queued" },
-    { name: "Privacy & Audit Log Policy", path: "/privacy", phase: "Phase 11", status: "Queued" },
-    { name: "System Administration", path: "/admin", phase: "Phase 11", status: "Queued" },
+    { name: "Command Overview", path: "/", phase: "Phase 1 & 2", status: "Operational" },
+    { name: "Authentication / Login", path: "/login", phase: "Phase 2", status: "Operational" },
+    { name: "Citizen Registration", path: "/register", phase: "Phase 2", status: "Operational" },
+    { name: "Threat Command Dashboard", path: "/dashboard", phase: "Phase 2", status: "Operational" },
+    { name: "Platform Settings & RBAC", path: "/settings", phase: "Phase 2", status: "Operational" },
+    { name: "Privacy & Data Policy", path: "/privacy", phase: "Phase 2", status: "Operational" },
+    { name: "Threat IOC Scanner", path: "#scanner", phase: "Phase 3", status: "Queued" },
+    { name: "Incident Reporting Desk", path: "#incidents", phase: "Phase 4", status: "Queued" },
+    { name: "Evidence Vault", path: "#vault", phase: "Phase 5", status: "Queued" },
+    { name: "ThreatGraph Canvas", path: "#graph", phase: "Phase 6", status: "Queued" },
+    { name: "Campaign Detection", path: "#campaigns", phase: "Phase 7", status: "Queued" },
+    { name: "Risk Scoring Engine", path: "#risk", phase: "Phase 8", status: "Queued" },
+    { name: "External Intel Integrations", path: "#intel", phase: "Phase 9", status: "Queued" },
+    { name: "Incident Response Desk", path: "#response", phase: "Phase 10", status: "Queued" },
+    { name: "Security Hardening Audit", path: "#security", phase: "Phase 11", status: "Queued" },
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-vyuh-canvas text-vyuh-text-primary">
-      <CommandCenterHeader />
-
-      <main className="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto space-y-6">
+    <ApplicationShell>
+      <div className="space-y-6 max-w-6xl mx-auto">
         {/* Command Center Title Section */}
         <div className="border border-vyuh-border-hairline bg-vyuh-elevated rounded-sm p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center space-x-2">
-              <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-sm bg-vyuh-accent/15 border border-vyuh-accent/40 text-vyuh-accent">
-                PHASE 1 FOUNDATION
+              <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-sm bg-vyuh-evidence-verified-bg border border-vyuh-evidence-verified-border text-vyuh-evidence-verified">
+                PHASE 2 FOUNDATION OPERATIONAL
               </span>
               <span className="text-xs font-mono text-vyuh-text-muted">
-                BUILD 2026.11.30-STABLE
+                DATABASE &bull; AUTH &bull; RBAC &bull; SHELL
               </span>
             </div>
             <h1 className="text-lg sm:text-xl font-bold tracking-tight text-vyuh-text-primary">
@@ -59,16 +62,31 @@ export default function Home() {
           </div>
 
           <div className="flex items-center space-x-2">
-            <a
-              href="http://localhost:8000/api/v1/health"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-mono font-medium rounded-sm bg-vyuh-surface border border-vyuh-border-hairline hover:border-vyuh-border-strong hover:bg-vyuh-surface-hover transition-colors text-vyuh-text-primary"
-            >
-              <Terminal className="h-3.5 w-3.5 text-vyuh-accent" />
-              <span>API Health (/api/v1/health)</span>
-              <ExternalLink className="h-3 w-3 text-vyuh-text-muted" />
-            </a>
+            {isAuthenticated && user ? (
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-mono font-semibold rounded-sm bg-vyuh-accent text-vyuh-canvas hover:bg-vyuh-accent-hover transition-colors shadow-tactile"
+              >
+                <span>Enter Operator Dashboard</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            ) : (
+              <div className="flex items-center space-x-2">
+                <Link
+                  href="/login"
+                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-mono font-medium rounded-sm bg-vyuh-surface border border-vyuh-border-hairline hover:border-vyuh-border-strong text-vyuh-text-primary transition-colors"
+                >
+                  <KeyRound className="h-3.5 w-3.5 text-vyuh-accent" />
+                  <span>Authenticate</span>
+                </Link>
+                <Link
+                  href="/register"
+                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-mono font-semibold rounded-sm bg-vyuh-accent text-vyuh-canvas hover:bg-vyuh-accent-hover transition-colors shadow-tactile"
+                >
+                  <span>Register Citizen</span>
+                </Link>
+              </div>
+            )}
           </div>
         </div>
 
@@ -92,7 +110,7 @@ export default function Home() {
                 : "border-transparent text-vyuh-text-secondary hover:text-vyuh-text-primary"
             }`}
           >
-            15 Routes Inventory (15 Routes)
+            Platform Routes Inventory (15 Routes)
           </button>
           <button
             onClick={() => setActiveTab("audit")}
@@ -163,8 +181,8 @@ export default function Home() {
                   15 Target Platform Routes Audit Register
                 </h2>
               </div>
-              <span className="text-xs font-mono text-vyuh-text-secondary">
-                1 Operational | 14 Queued for Phase 2–12
+              <span className="text-xs font-mono text-vyuh-evidence-verified">
+                6 Operational | 9 Queued for Phases 3–12
               </span>
             </div>
 
@@ -174,13 +192,13 @@ export default function Home() {
                   <tr>
                     <th className="py-2.5 px-4">Route Name</th>
                     <th className="py-2.5 px-4">Path</th>
-                    <th className="py-2.5 px-4">Implementation Phase</th>
+                    <th className="py-2.5 px-4">Phase</th>
                     <th className="py-2.5 px-4 text-right">Status</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-vyuh-border-subtle">
                   {routesInventory.map((item) => (
-                    <tr key={item.path} className="hover:bg-vyuh-surface-hover/50">
+                    <tr key={item.name} className="hover:bg-vyuh-surface-hover/50">
                       <td className="py-2.5 px-4 font-semibold text-vyuh-text-primary">
                         {item.name}
                       </td>
@@ -255,17 +273,7 @@ export default function Home() {
             </div>
           </div>
         )}
-      </main>
-
-      {/* Footer */}
-      <footer className="border-t border-vyuh-border-hairline bg-vyuh-elevated px-4 py-2.5 text-xs font-mono text-vyuh-text-muted flex flex-col sm:flex-row items-center justify-between gap-2">
-        <div>VYUH Threat Intelligence Platform &bull; Phase 1 Architecture</div>
-        <div className="flex items-center space-x-4">
-          <span className="text-vyuh-text-secondary">Local-First Security</span>
-          <span>&bull;</span>
-          <span className="text-vyuh-evidence-verified">Zero External Telemetry</span>
-        </div>
-      </footer>
-    </div>
+      </div>
+    </ApplicationShell>
   );
 }

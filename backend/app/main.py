@@ -8,6 +8,8 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.base import BaseHTTPMiddleware
 
+from app.api.v1.auth import router as auth_router
+from app.api.v1.users import router as users_router
 from app.core.config import settings
 
 app = FastAPI(
@@ -39,9 +41,13 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.BACKEND_CORS_ORIGINS,
     allow_credentials=True,
-    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_methods=["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
     allow_headers=["*"],
 )
+
+# API Routers
+app.include_router(auth_router, prefix="/api/v1")
+app.include_router(users_router, prefix="/api/v1")
 
 
 @app.get("/api/v1/health", tags=["System"])
@@ -67,10 +73,11 @@ async def telemetry_overview():
             "python_version": sys.version.split()[0],
         },
         "subsystems": {
+            "database": "postgresql_and_sqlite_ready",
             "evidence_engine": "ready",
             "graph_engine": "ready",
-            "classifier_engine": "ready",
-            "database": "configured",
+            "auth_engine": "argon2id_ready",
+            "rbac_engine": "enforced",
         },
         "metrics": {
             "rate_limit_per_minute": settings.RATE_LIMIT_PER_MINUTE,
@@ -86,6 +93,6 @@ async def system_info():
         "project": settings.PROJECT_NAME,
         "tagline": "See the threat. Connect the evidence. Protect the next victim.",
         "design_standard": "Antigravity Global Frontend Design Quality Standard",
-        "phase": 1,
-        "phase_status": "Phase 1 Foundation Operational",
+        "phase": 2,
+        "phase_status": "Phase 2 Database, Auth, RBAC & Application Shell Operational",
     }
