@@ -211,4 +211,83 @@ class CustodyAction(StrEnum):
     RETENTION_EXTENDED = "retention_extended"
 
 
+class EntityType(StrEnum):
+    """Canonical entity classifications for ThreatGraph."""
+
+    INCIDENT = "incident"
+    URL = "url"
+    DOMAIN = "domain"
+    IPV4 = "ipv4"
+    IPV6 = "ipv6"
+    EMAIL = "email"
+    PHONE = "phone"
+    SOCIAL_HANDLE = "social_handle"
+    MESSAGING_ACCOUNT = "messaging_account"
+    ORGANIZATION_BRAND = "organization_brand"
+    UPI_ID = "upi_id"
+    CRYPTO_ADDRESS = "crypto_address"
+
+
+class EntityStatus(StrEnum):
+    """Operational status of a graph entity."""
+
+    ACTIVE = "active"
+    MERGED = "merged"
+    DISMISSED = "dismissed"
+    FLAGGED = "flagged"
+
+
+class EntityVerificationStatus(StrEnum):
+    """Analyst verification state of a graph entity."""
+
+    UNVERIFIED = "unverified"
+    ANALYST_VERIFIED = "analyst_verified"
+    AUTOMATED_EXTRACTION = "automated_extraction"
+    FALSE_POSITIVE = "false_positive"
+
+
+class ObservationSourceType(StrEnum):
+    """Origin vector for an observed indicator entity."""
+
+    INCIDENT_REPORT = "incident_report"
+    SCANNER_RESULT = "scanner_result"
+    EVIDENCE_METADATA = "evidence_metadata"
+    ANALYST_ASSERTION = "analyst_assertion"
+
+
+class GraphRelationshipType(StrEnum):
+    """Semantics of directed relationships between entities in ThreatGraph."""
+
+    OBSERVED_IN_REPORT = "observed_in_report"
+    OBSERVED_IN_SCAN = "observed_in_scan"
+    SUPPORTED_BY_EVIDENCE = "supported_by_evidence"
+    USES_DOMAIN = "uses_domain"
+    USES_IP = "uses_ip"
+    CONTACTS_PHONE = "contacts_phone"
+    USES_EMAIL = "uses_email"
+    IMPERSONATES_BRAND = "impersonates_brand"
+    SHARES_IDENTIFIER = "shares_identifier"
+    CO_OCCURS_IN_REPORT = "co_occurs_in_report"
+    ANALYST_LINKED = "analyst_linked"
+    ANALYST_DISMISSED = "analyst_dismissed"
+
+
+class RelationshipOrigin(StrEnum):
+    """Provenance mechanism behind graph edge generation."""
+
+    DETERMINISTIC_EXTRACTION = "deterministic_extraction"
+    SHARED_INCIDENT = "shared_incident"
+    SHARED_EVIDENCE = "shared_evidence"
+    DIRECT_OBSERVATION = "direct_observation"
+    ANALYST_LINKED = "analyst_linked"
+
+
+class RelationshipReviewState(StrEnum):
+    """Analyst review workflow status for graph edges."""
+
+    UNREVIEWED = "unreviewed"
+    CONFIRMED = "confirmed"
+    DISMISSED = "dismissed"
+
+
 

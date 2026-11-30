@@ -87,6 +87,12 @@ export function ApplicationShell({ children }: { children: React.ReactNode }) {
             icon: FileCheck2,
             isImplemented: true,
           },
+          {
+            label: "ThreatGraph Canvas",
+            path: "/analyst/threatgraph",
+            icon: Share2,
+            isImplemented: true,
+          },
         ]
       : [
           {
@@ -96,13 +102,6 @@ export function ApplicationShell({ children }: { children: React.ReactNode }) {
             isImplemented: true,
           },
         ]),
-    {
-      label: "ThreatGraph Canvas",
-      path: "#graph",
-      icon: Share2,
-      isImplemented: false,
-      phaseBadge: "Phase 6",
-    },
     {
       label: "Campaign Detection",
       path: "#campaigns",

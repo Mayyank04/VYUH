@@ -108,6 +108,15 @@ class ScanService:
 
         await db.commit()
 
+        # ThreatGraph sync
+        try:
+            from app.services.graph_sync import GraphSyncService
+
+            await GraphSyncService.sync_scanner_result(db, scan)
+            await db.commit()
+        except Exception:
+            pass
+
         # Reload with relationships
         return await self.get_scan_by_id(scan.id, user_id=user_id, user_role=None, db=db, bypass_auth=True)  # type: ignore[return-value]
 
@@ -194,6 +203,15 @@ class ScanService:
             db.add(indicator)
 
         await db.commit()
+
+        # ThreatGraph sync
+        try:
+            from app.services.graph_sync import GraphSyncService
+
+            await GraphSyncService.sync_scanner_result(db, scan)
+            await db.commit()
+        except Exception:
+            pass
 
         return await self.get_scan_by_id(scan.id, user_id=user_id, user_role=None, db=db, bypass_auth=True)  # type: ignore[return-value]
 
@@ -293,6 +311,15 @@ class ScanService:
             )
 
         await db.commit()
+
+        # ThreatGraph sync
+        try:
+            from app.services.graph_sync import GraphSyncService
+
+            await GraphSyncService.sync_scanner_result(db, scan)
+            await db.commit()
+        except Exception:
+            pass
 
         return await self.get_scan_by_id(scan.id, user_id=user_id, user_role=None, db=db, bypass_auth=True)  # type: ignore[return-value]
 

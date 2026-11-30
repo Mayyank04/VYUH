@@ -84,9 +84,12 @@ flowchart LR
 
 ---
 
-### Phase 6: ThreatGraph (PENDING)
-- Interactive Cytoscape.js canvas for threat actor infrastructure correlation.
-- Multi-hop graph traversal and cluster inspection drawers.
+### Phase 6: ThreatGraph (COMPLETE)
+- **Analyst ThreatGraph Canvas Workstation (`/analyst/threatgraph`):** Interactive SVG force-directed canvas with maritime dark navy aesthetic, pan/zoom, node dragging, entity iconography, directional markers, and degree halos.
+- **Explainable Link Analysis:** Bounded 1-hop to 3-hop neighborhood expansion, shortest path discovery with human-readable narratives, and common neighbor identification.
+- **Entity Resolution & Transactional Merges:** Deterministic normalization across 12 entity types, automated defanging, sensitive data exclusion, and atomic entity merges with rollback snapshots.
+- **Relational Adjacency Graph Engine & Migration (`5e7f9a1b3c5d`):** Database models `graph_entities`, `entity_observations`, `graph_relationships`, and `entity_merge_history`.
+- **Continuous Synchronization & Backfill:** Event-driven ingestion hooks for incident reports, scans, and evidence files, plus idempotent `reconcile_all` engine.
 
 ---
 

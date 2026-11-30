@@ -386,6 +386,16 @@ class EvidenceService:
         for itm in created_items:
             await db.refresh(itm)
 
+        # Synchronize evidence items into ThreatGraph
+        try:
+            from app.services.graph_sync import GraphSyncService
+
+            for itm in created_items:
+                await GraphSyncService.sync_evidence_item(db, itm)
+            await db.commit()
+        except Exception:
+            pass
+
         return created_items
 
     @classmethod

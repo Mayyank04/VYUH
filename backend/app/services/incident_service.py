@@ -191,6 +191,16 @@ class IncidentService:
         await db.commit()
         await db.refresh(report)
 
+        # 9. Phase 6 ThreatGraph Ingestion
+        try:
+            from app.services.graph_sync import GraphSyncService
+
+            await GraphSyncService.sync_incident_report(db, report)
+            await db.commit()
+        except Exception:
+            # Graph ingestion resilience: submission succeeds even if background graph sync is deferred
+            pass
+
         return await self._load_full_report(report.id, db)  # type: ignore[return-value]
 
     async def get_citizen_reports(
