@@ -1,0 +1,20 @@
+[
+  {
+    "message": "Your Zomato order has been picked up by the delivery partner and will arrive in 15 minutes. Enjoy your meal!",
+    "sender": "VK-ZOMATO",
+    "expected_verdict": "no_significant_signal",
+    "max_score": 19
+  },
+  {
+    "message": "Team, our quarterly design review will take place this Thursday at 3 PM in Conference Room B. Please review the attached slide deck beforehand.",
+    "sender": "sarah@company.internal",
+    "expected_verdict": "no_significant_signal",
+    "max_score": 19
+  },
+  {
+    "message": "Hi Dad, I will be reaching home by 8 PM today after college. Pick me up from the metro station if possible.",
+    "sender": "+919876543210",
+    "expected_verdict": "no_significant_signal",
+    "max_score": 19
+  }
+]

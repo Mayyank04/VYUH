@@ -1,0 +1,141 @@
+"""Constants, dictionaries, and heuristic sets for the VYUH Threat Scanner."""
+
+# High-Abuse / Suspicious TLDs observed frequently in low-cost automated phishing campaigns
+SUSPICIOUS_TLDS: set[str] = {
+    "top",
+    "xyz",
+    "fit",
+    "work",
+    "click",
+    "buzz",
+    "club",
+    "country",
+    "gq",
+    "cf",
+    "tk",
+    "ml",
+    "ga",
+    "rest",
+    "icu",
+    "cam",
+    "monster",
+    "sbs",
+    "cfd",
+    "cyou",
+    "beauty",
+    "hair",
+    "quest",
+    "live",
+    "stream",
+    "bargains",
+    "bid",
+    "loan",
+    "men",
+    "trade",
+    "date",
+    "download",
+    "racing",
+    "accountant",
+    "cricket",
+    "win",
+    "vip",
+    "party",
+    "review",
+}
+
+# Known frequently impersonated brands (Indian and Global)
+TARGETED_BRANDS: dict[str, list[str]] = {
+    # Indian Financial & Payments
+    "sbi": ["state bank of india", "onlinesbi", "sbi-card", "sbiyono"],
+    "hdfc": ["hdfc bank", "hdfcbank", "netbanking.hdfcbank"],
+    "icici": ["icici bank", "icicibank", "icici-direct"],
+    "axis": ["axis bank", "axisbank"],
+    "kotak": ["kotak mahindra", "kotakbank", "kotak811"],
+    "pnb": ["punjab national bank", "pnbindia"],
+    "paytm": ["paytm payments", "paytm-kyc", "paytmbank"],
+    "phonepe": ["phonepe reward", "phone-pe"],
+    "gpay": ["google pay", "g-pay"],
+    "bhim": ["bhim upi", "npci"],
+    "cred": ["cred app", "cred-club"],
+    # Global Tech & Services
+    "paypal": ["paypal checkout", "paypal-service", "paypal-security"],
+    "google": ["google account", "gmail-security", "google-drive"],
+    "microsoft": ["microsoft office", "office365", "outlook-security"],
+    "apple": ["apple id", "icloud-security", "apple-support"],
+    "amazon": ["amazon order", "amazon-security", "amazon-delivery"],
+    "netflix": ["netflix billing", "netflix-update"],
+    "facebook": ["meta security", "facebook-verify", "fb-appeal"],
+    "instagram": ["instagram copyright", "ig-verify"],
+    "whatsapp": ["whatsapp web", "whatsapp-verify"],
+    "telegram": ["telegram login", "telegram-security"],
+    # Government & Tax Agencies
+    "incometax": ["income tax refund", "incometaxindia", "e-filing"],
+    "uidai": ["aadhaar update", "m-aadhaar"],
+    "epfo": ["pf withdrawal", "epfindia"],
+    "cybercrime": ["cyber crime cell", "police notice"],
+    "irctc": ["railway booking refund", "irctc-ticket"],
+}
+
+# Sensitive authentication and security keywords
+SENSITIVE_KEYWORDS: set[str] = {
+    "login",
+    "signin",
+    "verify",
+    "verification",
+    "update",
+    "kyc",
+    "pan",
+    "aadhaar",
+    "otp",
+    "password",
+    "passcode",
+    "pin",
+    "account",
+    "banking",
+    "netbanking",
+    "wallet",
+    "claim",
+    "refund",
+    "security",
+    "checkpoint",
+    "confirm",
+    "unlock",
+    "authenticate",
+    "validate",
+    "suspended",
+    "disabled",
+    "reactivate",
+    "disconnection",
+}
+
+# Suspicious URL schemes that should never be delivered via web communications
+UNSAFE_SCHEMES: set[str] = {
+    "data",
+    "file",
+    "javascript",
+    "vbscript",
+    "blob",
+    "about",
+    "intent",
+}
+
+# Standard web ports (unusual ports in URLs indicate custom or potentially rogue hosts)
+STANDARD_WEB_PORTS: set[int] = {80, 443, 8080, 8443}
+
+# Known Open Redirect parameters
+OPEN_REDIRECT_PARAMS: set[str] = {
+    "url",
+    "redirect",
+    "redirect_url",
+    "redirect_uri",
+    "next",
+    "target",
+    "dest",
+    "destination",
+    "return_to",
+    "return_url",
+    "goto",
+    "link",
+    "r",
+    "u",
+}

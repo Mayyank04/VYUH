@@ -1,0 +1,14 @@
+[
+  {
+    "input": "hxxps://security-blog[.]example[.]org/article/2026/how-to-spot-a-phish",
+    "type": "url",
+    "description": "Defanged cybersecurity educational blog article",
+    "expected_max_score": 30
+  },
+  {
+    "input": "Reminder: Your annual general meeting proxy vote is due tomorrow at 5 PM. Visit https://portal.example-corp.com/shareholder/login to cast your vote.",
+    "type": "message",
+    "description": "Legitimate corporate governance reminder with routine deadline and login link",
+    "expected_max_score": 40
+  }
+]

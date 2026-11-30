@@ -2,9 +2,9 @@
 
 > **"See the threat. Connect the evidence. Protect the next victim."**
 
-[![Status: Phase 2 Operational](https://img.shields.io/badge/Status-Phase%202%20Operational-0ea5e9?style=flat-square)](./docs/development/PHASE-2-REPORT.md)
+[![Status: Phase 3 Operational](https://img.shields.io/badge/Status-Phase%203%20Operational-0ea5e9?style=flat-square)](./docs/development/PHASE-3-REPORT.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=flat-square)](./LICENSE)
-[![Security: OWASP ASVS Aligned](https://img.shields.io/badge/Security-ASVS%20Aligned-f97316?style=flat-square)](./docs/security/PHASE-2-SECURITY-REVIEW.md)
+[![Security: OWASP ASVS Aligned](https://img.shields.io/badge/Security-ASVS%20Aligned-f97316?style=flat-square)](./docs/security/PHASE-3-SECURITY-REVIEW.md)
 [![Design Standard: Global Human-Quality](https://img.shields.io/badge/Design%20Standard-Antigravity%20Global-8b5cf6?style=flat-square)](./DESIGN.md)
 
 ---
@@ -14,6 +14,7 @@
 VYUH is an open-source, local-first cybersecurity command-center and threat intelligence platform designed for citizens, security analysts, and enterprise investigators. It replaces generic AI-generated templates with an authentic, high-density, evidence-first investigation environment.
 
 ### Core Architectural Pillars:
+- **Zero-Network Static Threat Scanner:** Advanced URL static heuristics, message intelligence, and observable indicator extraction operating strictly in memory without outbound network calls, target crawls, or DNS lookups.
 - **Hardened Authentication & Sessions:** Argon2id password hashing, 256-bit server-side session tokens, HttpOnly/SameSite cookies, CSRF protection, and in-memory rate limiting.
 - **Centralized RBAC Governance:** Explicit authorization policies (`Citizen`, `Analyst`, `Administrator`). Citizens cannot self-elevate to privileged roles.
 - **Deep Maritime Command-Center Aesthetic:** Grounded on a `#080c14` maritime navy foundation with strict WCAG 2.1 AA text contrast (> 7:1) and crisp hairline borders (`#1f2d42`). Zero purple orbs, zero glassmorphism, zero fake metrics.
@@ -32,15 +33,24 @@ VYUH is an open-source, local-first cybersecurity command-center and threat inte
 │   │   ├── DATABASE.md                       # PostgreSQL/SQLite schema & Alembic models
 │   │   ├── AUTHENTICATION.md                 # Argon2id, session tokens, and cookie lifecycle
 │   │   └── AUTHORIZATION.md                  # Centralized RBAC policies & dependencies
+│   ├── scanner/
+│   │   ├── SCANNER-ARCHITECTURE.md           # Threat scanner system architecture
+│   │   ├── URL-ANALYSIS.md                   # Static URL heuristic rules & evaluation
+│   │   ├── MESSAGE-ANALYSIS.md               # Social engineering & message intelligence
+│   │   ├── INDICATOR-EXTRACTION.md           # IOC extraction & defanging specifications
+│   │   ├── RISK-SCORING.md                   # Deterministic 0-100 explainable scoring model
+│   │   └── SCANNER-EVALUATION.md             # Empirical test evaluation & benchmarks
 │   ├── design/
 │   │   ├── VYUH-DESIGN-AUDIT.md              # Route inventory & design audit
 │   │   ├── DESIGN-DECISIONS.md               # Architectural design rationale
 │   │   └── UI-ROADMAP.md                     # Authoritative 12-phase development roadmap
 │   ├── security/
-│   │   └── PHASE-2-SECURITY-REVIEW.md        # OWASP ASVS aligned security review
+│   │   ├── PHASE-2-SECURITY-REVIEW.md        # Authentication & RBAC security review
+│   │   └── PHASE-3-SECURITY-REVIEW.md        # Scanner threat model & ReDoS/SSRF review
 │   └── development/
 │       ├── LOCAL-SETUP.md                    # Local development runbook
-│       └── PHASE-2-REPORT.md                 # Master delivery report
+│       ├── PHASE-2-REPORT.md                 # Phase 2 delivery report
+│       └── PHASE-3-REPORT.md                 # Phase 3 master delivery report
 ├── frontend/                                 # Next.js 15, React 19, TypeScript, Tailwind, Vitest
 └── backend/                                  # Python 3.12, FastAPI, SQLAlchemy 2.0, Alembic, Pytest
 ```
@@ -50,8 +60,8 @@ VYUH is an open-source, local-first cybersecurity command-center and threat inte
 ## 3. Authoritative 12-Phase Roadmap
 
 1. **Phase 1 — Repository, Architecture, Design System & Setup** *(Complete)*
-2. **Phase 2 — Database, Authentication, RBAC, Dashboard Shell & Navigation** *(Operational)*
-3. **Phase 3 — Threat Scanner** *(Pending)*
+2. **Phase 2 — Database, Authentication, RBAC, Dashboard Shell & Navigation** *(Complete)*
+3. **Phase 3 — Threat Scanner** *(Operational & Verified)*
 4. **Phase 4 — Incident Reporting & Indicator Extraction** *(Pending)*
 5. **Phase 5 — Evidence Vault** *(Pending)*
 6. **Phase 6 — ThreatGraph** *(Pending)*

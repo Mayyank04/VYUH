@@ -50,6 +50,27 @@ async def get_current_user(
     return session_and_user[1]
 
 
+async def get_optional_current_user(
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+    cookie_token: str | None = Cookie(default=None, alias=settings.SESSION_COOKIE_NAME),
+    auth_header: str | None = Header(default=None, alias="Authorization"),
+) -> User | None:
+    """Returns the authenticated User if a valid session exists, or None for unauthenticated requests."""
+    raw_token = cookie_token
+    if not raw_token and auth_header and auth_header.startswith("Bearer "):
+        raw_token = auth_header.split(" ", 1)[1].strip()
+
+    if not raw_token:
+        return None
+
+    try:
+        session, user = await validate_session_token(db=db, raw_token=raw_token)
+        return user if session and user else None
+    except Exception:
+        return None
+
+
 async def get_current_session(
     session_and_user: tuple[UserSession, User] = Depends(get_current_session_and_user),
 ) -> UserSession:
@@ -80,14 +101,24 @@ require_administrator = require_role(UserRole.ADMINISTRATOR)
 
 async def verify_csrf_protection(
     request: Request,
+    session_cookie: str | None = Cookie(default=None, alias=settings.SESSION_COOKIE_NAME),
     csrf_cookie: str | None = Cookie(default=None, alias=settings.CSRF_COOKIE_NAME),
     csrf_header: str | None = Header(default=None, alias="X-CSRF-Token"),
 ) -> None:
-    """Verifies CSRF token header against cookie on state-changing HTTP operations."""
+    """Verifies CSRF token header against cookie on state-changing HTTP operations when cookie session is active."""
     if request.method in {"POST", "PUT", "DELETE", "PATCH"}:
         # Safe public endpoints like login and registration generate tokens rather than verifying existing ones
         path = request.url.path
         if path.endswith("/auth/login") or path.endswith("/auth/register"):
+            return
+
+        # If Authorization header is used directly without session cookie, CSRF check is not applicable
+        auth_header = request.headers.get("Authorization", "")
+        if auth_header.startswith("Bearer ") and not session_cookie:
+            return
+
+        # If no session cookie exists (e.g. unauthenticated request), CSRF is not required
+        if not session_cookie:
             return
 
         if not csrf_cookie or not csrf_header or not secrets.compare_digest(csrf_cookie, csrf_header):

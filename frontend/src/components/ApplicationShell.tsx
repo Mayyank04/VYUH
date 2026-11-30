@@ -62,10 +62,9 @@ export function ApplicationShell({ children }: { children: React.ReactNode }) {
     // Future platform modules (honestly marked and accessibly disabled per Phase 2 specifications)
     {
       label: "Threat IOC Scanner",
-      path: "#scanner",
+      path: "/scanner",
       icon: Search,
-      isImplemented: false,
-      phaseBadge: "Phase 3",
+      isImplemented: true,
     },
     {
       label: "Incident Reporting Desk",

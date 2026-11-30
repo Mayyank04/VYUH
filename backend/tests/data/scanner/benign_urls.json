@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://www.google.com",
+    "description": "Standard legitimate search engine homepage",
+    "expected_verdict": "no_significant_signal",
+    "max_score": 19
+  },
+  {
+    "url": "https://github.com/Mayyank04/VYUH",
+    "description": "Standard code repository URL",
+    "expected_verdict": "no_significant_signal",
+    "max_score": 19
+  },
+  {
+    "url": "https://docs.python.org/3/library/urllib.parse.html",
+    "description": "Documentation page with technical path",
+    "expected_verdict": "no_significant_signal",
+    "max_score": 19
+  },
+  {
+    "url": "https://www.onlinesbi.sbi/",
+    "description": "Official State Bank of India portal with official .sbi TLD",
+    "expected_verdict": "no_significant_signal",
+    "max_score": 19
+  },
+  {
+    "url": "https://www.hdfcbank.com/personal/ways-to-bank/online-banking/net-banking",
+    "description": "Official HDFC Bank portal",
+    "expected_verdict": "no_significant_signal",
+    "max_score": 19
+  }
+]

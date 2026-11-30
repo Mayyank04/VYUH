@@ -1,19 +1,19 @@
 # VYUH — UI Roadmap & Evolution Plan
 
 **Date:** 2026-11-30  
-**Status:** Phase 2 Active | Phase 1 Complete | Phases 3–12 Pending  
+**Status:** Phase 3 Complete | Phase 2 Complete | Phase 1 Complete | Phases 4–12 Scheduled  
 **Platform:** VYUH (Unified Digital Threat Intelligence & Protection Platform)  
 
 ---
 
 ## 1. Authoritative 12-Phase Roadmap Overview
 
-This roadmap defines the visual, experiential, and architectural evolution of the VYUH platform across its 12 engineering phases. **Phase 2 is currently active.** Phases 3 through 12 are scheduled sequentially.
+This roadmap defines the visual, experiential, and architectural evolution of the VYUH platform across its 12 engineering phases. **Phase 3 is complete and operational.** Phases 4 through 12 are scheduled sequentially.
 
 ```mermaid
 flowchart LR
-    P1["Phase 1: Architecture & Setup (DONE)"] --> P2["Phase 2: Database, Auth, RBAC & Shell (ACTIVE)"]
-    P2 --> P3["Phase 3: Threat Scanner"]
+    P1["Phase 1: Architecture & Setup (DONE)"] --> P2["Phase 2: Database, Auth, RBAC & Shell (DONE)"]
+    P2 --> P3["Phase 3: Threat Scanner (DONE)"]
     P3 --> P4["Phase 4: Incident Reporting & Extraction"]
     P4 --> P5["Phase 5: Evidence Vault"]
     P5 --> P6["Phase 6: ThreatGraph"]
@@ -37,7 +37,7 @@ flowchart LR
 
 ---
 
-### Phase 2: Database, Authentication, RBAC, Dashboard Shell & Navigation (ACTIVE)
+### Phase 2: Database, Authentication, RBAC, Dashboard Shell & Navigation (COMPLETE)
 - **Database:** PostgreSQL connectivity via async SQLAlchemy 2.0, Alembic migrations, typed models.
 - **Models:** Users, Organizations, Memberships, Sessions, and Audit Logs.
 - **Authentication:** Argon2id password hashing, cryptographically random session tokens (stored hashed, transferred via HttpOnly SameSite=Lax cookie), session rotation, rate limiting, and CSRF protection.
@@ -47,7 +47,14 @@ flowchart LR
 
 ---
 
-### Phase 3: Threat Scanner (PENDING)
+### Phase 3: Threat Scanner (COMPLETE & OPERATIONAL)
+- **Zero-Network Static URL Analysis:** 18 heuristic rules evaluating scheme safety, IP literals, punycode/homographs, brand impersonation, subdomain depth, high-abuse TLDs, and obfuscation.
+- **Message Intelligence:** Cognitive coercion, artificial urgency, credential/OTP harvesting, utility/KYC disconnection threats, law enforcement impersonation ("digital arrest"), task fraud, and foreign sender anomalies.
+- **Indicator Extraction & Defanging:** ReDoS-safe extraction and defanging of URLs, domains, IPv4, IPv6, email addresses, and phone numbers.
+- **Explainable Scoring Engine:** 0–100 deterministic scoring with per-category ceilings, risk level mapping, categorical verdicts, confidence scoring, and tailored defense recommendations.
+- **Database Models & Alembic Migration (`2a4b6c8d0e1f`):** Tables `scans`, `scan_findings`, and `scan_indicators`.
+- **FastAPI Endpoints (`/api/v1/scanner/*`):** Endpoints for URL scan, message scan, combined scan, paginated user scan history, detail retrieval, and deletion with ownership verification and CSRF protection.
+- **Frontend Scanner Experience (`/scanner`):** Next.js 15 UI with URL, Message, and Combined analysis tabs, pre-fill sample buttons, visual score gauge, findings breakdown, defanged indicators table with copy-to-clipboard buttons, and safe rendering (zero clickable `<a>` links).
 - Multi-IOC scanner workspace (SHA-256/SHA-3 hashes, domains, URLs, IPv4/IPv6).
 - Explainable classification scores and heuristic attribution breakdown.
 

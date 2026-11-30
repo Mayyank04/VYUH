@@ -1,0 +1,37 @@
+[
+  {
+    "message": "Dear SBI User, your Netbanking access will be suspended within 24 hours due to pending KYC verification. Click here immediately to update: http://sbi-kyc-verify.top/pan and enter your OTP to unlock.",
+    "sender": "+18885550199",
+    "description": "Urgent SBI KYC suspension with OTP harvesting",
+    "expected_verdict": "critical_risk",
+    "min_score": 75
+  },
+  {
+    "message": "URGENT NOTICE: Your electricity power connection will be disconnected tonight at 9:30 PM because your previous month bill was unpaid. Immediately contact our electricity power officer at +91 9876543210 or install our bill update APK.",
+    "sender": "+923001234567",
+    "description": "Electricity bill disconnection fraud with foreign sender and APK install lure",
+    "expected_verdict": "critical_risk",
+    "min_score": 70
+  },
+  {
+    "message": "CYBER CRIME POLICE BRANCH: An arrest warrant has been issued in your name regarding money laundering. Join the video conference within 1 hour or legal action will be taken immediately by CBI.",
+    "sender": "police-officer@gmail.com",
+    "description": "Digital arrest scam with authority impersonation and free webmail anomaly",
+    "expected_verdict": "high_risk",
+    "min_score": 60
+  },
+  {
+    "message": "Congratulations! You have won a cash lottery prize of Rs 50,00,000 from Kaun Banega Crorepati. Claim your prize money today by contacting manager at 9876543210.",
+    "sender": "+918888888888",
+    "description": "Lottery prize financial lure",
+    "expected_verdict": "suspicious",
+    "min_score": 25
+  },
+  {
+    "message": "Part time work from home job offer! Earn Rs 5000 daily by simply liking YouTube videos. No experience required. Start now by contacting on Telegram.",
+    "sender": "+917777777777",
+    "description": "Telegram task work-from-home fraud",
+    "expected_verdict": "low_concern",
+    "min_score": 25
+  }
+]

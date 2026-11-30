@@ -1,0 +1,44 @@
+[
+  {
+    "url": "http://192.168.1.100:8080/login.php",
+    "description": "IP literal host with non-standard port and login path",
+    "expected_finding": "URL-HOST-IP-LITERAL",
+    "min_score": 40
+  },
+  {
+    "url": "http://secure-sbi-kyc-verification.top/update",
+    "description": "SBI brand impersonation with suspicious .top TLD and sensitive keywords",
+    "expected_finding": "URL-HOST-BRAND-IMPERSONATION",
+    "min_score": 50
+  },
+  {
+    "url": "https://legit-portal.com/login?redirect_url=http://attacker-controlled.xyz/phish",
+    "description": "Open redirect parameter pointing to external domain",
+    "expected_finding": "URL-PARAM-OPEN-REDIRECT",
+    "min_score": 20
+  },
+  {
+    "url": "https://www.paypal.com@192.168.1.5/verify",
+    "description": "Userinfo deception embedding PayPal brand before destination IP",
+    "expected_finding": "URL-STRUCT-USERINFO-DECEPTION",
+    "min_score": 60
+  },
+  {
+    "url": "https://xn--pple-43d.com/support/login",
+    "description": "Punycode lookalike homograph impersonating Apple",
+    "expected_finding": "URL-HOST-PUNYCODE-CONFUSABLE",
+    "min_score": 40
+  },
+  {
+    "url": "javascript:alert(document.cookie)",
+    "description": "Executable JavaScript pseudo-scheme",
+    "expected_finding": "URL-SCHEME-UNSAFE",
+    "min_score": 40
+  },
+  {
+    "url": "http://login.secure.account.update.verify.bank-portal.xyz/kyc",
+    "description": "Excessive subdomain depth with multiple authentication keywords and .xyz TLD",
+    "expected_finding": "URL-HOST-EXCESSIVE-SUBDOMAINS",
+    "min_score": 40
+  }
+]
