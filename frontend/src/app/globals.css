@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --vyuh-canvas: #080c14;
+  --vyuh-elevated: #0d131f;
+  --vyuh-surface: #121a29;
+  --vyuh-surface-hover: #182338;
+  --vyuh-surface-active: #1e2c45;
+  --vyuh-border-subtle: #192333;
+  --vyuh-border-hairline: #1f2d42;
+  --vyuh-border-strong: #2b3e5b;
+  --vyuh-border-focus: #0ea5e9;
+  --vyuh-text-primary: #f1f5f9;
+  --vyuh-text-secondary: #94a3b8;
+  --vyuh-text-muted: #64748b;
+  --vyuh-text-code: #38bdf8;
+  --vyuh-accent: #0ea5e9;
+}
+
+body {
+  background-color: var(--vyuh-canvas);
+  color: var(--vyuh-text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessible focus visible outlines */
+:focus-visible {
+  outline: 2px solid #0ea5e9;
+  outline-offset: 2px;
+}
+
+/* Tabular figures for numeric forensic data */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbars matching maritime command-center palette */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080c14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2d42;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2b3e5b;
+}
