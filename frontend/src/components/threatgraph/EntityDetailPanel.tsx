@@ -15,6 +15,7 @@ import {
   Search,
 } from "lucide-react";
 import { fetchEntityDetail, verifyEntity } from "@/lib/threatgraphApi";
+import { RiskDossierPanel } from "@/components/risk/RiskDossierPanel";
 import { GraphEntityDetailResponse, GraphNode } from "@/types/threatgraph";
 
 interface EntityDetailPanelProps {
@@ -297,6 +298,11 @@ export function EntityDetailPanel({
               No individual observation records available.
             </p>
           )}
+        </div>
+
+        {/* Phase 8 Entity Risk Dossier */}
+        <div className="pt-2">
+          <RiskDossierPanel subjectType="entity" subjectId={node.id} compact />
         </div>
       </div>
     </div>

@@ -85,7 +85,7 @@ VYUH is an open-source, local-first cybersecurity command-center and threat inte
 5. **Phase 5 — Evidence Vault & Forensic Chain of Custody** *(Operational & Verified)*
 6. **Phase 6 — ThreatGraph Intelligence Canvas & Entity Resolution** *(Operational & Verified)*
 7. **Phase 7 — Campaign Detection & Clustered Threat Analysis** *(Operational & Verified)*
-8. **Phase 8 — Risk Engine** *(Pending)*
+8. **Phase 8 — Risk Engine & Composite Scoring** *(Operational & Verified)*
 9. **Phase 9 — External Intelligence Integrations** *(Pending)*
 10. **Phase 10 — Response Desk** *(Pending)*
 11. **Phase 11 — Security Hardening & Research Evaluation** *(Pending)*

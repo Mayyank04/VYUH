@@ -55,16 +55,10 @@ class ScoringEngine:
 
     @classmethod
     def determine_risk_level(cls, score: int) -> RiskLevel:
-        """Maps an integer score [0, 100] to a standardized RiskLevel enum."""
-        if score >= 80:
-            return RiskLevel.CRITICAL
-        elif score >= 60:
-            return RiskLevel.HIGH
-        elif score >= 40:
-            return RiskLevel.MODERATE
-        elif score >= 20:
-            return RiskLevel.LOW
-        return RiskLevel.INFORMATIONAL
+        """Maps an integer score [0, 100] to a standardized RiskLevel enum via single source of truth."""
+        from app.services.risk_rules import RiskRules
+
+        return RiskRules.determine_risk_band(score)
 
     @classmethod
     def determine_verdict(cls, risk_level: RiskLevel) -> ScanVerdict:

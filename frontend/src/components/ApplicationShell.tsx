@@ -20,6 +20,7 @@ import {
   Workflow,
   Radio,
   ShieldAlert,
+  Gauge,
 } from "lucide-react";
 
 interface NavItem {
@@ -97,6 +98,12 @@ export function ApplicationShell({ children }: { children: React.ReactNode }) {
             label: "Campaign Analysis",
             path: "/analyst/campaigns",
             icon: Workflow,
+            isImplemented: true,
+          },
+          {
+            label: "Risk Intelligence",
+            path: "/analyst/risk",
+            icon: Gauge,
             isImplemented: true,
           },
         ]

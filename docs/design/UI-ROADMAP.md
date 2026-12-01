@@ -103,9 +103,9 @@ flowchart LR
 
 ---
 
-### Phase 8: Risk Engine (PENDING)
-- Scoring algorithms combining indicator confidence, asset criticality, and victim impact.
-- Prioritized triage queues for incident responders.
+### Phase 8: Risk Engine & Composite Scoring (COMPLETE)
+- Multi-dimensional deterministic scoring (Threat Severity, Impact, Exposure, Corroboration) with distinct Confidence & Urgency.
+- Risk Intelligence Workstation (`/analyst/risk`), embedded Risk Dossiers, calculation traces, history, and auditable analyst overrides.
 
 ---
 

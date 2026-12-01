@@ -201,6 +201,16 @@ class IncidentService:
             # Graph ingestion resilience: submission succeeds even if background graph sync is deferred
             pass
 
+        # 10. Phase 8 Initial Risk Assessment
+        try:
+            from app.services.risk_service import RiskService
+
+            await RiskService.assess_incident(db, report.id, trigger_reason="incident_created")
+            await db.commit()
+        except Exception:
+            # Risk assessment resilience: can also be computed on demand or via reconciliation
+            pass
+
         return await self._load_full_report(report.id, db)  # type: ignore[return-value]
 
     async def get_citizen_reports(

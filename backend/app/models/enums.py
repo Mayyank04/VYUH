@@ -359,5 +359,40 @@ class DetectionRunMode(StrEnum):
     MANUAL_TRIGGER = "manual_trigger"
 
 
+class RiskSubjectType(StrEnum):
+    """Target subject type evaluated by the Phase 8 Risk Engine."""
+
+    INCIDENT = "incident"
+    ENTITY = "entity"
+    CAMPAIGN = "campaign"
+
+
+class RiskUrgencyLevel(StrEnum):
+    """Time-sensitivity urgency tier distinct from composite risk severity."""
+
+    LOW = "low"
+    MODERATE = "moderate"
+    HIGH = "high"
+    CRITICAL = "critical"
+
+
+class RiskOverrideAction(StrEnum):
+    """Analyst governance actions on a persisted risk assessment."""
+
+    OVERRIDE = "override"
+    RESTORE = "restore"
+    DISPUTE = "dispute"
+
+
+class SignalContributionDirection(StrEnum):
+    """Direction of a signal's influence on the risk assessment."""
+
+    INCREASES_RISK = "increases_risk"
+    MITIGATES_RISK = "mitigates_risk"
+    EXCLUDED_WEAK_SIGNAL = "excluded_weak_signal"
+    NEUTRAL = "neutral"
+
+
+
 
 

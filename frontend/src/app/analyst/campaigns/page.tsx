@@ -25,6 +25,7 @@ import { CampaignMergeModal } from "@/components/campaign/CampaignMergeModal";
 import { CampaignMiniGraph } from "@/components/campaign/CampaignMiniGraph";
 import { CampaignReviewModal } from "@/components/campaign/CampaignReviewModal";
 import { CampaignSplitModal } from "@/components/campaign/CampaignSplitModal";
+import { RiskDossierPanel } from "@/components/risk/RiskDossierPanel";
 import {
   fetchCampaignStats,
   getCampaignDetail,
@@ -54,7 +55,7 @@ export default function AnalystCampaignWorkstationPage() {
   const [graphData, setGraphData] = useState<CampaignGraphResponse | null>(null);
 
   // State: UI & Filters
-  const [activeTab, setActiveTab] = useState<"explanations" | "incidents" | "infrastructure" | "graph" | "timeline">("explanations");
+  const [activeTab, setActiveTab] = useState<"explanations" | "incidents" | "infrastructure" | "graph" | "timeline" | "risk">("explanations");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -466,6 +467,7 @@ export default function AnalystCampaignWorkstationPage() {
                       { id: "infrastructure", label: `Infrastructure (${campaignDetail.entity_memberships.length})` },
                       { id: "graph", label: "Cluster Graph" },
                       { id: "timeline", label: "Timeline" },
+                      { id: "risk", label: "Risk Dossier" },
                     ].map((tab) => (
                       <button
                         key={tab.id}
@@ -697,6 +699,11 @@ export default function AnalystCampaignWorkstationPage() {
                           )}
                         </div>
                       </div>
+                    )}
+
+                    {/* 6. Phase 8 Campaign Risk Dossier Tab */}
+                    {activeTab === "risk" && (
+                      <RiskDossierPanel subjectType="campaign" subjectId={campaignDetail.id} />
                     )}
                   </div>
                 </div>

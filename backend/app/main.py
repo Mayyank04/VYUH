@@ -11,6 +11,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from app.api.v1.analyst_campaigns import router as analyst_campaigns_router
 from app.api.v1.analyst_evidence import router as analyst_evidence_router
 from app.api.v1.analyst_incidents import router as analyst_incidents_router
+from app.api.v1.analyst_risk import router as analyst_risk_router
 from app.api.v1.analyst_threatgraph import router as analyst_threatgraph_router
 from app.api.v1.auth import router as auth_router
 from app.api.v1.evidence import router as evidence_router
@@ -62,6 +63,7 @@ app.include_router(evidence_router, prefix="/api/v1")
 app.include_router(analyst_evidence_router, prefix="/api/v1")
 app.include_router(analyst_threatgraph_router, prefix="/api/v1")
 app.include_router(analyst_campaigns_router, prefix="/api/v1")
+app.include_router(analyst_risk_router, prefix="/api/v1")
 
 
 @app.get("/api/v1/health", tags=["System"])

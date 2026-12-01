@@ -6,6 +6,7 @@ import { useParams, useRouter } from "next/navigation";
 import { ApplicationShell } from "@/components/ApplicationShell";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { AnalystEvidenceSection } from "@/components/evidence/AnalystEvidenceSection";
+import { RiskDossierPanel } from "@/components/risk/RiskDossierPanel";
 import { useAuth } from "@/context/AuthContext";
 import {
   addAnalystNote,
@@ -541,6 +542,9 @@ export default function AnalystReportDetailPage() {
 
                 {/* Secure Evidence Vault & Custody Ledger */}
                 <AnalystEvidenceSection reportId={report.id} />
+
+                {/* Phase 8 Composite Risk Dossier */}
+                <RiskDossierPanel subjectType="incident" subjectId={report.id} />
 
                 {/* Candidate Duplicates Panel */}
                 <div className="bg-vyuh-surface border border-vyuh-border rounded-lg overflow-hidden">

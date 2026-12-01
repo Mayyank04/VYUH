@@ -38,8 +38,12 @@ from app.models.enums import (
     RelationshipReviewState,
     ReportNoteType,
     RiskLevel,
+    RiskOverrideAction,
+    RiskSubjectType,
+    RiskUrgencyLevel,
     ScanType,
     ScanVerdict,
+    SignalContributionDirection,
     SignalSpecificity,
     UserRole,
 )
@@ -52,6 +56,7 @@ from app.models.incident import (
     IncidentReportTimelineEvent,
 )
 from app.models.organization import Organization, OrganizationMembership
+from app.models.risk import RiskAssessment, RiskAssessmentHistory, RiskOverride
 from app.models.scan import Scan, ScanFinding, ScanIndicator
 from app.models.session import UserSession
 from app.models.threatgraph import (
@@ -110,12 +115,19 @@ __all__ = [
     "RelationshipOrigin",
     "RelationshipReviewState",
     "ReportNoteType",
+    "RiskAssessment",
+    "RiskAssessmentHistory",
     "RiskLevel",
+    "RiskOverride",
+    "RiskOverrideAction",
+    "RiskSubjectType",
+    "RiskUrgencyLevel",
     "Scan",
     "ScanFinding",
     "ScanIndicator",
     "ScanType",
     "ScanVerdict",
+    "SignalContributionDirection",
     "SignalSpecificity",
     "User",
     "UserRole",
