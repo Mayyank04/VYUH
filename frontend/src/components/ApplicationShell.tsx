@@ -21,6 +21,7 @@ import {
   Radio,
   ShieldAlert,
   Gauge,
+  Globe,
 } from "lucide-react";
 
 interface NavItem {
@@ -104,6 +105,12 @@ export function ApplicationShell({ children }: { children: React.ReactNode }) {
             label: "Risk Intelligence",
             path: "/analyst/risk",
             icon: Gauge,
+            isImplemented: true,
+          },
+          {
+            label: "External Intelligence",
+            path: "/analyst/intelligence",
+            icon: Globe,
             isImplemented: true,
           },
         ]

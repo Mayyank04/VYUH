@@ -109,8 +109,9 @@ flowchart LR
 
 ---
 
-### Phase 9: External Intelligence Integrations (PENDING)
-- Ingestion pipelines for OSINT feeds, NVD/CVE tracking, MISP, and threat exchange formats.
+### Phase 9: External Intelligence Integrations (COMPLETE)
+- Opt-in, privacy-validated enrichment adapters for URLhaus, ThreatFox, and AbuseIPDB.
+- Analyst Intelligence Enrichment Desk (`/analyst/intelligence`) and Provider Settings (`/settings/intelligence`).
 
 ---
 

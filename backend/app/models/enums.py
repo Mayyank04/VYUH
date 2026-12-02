@@ -253,6 +253,7 @@ class ObservationSourceType(StrEnum):
     SCANNER_RESULT = "scanner_result"
     EVIDENCE_METADATA = "evidence_metadata"
     ANALYST_ASSERTION = "analyst_assertion"
+    EXTERNAL_INTELLIGENCE = "external_intelligence"
 
 
 class GraphRelationshipType(StrEnum):
@@ -391,6 +392,59 @@ class SignalContributionDirection(StrEnum):
     MITIGATES_RISK = "mitigates_risk"
     EXCLUDED_WEAK_SIGNAL = "excluded_weak_signal"
     NEUTRAL = "neutral"
+
+
+class IntelIndicatorType(StrEnum):
+    """Supported indicator types for opt-in external threat intelligence."""
+
+    URL = "url"
+    DOMAIN = "domain"
+    IPV4 = "ipv4"
+    IPV6 = "ipv6"
+    SHA256 = "sha256"
+    SHA1 = "sha1"
+    MD5 = "md5"
+
+
+class IntelVerdict(StrEnum):
+    """Normalized external intelligence verdict taxonomy."""
+
+    MALICIOUS = "malicious"
+    SUSPICIOUS = "suspicious"
+    BENIGN_OR_NO_THREAT_FOUND = "benign_or_no_threat_found"
+    UNKNOWN = "unknown"
+    UNAVAILABLE = "unavailable"
+
+
+class IntelProviderStatus(StrEnum):
+    """Operational configuration status of an external intelligence provider."""
+
+    NOT_CONFIGURED = "not_configured"
+    CONFIGURED = "configured"
+    DISABLED = "disabled"
+    RATE_LIMITED = "rate_limited"
+    TEMPORARILY_UNAVAILABLE = "temporarily_unavailable"
+    INVALID_CREDENTIALS = "invalid_credentials"
+
+
+class IntelReviewAction(StrEnum):
+    """Analyst review actions on an external intelligence lookup."""
+
+    ACKNOWLEDGE = "acknowledge"
+    RELEVANT = "relevant"
+    IRRELEVANT = "irrelevant"
+    DISPUTE = "dispute"
+    DISMISS = "dismiss"
+    REOPEN = "reopen"
+
+
+class IntelPrivacyMode(StrEnum):
+    """Privacy-preserving lookup modes for external intelligence."""
+
+    DISABLED = "disabled"
+    MANUAL_LOOKUP = "manual_lookup"
+    SELECTIVE_PROVIDER = "selective_provider"
+
 
 
 

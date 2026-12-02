@@ -72,5 +72,25 @@ class Settings(BaseSettings):
         default=100 * 1024 * 1024, description="Max storage quota per citizen user: 100 MB"
     )
 
+    # External Intelligence Integrations (Phase 9 - Disabled by default, Opt-in only)
+    EXTERNAL_INTEL_ENABLED: bool = Field(
+        default=False, description="Global opt-in toggle for external intelligence lookups"
+    )
+    URLHAUS_AUTH_KEY: str = Field(
+        default="", description="abuse.ch URLhaus Community Auth-Key (optional)"
+    )
+    THREATFOX_AUTH_KEY: str = Field(
+        default="", description="abuse.ch ThreatFox Community Auth-Key (optional)"
+    )
+    ABUSEIPDB_API_KEY: str = Field(
+        default="", description="AbuseIPDB v2 API Key (optional, 1000 checks/day free)"
+    )
+    INTEL_HTTP_TIMEOUT_SECONDS: float = Field(
+        default=10.0, description="Strict connect/read timeout for external intelligence calls"
+    )
+    INTEL_MAX_RESPONSE_BYTES: int = Field(
+        default=1024 * 1024, description="Max external response payload size: 1 MB"
+    )
+
 
 settings = Settings()

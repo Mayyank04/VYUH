@@ -31,6 +31,11 @@ from app.models.enums import (
     IncidentStatus,
     IndicatorType,
     IntegrityStatus,
+    IntelIndicatorType,
+    IntelPrivacyMode,
+    IntelProviderStatus,
+    IntelReviewAction,
+    IntelVerdict,
     ObservationSourceType,
     OrganizationRole,
     OrganizationStatus,
@@ -54,6 +59,12 @@ from app.models.incident import (
     IncidentReportIndicator,
     IncidentReportNote,
     IncidentReportTimelineEvent,
+)
+from app.models.intelligence import (
+    IntelligenceCacheEntry,
+    IntelligenceLookup,
+    IntelligenceProviderSetting,
+    IntelligenceResult,
 )
 from app.models.organization import Organization, OrganizationMembership
 from app.models.risk import RiskAssessment, RiskAssessmentHistory, RiskOverride
@@ -107,6 +118,15 @@ __all__ = [
     "IncidentStatus",
     "IndicatorType",
     "IntegrityStatus",
+    "IntelIndicatorType",
+    "IntelPrivacyMode",
+    "IntelProviderStatus",
+    "IntelReviewAction",
+    "IntelVerdict",
+    "IntelligenceCacheEntry",
+    "IntelligenceLookup",
+    "IntelligenceProviderSetting",
+    "IntelligenceResult",
     "ObservationSourceType",
     "Organization",
     "OrganizationMembership",
