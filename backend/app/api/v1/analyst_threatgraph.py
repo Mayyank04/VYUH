@@ -11,7 +11,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.deps import require_analyst
+from app.api.deps import require_analyst, verify_csrf_protection
 from app.db.session import get_db
 from app.models.enums import (
     EntityStatus,
@@ -39,7 +39,11 @@ from app.services.audit_service import record_audit_event
 from app.services.graph_service import GraphService
 from app.services.graph_sync import GraphSyncService
 
-router = APIRouter(prefix="/analyst/threatgraph", tags=["Analyst ThreatGraph"])
+router = APIRouter(
+    prefix="/analyst/threatgraph",
+    tags=["Analyst ThreatGraph"],
+    dependencies=[Depends(verify_csrf_protection)],
+)
 
 
 @router.get(

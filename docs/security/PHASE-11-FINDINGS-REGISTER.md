@@ -1,0 +1,11 @@
+# VYUH Phase 11 — Findings Register
+
+| ID | Severity | Component | Summary | Status | Regression Test |
+| :--- | :---: | :--- | :--- | :---: | :--- |
+| **FINDING-01** | **High** | Phase 6–10 Analyst Routers | `verify_csrf_protection` was missing from `analyst_threatgraph.py`, `analyst_campaigns.py`, `analyst_risk.py`, `analyst_intelligence.py`, and `analyst_response.py`. | **Fixed** | `test_csrf_enforced_on_phase_6_to_10_cookie_routes` |
+| **FINDING-02** | **High** | Response Desk (`analyst_response.py`, `response_service.py`) | `list_response_cases` did not filter by `organization_id` for non-admin analysts; `create_case` did not verify creator membership in target `organization_id`. | **Fixed** | `test_cross_organization_bola_list_and_create_blocked` |
+| **FINDING-03** | **Medium** | Response Desk (`response_service.py`) | `CONTAINED` transition allowed *any* generic completed task to satisfy containment without a verified action or evidence-backed mandatory task. | **Fixed** | `test_containment_requires_verified_evidence_and_blocks_approval_replay` |
+| **FINDING-04** | **Medium** | Response Desk (`response_service.py`) | `record_manual_action` did not check `approval.expires_at` or prevent replaying a single `approval_id` across multiple actions. | **Fixed** | `test_containment_requires_verified_evidence_and_blocks_approval_replay` |
+| **FINDING-05** | **Medium** | Evidence Vault (`evidence_storage.py`) | `_get_safe_path` used `str.startswith()` prefix check instead of `Path.is_relative_to()`, vulnerable to sibling-prefix directory names. | **Fixed** | `test_evidence_path_traversal_polyglot_and_aes_gcm_tampering` |
+| **FINDING-06** | **Low** | Config (`core/config.py`) | `ENVIRONMENT=production` permitted the default development `SECRET_KEY` without raising a startup validation error. | **Fixed** | `test_production_secret_key_guard` |
+| **FINDING-07** | **Medium** | Incident Intake (`incident_intake.py`) | `DataMinimizer.RE_CVV_PIN` had a single capture group on the secret digits, causing `\1: [REDACTED-SECRET]` to echo the secret instead of redacting it, and missed `password`/`secret`. | **Fixed** | `test_data_minimizer_redacts_secrets_instead_of_echoing_them` |

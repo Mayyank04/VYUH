@@ -103,6 +103,23 @@ class ResponseService:
         await db.flush()
 
     @staticmethod
+    async def get_user_organization_ids(
+        db: AsyncSession, user: User
+    ) -> list[uuid.UUID] | None:
+        """Returns active organization IDs for non-admin users, or None (unrestricted) for admins."""
+        if user.role == UserRole.ADMINISTRATOR.value:
+            return None
+        rows = (
+            await db.execute(
+                sa.select(OrganizationMembership.organization_id).where(
+                    OrganizationMembership.user_id == user.id,
+                    OrganizationMembership.status == OrganizationStatus.ACTIVE.value,
+                )
+            )
+        ).all()
+        return [r[0] for r in rows]
+
+    @staticmethod
     async def _assert_case_access(
         db: AsyncSession, case: ResponseCase, user: User
     ) -> None:
@@ -160,6 +177,13 @@ class ResponseService:
     ) -> ResponseCase:
         """Creates a ResponseCase linked to one or more incidents and optional published playbook snapshot."""
         await cls.ensure_default_playbooks(db)
+
+        if organization_id is not None and actor.role != UserRole.ADMINISTRATOR.value:
+            allowed_orgs = await cls.get_user_organization_ids(db, actor)
+            if allowed_orgs is not None and organization_id not in allowed_orgs:
+                raise PermissionError(
+                    "Access denied: cannot create a response case for an organization you do not belong to."
+                )
 
         pb_snapshot = None
         if playbook_id:
@@ -363,18 +387,21 @@ class ResponseService:
                 f"Invalid lifecycle transition from '{case.status}' to '{target_status.value}'."
             )
 
-        # Containment guard: must have a verified manual action OR completed task
+        # Containment guard: must have a verified manual action OR completed mandatory evidence-backed task
         if target_status == ResponseCaseStatus.CONTAINED:
             has_verified_action = any(
                 a.verification_status == ManualActionVerificationStatus.VERIFIED.value
                 for a in case.actions
             )
-            has_completed_task = any(
-                t.status == ResponseTaskStatus.COMPLETED.value for t in case.tasks
+            has_verified_containment_task = any(
+                t.status == ResponseTaskStatus.COMPLETED.value
+                and t.is_mandatory
+                and bool(t.evidence_reference)
+                for t in case.tasks
             )
-            if not (has_verified_action or has_completed_task):
+            if not (has_verified_action or has_verified_containment_task):
                 raise ValueError(
-                    "Cannot mark case as 'contained' without a verified manual action or completed response task."
+                    "Cannot mark case as 'contained' without a verified manual action or an evidence-backed mandatory containment task."
                 )
 
         # Resolution guard: requires outcome_summary and zero incomplete mandatory tasks
@@ -742,6 +769,23 @@ class ResponseService:
             ).scalar_one_or_none()
             if not appr or appr.status != ResponseApprovalStatus.APPROVED.value:
                 raise ValueError("Referenced approval is missing or not in 'approved' state.")
+            now = datetime.now(UTC)
+            exp = _ensure_utc(appr.expires_at)
+            if exp and exp < now:
+                appr.status = ResponseApprovalStatus.EXPIRED.value
+                await db.flush()
+                raise ValueError("Referenced approval has expired and cannot authorize an action.")
+            replayed = (
+                await db.execute(
+                    sa.select(ResponseActionRecord.id).where(
+                        ResponseActionRecord.approval_id == approval_id
+                    )
+                )
+            ).scalar_one_or_none()
+            if replayed:
+                raise ValueError(
+                    "Approval replay rejected: this approval has already been consumed by a recorded action."
+                )
 
         rec = ResponseActionRecord(
             action_reference=_gen_ref("ACT"),

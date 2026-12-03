@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.api.deps import require_administrator, require_analyst
+from app.api.deps import require_administrator, require_analyst, verify_csrf_protection
 from app.db.session import get_db
 from app.models.enums import PlaybookStatus, ResponseApprovalStatus
 from app.models.response import (
@@ -45,7 +45,11 @@ from app.schemas.response import (
 )
 from app.services.response_service import ResponseService
 
-router = APIRouter(prefix="/analyst/response", tags=["Analyst Response Desk"])
+router = APIRouter(
+    prefix="/analyst/response",
+    tags=["Analyst Response Desk"],
+    dependencies=[Depends(verify_csrf_protection)],
+)
 
 
 async def _serialize_case_detail(
@@ -184,10 +188,18 @@ async def list_response_cases(
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
     db: AsyncSession = Depends(get_db),
-    _: User = Depends(require_analyst),
+    current_user: User = Depends(require_analyst),
 ):
-    """Lists response cases with filtering and pagination."""
+    """Lists response cases scoped to the analyst's authorized organizations."""
     filters = []
+    org_ids = await ResponseService.get_user_organization_ids(db, current_user)
+    if org_ids is not None:
+        filters.append(
+            sa.or_(
+                ResponseCase.organization_id.is_(None),
+                ResponseCase.organization_id.in_(org_ids),
+            )
+        )
     if status_filter:
         filters.append(ResponseCase.status == status_filter)
     if priority:
@@ -252,6 +264,8 @@ async def create_response_case(
         )
         await db.commit()
         return await _serialize_case_detail(db, case)
+    except PermissionError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
 
@@ -310,6 +324,8 @@ async def link_incident_to_case(
         )
         await db.commit()
         return await _serialize_case_detail(db, case)
+    except PermissionError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
 
@@ -328,6 +344,8 @@ async def unlink_incident_from_case(
         )
         await db.commit()
         return await _serialize_case_detail(db, case)
+    except PermissionError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
 
@@ -345,6 +363,8 @@ async def toggle_case_playbook_step(
         )
         await db.commit()
         return await _serialize_case_detail(db, case)
+    except PermissionError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
 

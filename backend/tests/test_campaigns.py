@@ -544,9 +544,11 @@ async def test_campaign_analyst_api_workflows(client: AsyncClient, db_session: A
     assert detail_data["campaign_reference"] == "VYUH-CMP-2026-API01"
 
     # 4. Review Lifecycle Endpoint (Confirm)
+    csrf_token = login_res.cookies.get("vyuh_csrf", "")
     review_res = await client.post(
         f"/api/v1/analyst/campaigns/{camp.id}/review",
         json={"new_status": "confirmed", "rationale": "Analyst verified campaign markers across regional complaints."},
+        headers={"X-CSRF-Token": csrf_token},
     )
     assert review_res.status_code == 200
     assert review_res.json()["status"] == "confirmed"

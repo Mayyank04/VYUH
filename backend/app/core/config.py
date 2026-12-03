@@ -1,6 +1,6 @@
 """Environment configuration settings for VYUH Backend."""
 
-from pydantic import Field
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -33,6 +33,16 @@ class Settings(BaseSettings):
 
     # Session & Cookie Security
     SECRET_KEY: str = "dev-secret-key-change-in-production-vyuh-cybersecurity-platform"
+
+    @model_validator(mode="after")
+    def validate_production_secret(self) -> "Settings":
+        """Prevents accidental deployment in production with the default development SECRET_KEY."""
+        if (
+            self.ENVIRONMENT.lower() == "production"
+            and self.SECRET_KEY == "dev-secret-key-change-in-production-vyuh-cybersecurity-platform"
+        ):
+            raise ValueError("SECRET_KEY must be overridden in production environments.")
+        return self
     SESSION_COOKIE_NAME: str = "vyuh_session"
     SESSION_LIFETIME_SECONDS: int = 86400 * 7  # 7 days
     CSRF_COOKIE_NAME: str = "vyuh_csrf"

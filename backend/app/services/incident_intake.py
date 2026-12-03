@@ -11,7 +11,10 @@ from app.scanner.indicator_extractor import ExtractedIndicator, IndicatorExtract
 # Sensitive data patterns for minimization and redaction
 RE_CARD_NUMBER = re.compile(r"\b(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13}|6(?:011|5[0-9]{2})[0-9]{12})\b|\b(?:\d{4}[-\s]){3}\d{4}\b")
 RE_AADHAAR = re.compile(r"\b[2-9]\d{3}\s\d{4}\s\d{4}\b")
-RE_CVV_PIN = re.compile(r"\b(?:cvv|cvv2|pin|mpin|otp|passcode)[\s:=]+(\d{3,6})\b", re.IGNORECASE)
+RE_CVV_PIN = re.compile(
+    r"\b(cvv|cvv2|pin|mpin|otp|passcode|password|secret)(?:[\s:=]+|\s+is\s+)([a-zA-Z0-9!@#$%^&*_.-]{3,32})\b",
+    re.IGNORECASE,
+)
 
 
 class DataMinimizer:

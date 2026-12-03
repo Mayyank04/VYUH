@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.api.deps import require_analyst
+from app.api.deps import require_analyst, verify_csrf_protection
 from app.db.session import get_db
 from app.intelligence.service import IntelligenceService
 from app.models.intelligence import IntelligenceLookup
@@ -26,7 +26,11 @@ from app.schemas.intelligence import (
 )
 from app.services.rate_limiter import auth_rate_limiter, get_client_ip
 
-router = APIRouter(prefix="/analyst/intelligence", tags=["Analyst External Intelligence"])
+router = APIRouter(
+    prefix="/analyst/intelligence",
+    tags=["Analyst External Intelligence"],
+    dependencies=[Depends(verify_csrf_protection)],
+)
 
 
 @router.get("/telemetry", response_model=IntelTelemetryResponse)

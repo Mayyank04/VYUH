@@ -6,7 +6,7 @@ import sqlalchemy as sa
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.deps import require_analyst
+from app.api.deps import require_analyst, verify_csrf_protection
 from app.db.session import get_db
 from app.models.enums import RiskSubjectType
 from app.models.risk import RiskAssessment, RiskAssessmentHistory, RiskOverride
@@ -35,7 +35,11 @@ from app.services.risk_rules import (
 )
 from app.services.risk_service import RiskService
 
-router = APIRouter(prefix="/analyst/risk", tags=["Analyst Risk Engine"])
+router = APIRouter(
+    prefix="/analyst/risk",
+    tags=["Analyst Risk Engine"],
+    dependencies=[Depends(verify_csrf_protection)],
+)
 
 
 def _to_assessment_response(a: RiskAssessment) -> RiskAssessmentResponse:

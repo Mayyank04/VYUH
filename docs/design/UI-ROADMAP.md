@@ -120,9 +120,8 @@ flowchart LR
 
 ---
 
-### Phase 11: Security Hardening & Research Evaluation (PENDING)
-- Comprehensive penetration testing, strict CSP enforcement, OWASP ASVS compliance review.
-- Research paper benchmarking and detection accuracy evaluation.
+### Phase 11: Security Hardening & Research Evaluation (COMPLETE)
+- Source-level STRIDE threat modeling, 7 confirmed findings fixed with regression tests (CSRF on Phases 6–10, org BOLA isolation, containment & approval replay guards, path traversal, secret key guard, DataMinimizer redaction), and reproducible M4 research evaluation.
 
 ---
 

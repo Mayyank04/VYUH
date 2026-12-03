@@ -65,7 +65,7 @@ class EvidenceStorageManager:
         # Clean relative path
         cleaned = os.path.normpath(relative_path).lstrip("/\\")
         resolved = (self.base_dir / cleaned).resolve()
-        if not str(resolved).startswith(str(self.base_dir)):
+        if not resolved.is_relative_to(self.base_dir):
             raise EvidenceStorageError("Path traversal detected in evidence storage path")
         return resolved
 

@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.api.deps import get_current_user, get_db, require_analyst
+from app.api.deps import get_current_user, get_db, require_analyst, verify_csrf_protection
 from app.models.campaign import (
     Campaign,
     CampaignDetectionRun,
@@ -36,7 +36,7 @@ from app.services.campaign_service import CampaignService
 router = APIRouter(
     prefix="/analyst/campaigns",
     tags=["Analyst Campaigns"],
-    dependencies=[Depends(require_analyst)],
+    dependencies=[Depends(require_analyst), Depends(verify_csrf_protection)],
 )
 
 
