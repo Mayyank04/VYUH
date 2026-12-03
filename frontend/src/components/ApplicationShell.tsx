@@ -113,6 +113,12 @@ export function ApplicationShell({ children }: { children: React.ReactNode }) {
             icon: Globe,
             isImplemented: true,
           },
+          {
+            label: "Response Desk",
+            path: "/analyst/response",
+            icon: Radio,
+            isImplemented: true,
+          },
         ]
       : [
           {
@@ -122,13 +128,6 @@ export function ApplicationShell({ children }: { children: React.ReactNode }) {
             isImplemented: true,
           },
         ]),
-    {
-      label: "Response Desk",
-      path: "#response",
-      icon: Radio,
-      isImplemented: false,
-      phaseBadge: "Phase 10",
-    },
   ];
 
   return (

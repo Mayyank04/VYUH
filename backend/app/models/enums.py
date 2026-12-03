@@ -446,6 +446,80 @@ class IntelPrivacyMode(StrEnum):
     SELECTIVE_PROVIDER = "selective_provider"
 
 
+class ResponseCaseStatus(StrEnum):
+    """Governed lifecycle states for Phase 10 Response Cases."""
+
+    OPEN = "open"
+    ASSESSING = "assessing"
+    PLANNING = "planning"
+    AWAITING_APPROVAL = "awaiting_approval"
+    IN_PROGRESS = "in_progress"
+    MONITORING = "monitoring"
+    CONTAINED = "contained"
+    RESOLVED = "resolved"
+    CLOSED = "closed"
+    REOPENED = "reopened"
+
+
+class ResponsePriority(StrEnum):
+    """Operational response priority levels."""
+
+    INFORMATIONAL = "informational"
+    LOW = "low"
+    MODERATE = "moderate"
+    HIGH = "high"
+    CRITICAL = "critical"
+
+
+class ResponseTaskStatus(StrEnum):
+    """Execution states for human-assigned response tasks."""
+
+    PENDING = "pending"
+    IN_PROGRESS = "in_progress"
+    BLOCKED = "blocked"
+    AWAITING_APPROVAL = "awaiting_approval"
+    COMPLETED = "completed"
+    CANCELLED = "cancelled"
+
+
+class ResponseApprovalStatus(StrEnum):
+    """Authorization states for consequential response actions."""
+
+    PENDING = "pending"
+    APPROVED = "approved"
+    REJECTED = "rejected"
+    EXPIRED = "expired"
+    CANCELLED = "cancelled"
+
+
+class ManualActionVerificationStatus(StrEnum):
+    """Verification states for externally executed manual actions."""
+
+    NOT_VERIFIED = "not_verified"
+    PENDING_VERIFICATION = "pending_verification"
+    VERIFIED = "verified"
+    FAILED = "failed"
+    INCONCLUSIVE = "inconclusive"
+
+
+class PlaybookStatus(StrEnum):
+    """Publication lifecycle for response playbooks."""
+
+    DRAFT = "draft"
+    PUBLISHED = "published"
+    ARCHIVED = "archived"
+
+
+class GuidanceHandoffStatus(StrEnum):
+    """Tracking states for victim protection guidance preparation and handoff."""
+
+    PREPARED = "prepared"
+    HANDED_OFF = "handed_off"
+    ACKNOWLEDGED = "acknowledged"
+    NOT_APPLICABLE = "not_applicable"
+
+
+
 
 
 
