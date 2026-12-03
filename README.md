@@ -2,7 +2,7 @@
 
 > **"See the threat. Connect the evidence. Protect the next victim."**
 
-[![Status: Phase 5 Operational](https://img.shields.io/badge/Status-Phase%205%20Operational-0ea5e9?style=flat-square)](./docs/development/PHASE-5-REPORT.md)
+[![Status: Phase 12 Final Release](https://img.shields.io/badge/Status-Phase%2012%20Final%20Release-0ea5e9?style=flat-square)](./docs/release/FINAL-RELEASE-REPORT.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=flat-square)](./LICENSE)
 [![Security: OWASP ASVS Aligned](https://img.shields.io/badge/Security-ASVS%20Aligned-f97316?style=flat-square)](./docs/security/PHASE-5-SECURITY-REVIEW.md)
 [![Design Standard: Global Human-Quality](https://img.shields.io/badge/Design%20Standard-Antigravity%20Global-8b5cf6?style=flat-square)](./DESIGN.md)
@@ -89,7 +89,11 @@ VYUH is an open-source, local-first cybersecurity command-center and threat inte
 9. **Phase 9 — External Intelligence Integrations** *(Operational & Verified)*
 10. **Phase 10 — Response Desk & Remediation Coordination** *(Operational & Verified)*
 11. **Phase 11 — Security Hardening & Research Evaluation** *(Operational & Verified)*
-12. **Phase 12 — Competition Demonstration, Documentation & Release** *(Pending)*
+12. **Phase 12 — Competition Demonstration, Documentation & Release** *(Complete & Released)*
+
+### Competition & Release Docs
+- [Final Release Report](./docs/release/FINAL-RELEASE-REPORT.md) · [Demo Guide](./docs/release/DEMO-GUIDE.md) · [Known Limitations](./docs/release/KNOWN-LIMITATIONS.md)
+- [Presentation Deck](./presentation/VYUH-Final-Presentation.pptx) · [One-Page Summary](./presentation/ONE-PAGE-SUMMARY.md) · [Judging Q&A](./presentation/JUDGING-QA.md)
 
 ---
 

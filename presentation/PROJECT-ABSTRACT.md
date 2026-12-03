@@ -1,0 +1,13 @@
+# VYUH — Project Abstract
+
+**Title:** VYUH: Unified Digital Threat Intelligence & Protection Platform  
+**Tagline:** See the threat. Connect the evidence. Protect the next victim.  
+**Target Domain:** Privacy-Preserving Cyber Fraud Intelligence, Evidence Preservation, and Human-Led Incident Response  
+
+## Abstract
+
+Digital fraud ecosystems—spanning phishing links, deceptive UPI/payment handles, impersonated KYC portals, and multi-channel social engineering—frequently operate as coordinated campaigns while victim reports remain fragmented across disconnected channels. Individual citizens often lack immediate, explainable triage tools, while analysts and CERT teams struggle to link recurring technical indicators across incidents without exposing sensitive victim personally identifiable information (PII) or relying on opaque black-box scoring.
+
+**VYUH** addresses this gap as a local-first, privacy-conscious cybersecurity intelligence and response coordination platform built with a zero-infrastructure-cost (₹0) architecture. Across twelve structured engineering phases, VYUH integrates: (1) a deterministic **Threat Scanner** for URLs and suspicious messages with explainable rule-level findings; (2) **Privacy-Preserving Incident Reporting** with automated sensitive-data detection (Aadhaar, PAN, UPI, phone, email, card numbers) and explicit reporter consent; (3) an **Encrypted Evidence Vault** utilizing AES-256-GCM encryption at rest and an append-only SHA-256 hash-linked chain-of-custody ledger; (4) **ThreatGraph**, a deterministic entity-resolution and cross-incident relationship engine with generic-infrastructure dampening; (5) **Campaign Detection** to cluster related incidents via high-specificity shared pivots with analyst confirmation workflows; (6) a **Deterministic Composite Risk Engine** producing repeatable, versioned severity scores across incidents, entities, and campaigns; (7) **Opt-In External Intelligence** enrichment with SSRF-protected outbound clients and local caching; and (8) a **Response Desk** coordinating human-approved remediation tasks, manual external reporting logs, and victim protection guidance.
+
+Evaluated under Phase 11 security hardening and benchmarking on Apple Silicon (M4, 16 GB RAM), VYUH achieved zero-failure deterministic risk scoring (`50/50` identical runs), `6/6` sensitive data redaction accuracy, sub-millisecond local core execution (`0.0117 ms` median URL scan latency, `0.0200 ms` median 64 KB AES-256-GCM encryption), and `1.000` precision (`0.600` recall, `0.000` FPR) on a synthetic 30-sample threat-scanner benchmark—demonstrating that explainable, human-in-the-loop cyber fraud intelligence can be deployed securely without cloud lock-in or opaque automation.
