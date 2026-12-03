@@ -2,7 +2,7 @@
  * API client library for Phase 6 ThreatGraph Intelligence Canvas and Workstation.
  */
 
-import { apiRequest } from "@/lib/api";
+import { apiRequest, getApiBase } from "@/lib/api";
 import {
   CommonNeighborsResponse,
   GraphEntityDetailResponse,
@@ -12,8 +12,6 @@ import {
   ThreatGraphCanvasResponse,
   ThreatGraphStats,
 } from "@/types/threatgraph";
-
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 export interface CanvasQueryParams {
   center_id?: string;
@@ -221,5 +219,5 @@ export async function fetchSyncStatus(): Promise<{
 export function getGraphExportUrl(format: "json" | "csv", centerId?: string, depth: number = 2): string {
   const query = new URLSearchParams({ format, depth: depth.toString() });
   if (centerId) query.set("center_id", centerId);
-  return `${API_BASE}/api/v1/analyst/threatgraph/export?${query.toString()}`;
+  return `${getApiBase()}/api/v1/analyst/threatgraph/export?${query.toString()}`;
 }

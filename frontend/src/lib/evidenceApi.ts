@@ -2,7 +2,7 @@
  * API client library for Evidence Vault, Forensics, and Chain of Custody.
  */
 
-import { apiRequest } from "@/lib/api";
+import { apiRequest, getApiBase } from "@/lib/api";
 import {
   CustodyChainVerificationResult,
   EvidenceItem,
@@ -10,8 +10,6 @@ import {
   EvidenceListResponse,
   EvidenceVerificationResult,
 } from "@/types/evidence";
-
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 // ---------------------------------------------------------------------------
 // Citizen Endpoints
@@ -46,11 +44,11 @@ export async function requestEvidenceDeletion(
 }
 
 export function getEvidencePreviewUrl(evidenceId: string): string {
-  return `${API_BASE}/api/v1/evidence/${evidenceId}/preview`;
+  return `${getApiBase()}/api/v1/evidence/${evidenceId}/preview`;
 }
 
 export function getEvidenceDownloadUrl(evidenceId: string): string {
-  return `${API_BASE}/api/v1/evidence/${evidenceId}/download`;
+  return `${getApiBase()}/api/v1/evidence/${evidenceId}/download`;
 }
 
 // ---------------------------------------------------------------------------
