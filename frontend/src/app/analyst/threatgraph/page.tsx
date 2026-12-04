@@ -15,6 +15,7 @@ import {
   FileSpreadsheet,
 } from "lucide-react";
 import { ApplicationShell } from "@/components/ApplicationShell";
+import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { ThreatGraphCanvas } from "@/components/threatgraph/ThreatGraphCanvas";
 import { EntityDetailPanel } from "@/components/threatgraph/EntityDetailPanel";
 import { RelationshipDetailPanel } from "@/components/threatgraph/RelationshipDetailPanel";
@@ -41,6 +42,7 @@ export default function ThreatGraphWorkstationPage() {
   const [stats, setStats] = useState<ThreatGraphStats | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isReconciling, setIsReconciling] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [notification, setNotification] = useState<string | null>(null);
 
   // Search and Filters
@@ -80,10 +82,13 @@ export default function ThreatGraphWorkstationPage() {
         q: searchQuery.trim() || undefined,
       });
 
+      setErrorMessage(null);
       setNodes(res.nodes);
       setEdges(res.edges);
-    } catch {
-      // Handled gracefully
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error ? err.message : "Failed to load ThreatGraph data."
+      );
     } finally {
       setIsLoading(false);
     }
@@ -156,8 +161,27 @@ export default function ThreatGraphWorkstationPage() {
   };
 
   return (
+    <ProtectedRoute requiredRole="analyst">
     <ApplicationShell>
       <div className="flex flex-col h-[calc(100vh-3.5rem)] overflow-hidden bg-vyuh-canvas text-vyuh-text-primary">
+        {errorMessage && (
+          <div
+            role="alert"
+            className="mx-4 mt-3 p-2.5 rounded-sm bg-vyuh-severity-critical-bg border border-vyuh-severity-critical-border flex items-center justify-between text-xs text-vyuh-severity-critical"
+          >
+            <span>{errorMessage}</span>
+            <button
+              type="button"
+              onClick={() => loadGraphData()}
+              className="px-2 py-1 rounded-sm bg-vyuh-elevated border border-vyuh-border-hairline text-vyuh-text-primary font-mono text-[11px]"
+            >
+              Retry
+            </button>
+          </div>
+        )}
+        <div className="px-4 py-1.5 bg-vyuh-elevated/60 border-b border-vyuh-border-subtle text-[11px] font-mono text-vyuh-text-muted">
+          Observed relationships indicate technical indicator overlap for analyst review, not confirmed legal attribution.
+        </div>
         {/* Top Operational Telemetry Bar */}
         <header className="border-b border-vyuh-border-hairline bg-vyuh-elevated px-4 py-2 flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div className="flex items-center space-x-3">
@@ -540,5 +564,6 @@ export default function ThreatGraphWorkstationPage() {
         )}
       </div>
     </ApplicationShell>
+    </ProtectedRoute>
   );
 }

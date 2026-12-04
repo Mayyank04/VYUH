@@ -24,7 +24,7 @@ describe("VYUH Public Landing Page", () => {
     ).toBeDefined();
     expect(screen.getByText("Scan Suspicious URL or Message")).toBeDefined();
     expect(screen.getByText("Create Citizen Account")).toBeDefined();
-    expect(screen.getByText("Sign In")).toBeDefined();
+    expect(screen.getAllByText("Sign In").length).toBeGreaterThan(0);
   });
 
   it("explains all 5 integrated platform workflow stages", () => {
@@ -41,14 +41,16 @@ describe("VYUH Public Landing Page", () => {
     expect(screen.getByText("Risk Engine & Response Desk")).toBeDefined();
   });
 
-  it("displays privacy architecture and responsible-use disclaimers", () => {
+  it("displays privacy architecture, FAQ, and responsible-use disclaimers", () => {
     render(
       <AuthProvider>
         <Home />
       </AuthProvider>
     );
+    expect(screen.getByText("End-to-End Investigation Pipeline")).toBeDefined();
     expect(screen.getByText("Privacy & Security Architecture")).toBeDefined();
     expect(screen.getByText("Responsible-Use & Scope Notice")).toBeDefined();
+    expect(screen.getByText("Frequently Asked Questions")).toBeDefined();
     expect(screen.getByText("not a guarantee of safety")).toBeDefined();
   });
 });

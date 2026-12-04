@@ -15,7 +15,7 @@ import {
   ZoomOut,
   Maximize2,
   RotateCcw,
-  Sparkles,
+  LayoutGrid,
   Layers,
 } from "lucide-react";
 import { GraphEdge, GraphNode } from "@/types/threatgraph";
@@ -616,7 +616,7 @@ export function ThreatGraphCanvas({
       </svg>
 
       {/* Floating Canvas Controls Toolbar */}
-      <div className="absolute bottom-4 left-4 z-10 flex items-center space-x-1.5 bg-vyuh-elevated/90 backdrop-blur-sm border border-vyuh-border-hairline p-1.5 rounded-sm shadow-lg text-vyuh-text-secondary">
+      <div className="absolute bottom-4 left-4 z-10 flex items-center space-x-1.5 bg-vyuh-elevated border border-vyuh-border-hairline p-1.5 rounded-sm shadow-lg text-vyuh-text-secondary">
         <button
           onClick={() => setZoom((z) => Math.min(2.8, z * 1.15))}
           className="p-1.5 hover:text-vyuh-text-primary hover:bg-vyuh-surface rounded-xs transition-colors"
@@ -657,7 +657,7 @@ export function ThreatGraphCanvas({
           title="Re-simulate Force Physics"
           aria-label="Re-simulate Force Physics"
         >
-          <Sparkles className="h-4 w-4" />
+          <LayoutGrid className="h-4 w-4" aria-hidden="true" />
         </button>
         <button
           onClick={() => setShowEdgeLabels(!showEdgeLabels)}
@@ -676,7 +676,7 @@ export function ThreatGraphCanvas({
 
       {/* Loading Overlay */}
       {isLoading && (
-        <div className="absolute inset-0 bg-vyuh-canvas/70 backdrop-blur-xs flex items-center justify-center z-20">
+        <div className="absolute inset-0 bg-vyuh-canvas/85 flex items-center justify-center z-20">
           <div className="flex items-center space-x-3 bg-vyuh-surface border border-vyuh-border-hairline px-4 py-2.5 rounded-sm">
             <div className="w-4 h-4 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin" />
             <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider">

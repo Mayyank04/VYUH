@@ -263,7 +263,7 @@ export default function AnalystEvidenceInventoryPage() {
   const flaggedCount = evidenceList.filter((e) => e.flagged).length;
 
   return (
-    <ProtectedRoute>
+    <ProtectedRoute requiredRole="analyst">
       <ApplicationShell>
         <div className="space-y-6 max-w-7xl mx-auto">
           {/* Header */}

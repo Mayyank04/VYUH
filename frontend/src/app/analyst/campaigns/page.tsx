@@ -50,6 +50,7 @@ export default function AnalystCampaignWorkstationPage() {
   const [stats, setStats] = useState<CampaignStats | null>(null);
   const [campaigns, setCampaigns] = useState<CampaignSummary[]>([]);
   const [totalCampaigns, setTotalCampaigns] = useState(0);
+  const [listError, setListError] = useState<string | null>(null);
   const [selectedCampaignId, setSelectedCampaignId] = useState<string | null>(null);
   const [campaignDetail, setCampaignDetail] = useState<CampaignDetail | null>(null);
   const [graphData, setGraphData] = useState<CampaignGraphResponse | null>(null);
@@ -89,6 +90,7 @@ export default function AnalystCampaignWorkstationPage() {
         status: statusFilter,
         q: searchQuery.trim() || undefined,
       });
+      setListError(null);
       setCampaigns(res.items);
       setTotalCampaigns(res.total);
 
@@ -96,8 +98,8 @@ export default function AnalystCampaignWorkstationPage() {
       if (!selectedCampaignId && res.items.length > 0) {
         setSelectedCampaignId(res.items[0].id);
       }
-    } catch {
-      // Handled gracefully
+    } catch (err) {
+      setListError(err instanceof Error ? err.message : "Failed to load campaigns.");
     } finally {
       setIsLoadingList(false);
     }
@@ -247,6 +249,21 @@ export default function AnalystCampaignWorkstationPage() {
             </div>
           )}
 
+          {listError && (
+            <div
+              role="alert"
+              className="mx-4 mt-3 p-2.5 rounded-sm bg-vyuh-severity-critical-bg border border-vyuh-severity-critical-border flex items-center justify-between text-xs text-vyuh-severity-critical"
+            >
+              <span>{listError}</span>
+              <button
+                type="button"
+                onClick={() => loadCampaigns()}
+                className="px-2 py-1 rounded-sm bg-vyuh-elevated border border-vyuh-border-hairline text-vyuh-text-primary font-mono text-[11px]"
+              >
+                Retry
+              </button>
+            </div>
+          )}
           {/* 2. Main Workstation Area: Split Queue & Dossier */}
           <div className="flex-1 flex overflow-hidden">
             {/* Left Column: Candidate Queue */}

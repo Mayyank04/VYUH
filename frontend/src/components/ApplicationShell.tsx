@@ -266,18 +266,19 @@ export function ApplicationShell({ children }: { children: React.ReactNode }) {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden fixed inset-0 z-40 bg-vyuh-canvas/80 backdrop-blur-sm flex">
+          <div className="md:hidden fixed inset-0 z-40 bg-vyuh-canvas/90 flex">
             <div className="w-64 bg-vyuh-elevated border-r border-vyuh-border-hairline p-4 flex flex-col justify-between h-full">
               <nav className="space-y-1">
                 <div className="flex items-center justify-between pb-3 mb-2 border-b border-vyuh-border-subtle">
                   <span className="text-xs font-mono font-bold text-vyuh-text-primary">
-                    COMMAND NAVIGATION
+                    NAVIGATION
                   </span>
                   <button
                     onClick={() => setMobileMenuOpen(false)}
+                    aria-label="Close navigation menu"
                     className="p-1 rounded-sm text-vyuh-text-secondary hover:text-vyuh-text-primary"
                   >
-                    <X className="h-4 w-4" />
+                    <X className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
 
