@@ -1,7 +1,7 @@
 # VYUH — Vercel & Production Deployment Guide
 
 ## 1. Recommended Production Topology
-- **Frontend:** Vercel (`vercel.json` builds Next.js 15 from `frontend/`).
+- **Frontend:** Vercel with **Root Directory = `frontend`** (`frontend/vercel.json` builds Next.js 15 with `npm ci` and `npm run build`).
 - **Backend:** Persistent Python ASGI host (Render, Railway, Fly.io, or VM) using `backend/Procfile` / `backend/render.yaml` (`uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'`).
 - **Database:** Managed PostgreSQL (`DATABASE_URL=postgresql+asyncpg://...`). SQLite is **blocked** in `ENVIRONMENT=production`.
 - **Evidence Storage:** Durable S3-compatible object storage (`EVIDENCE_STORAGE_BACKEND=s3`, e.g., AWS S3 or Cloudflare R2) with AES-256-GCM encryption applied before upload.
@@ -15,7 +15,8 @@
    - Run `alembic upgrade head` once via `preDeployCommand` / release job (not inside worker startup).
    - Verify `GET https://<your-backend-domain>/api/v1/health` returns `200` with `"database": "connected"`.
 3. **Deploy Frontend on Vercel:**
-   - Connect repository root (uses root `vercel.json`).
+   - Set **Root Directory** to `frontend` (uses `frontend/vercel.json`).
+   - Framework: `Next.js` | Install Command: `npm ci` | Build Command: `npm run build` | Output Directory: default Next.js output (`.next`).
    - Configure `NEXT_PUBLIC_API_URL=https://<your-backend-domain>` in Vercel Environment Variables (Production & Preview). Never place secrets in `NEXT_PUBLIC_*`.
    - Deploy and verify login, CSRF, scanner, report submission, and evidence upload across domains.
 
