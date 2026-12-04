@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import Home from "../src/app/page";
 import { AuthProvider } from "../src/context/AuthContext";
 
@@ -11,8 +11,8 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/",
 }));
 
-describe("VYUH Phase 2 Command Center Overview Interface", () => {
-  it("renders the main command center header and branding", () => {
+describe("VYUH Public Landing Page", () => {
+  it("renders the VYUH branding, tagline, and primary actions", () => {
     render(
       <AuthProvider>
         <Home />
@@ -20,53 +20,35 @@ describe("VYUH Phase 2 Command Center Overview Interface", () => {
     );
     expect(screen.getAllByText("VYUH").length).toBeGreaterThan(0);
     expect(
-      screen.getByText("THREAT INTELLIGENCE & EVIDENCE COMMAND")
-    ).toBeDefined();
-    expect(
       screen.getByText("See the threat. Connect the evidence. Protect the next victim.")
     ).toBeDefined();
+    expect(screen.getByText("Scan Suspicious URL or Message")).toBeDefined();
+    expect(screen.getByText("Create Citizen Account")).toBeDefined();
+    expect(screen.getByText("Sign In")).toBeDefined();
   });
 
-  it("renders the subsystem readiness ledger with 5 configured components", () => {
+  it("explains all 5 integrated platform workflow stages", () => {
     render(
       <AuthProvider>
         <Home />
       </AuthProvider>
     );
-    expect(screen.getByText("Subsystem Readiness Ledger (Phase 1)")).toBeDefined();
-    expect(screen.getByText("FastAPI Telemetry Gateway")).toBeDefined();
-    expect(screen.getByText("Security Middleware & Headers")).toBeDefined();
-    expect(screen.getByText("PostgreSQL Relational Core")).toBeDefined();
+    expect(screen.getByText("How the Platform Works")).toBeDefined();
+    expect(screen.getAllByText("Threat Scanner").length).toBeGreaterThan(0);
+    expect(screen.getByText("Privacy-First Incident Reporting")).toBeDefined();
+    expect(screen.getAllByText("Encrypted Evidence Vault").length).toBeGreaterThan(0);
+    expect(screen.getByText("ThreatGraph & Campaign Detection")).toBeDefined();
+    expect(screen.getByText("Risk Engine & Response Desk")).toBeDefined();
   });
 
-  it("switches to the 15 routes audit register tab", () => {
+  it("displays privacy architecture and responsible-use disclaimers", () => {
     render(
       <AuthProvider>
         <Home />
       </AuthProvider>
     );
-    const routesTab = screen.getByText("Platform Routes Inventory (15 Routes)");
-    fireEvent.click(routesTab);
-    expect(
-      screen.getByText("15 Target Platform Routes Audit Register")
-    ).toBeDefined();
-    expect(screen.getAllByText("Threat IOC Scanner").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("ThreatGraph Canvas").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Evidence Vault").length).toBeGreaterThan(0);
-  });
-
-  it("switches to the anti-ai-slop verification protocol tab", () => {
-    render(
-      <AuthProvider>
-        <Home />
-      </AuthProvider>
-    );
-    const auditTab = screen.getByText("Design Audit & Anti-AI-Slop Rules");
-    fireEvent.click(auditTab);
-    expect(
-      screen.getByText("Anti-AI-Slop Verification Protocol")
-    ).toBeDefined();
-    expect(screen.getByText("[PROHIBITED PATTERNS]")).toBeDefined();
-    expect(screen.getByText("[VERIFIED VYUH DISCIPLINES]")).toBeDefined();
+    expect(screen.getByText("Privacy & Security Architecture")).toBeDefined();
+    expect(screen.getByText("Responsible-Use & Scope Notice")).toBeDefined();
+    expect(screen.getByText("not a guarantee of safety")).toBeDefined();
   });
 });

@@ -4,10 +4,13 @@ import platform
 import sys
 from datetime import UTC, datetime
 
-from fastapi import FastAPI, Request
+import sqlalchemy as sa
+from fastapi import Depends, FastAPI, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.middleware.base import BaseHTTPMiddleware
 
+from app.api.deps import get_db
 from app.api.v1.analyst_campaigns import router as analyst_campaigns_router
 from app.api.v1.analyst_evidence import router as analyst_evidence_router
 from app.api.v1.analyst_incidents import router as analyst_incidents_router
@@ -71,13 +74,22 @@ app.include_router(analyst_response_router, prefix="/api/v1")
 
 
 @app.get("/api/v1/health", tags=["System"])
-async def health_check():
-    """Returns the operational health status of the VYUH backend."""
+async def health_check(response: Response, db: AsyncSession = Depends(get_db)):
+    """Returns operational health status including database connectivity check."""
+    db_status = "connected"
+    try:
+        await db.execute(sa.text("SELECT 1"))
+    except Exception:
+        db_status = "unreachable"
+        response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+
     return {
-        "status": "healthy",
+        "status": "healthy" if db_status == "connected" else "degraded",
         "service": "vyuh-threat-backend",
         "version": settings.VERSION,
         "environment": settings.ENVIRONMENT,
+        "database": db_status,
+        "evidence_storage": settings.EVIDENCE_STORAGE_BACKEND,
         "timestamp": datetime.now(UTC).isoformat(),
     }
 
@@ -113,6 +125,6 @@ async def system_info():
         "project": settings.PROJECT_NAME,
         "tagline": "See the threat. Connect the evidence. Protect the next victim.",
         "design_standard": "Antigravity Global Frontend Design Quality Standard",
-        "phase": 2,
-        "phase_status": "Phase 2 Database, Auth, RBAC & Application Shell Operational",
+        "phase": 12,
+        "phase_status": "Phase 12 Release Operational",
     }

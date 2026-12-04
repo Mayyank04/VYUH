@@ -7,145 +7,280 @@ import { ApplicationShell } from "@/components/ApplicationShell";
 import { ServiceStatusPanel } from "@/components/ServiceStatusPanel";
 import { useAuth } from "@/context/AuthContext";
 import {
-  Shield,
-  User,
-  Key,
-  Clock,
-  Terminal,
-  Search,
-  FileSpreadsheet,
+  ArrowRight,
   FileCheck2,
+  FileSpreadsheet,
+  Gauge,
+  Globe,
+  Key,
+  PhoneCall,
+  Radio,
+  Search,
   Share2,
-  ExternalLink,
+  ShieldAlert,
+  Workflow,
 } from "lucide-react";
 
 export default function DashboardPage() {
   const { user } = useAuth();
+  const isAnalystOrAdmin = user?.role === "analyst" || user?.role === "administrator";
+
+  const citizenSteps = [
+    {
+      step: "1",
+      title: "Check a Suspicious URL or Message",
+      description:
+        "Paste a suspicious link, SMS, or WhatsApp text into the local Threat Scanner to inspect heuristic risk signals before interacting.",
+      href: "/scanner",
+      cta: "Open Threat Scanner",
+      icon: Search,
+    },
+    {
+      step: "2",
+      title: "Submit an Incident Report",
+      description:
+        "Use the 4-step reporting desk to document what happened. Sensitive identifiers like Aadhaar or card numbers are scrubbed automatically.",
+      href: "/reports",
+      cta: "Report an Incident",
+      icon: FileSpreadsheet,
+    },
+    {
+      step: "3",
+      title: "Upload Evidence & Track Status",
+      description:
+        "Open any submitted report to attach screenshots or message captures (encrypted with AES-256-GCM) and track analyst review updates.",
+      href: "/reports",
+      cta: "View My Reports",
+      icon: FileCheck2,
+    },
+  ];
+
+  const analystWorkspaces = [
+    {
+      title: "Analyst Triage Queue",
+      description: "Review incoming citizen reports, assign priority, and manage lifecycle states.",
+      href: "/analyst/reports",
+      icon: ShieldAlert,
+    },
+    {
+      title: "Global Evidence Vault",
+      description: "Verify SHA-256 integrity and inspect hash-linked chain-of-custody ledgers.",
+      href: "/analyst/evidence",
+      icon: FileCheck2,
+    },
+    {
+      title: "ThreatGraph Canvas",
+      description: "Explore cross-incident entity relationships, paths, and generic-infra dampening.",
+      href: "/analyst/threatgraph",
+      icon: Share2,
+    },
+    {
+      title: "Campaign Detection",
+      description: "Review clustered campaign candidates, supporting pivots, and split/merge actions.",
+      href: "/analyst/campaigns",
+      icon: Workflow,
+    },
+    {
+      title: "Risk Intelligence",
+      description: "Inspect deterministic 0–100 risk scores, factor breakdowns, and overrides.",
+      href: "/analyst/risk",
+      icon: Gauge,
+    },
+    {
+      title: "External Intelligence",
+      description: "Run strictly opt-in, manual indicator lookups across configured providers.",
+      href: "/analyst/intelligence",
+      icon: Globe,
+    },
+    {
+      title: "Response Desk",
+      description: "Coordinate playbooks, Lead Analyst approvals, manual logs, and victim guidance.",
+      href: "/analyst/response",
+      icon: Radio,
+    },
+  ];
 
   return (
     <ProtectedRoute>
       <ApplicationShell>
-        <div className="space-y-6 max-w-6xl mx-auto">
-          {/* Top Banner / Operator Greeting */}
+        <div className="space-y-6 max-w-6xl mx-auto pb-8">
+          {/* Operator Greeting Banner */}
           <div className="border border-vyuh-border-hairline bg-vyuh-elevated rounded-sm p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
-              <div className="flex items-center space-x-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-sm bg-vyuh-accent/15 border border-vyuh-accent/40 text-vyuh-accent">
-                  AUTHENTICATED OPERATOR
+                  AUTHENTICATED SESSION
                 </span>
                 <span className="text-[11px] font-mono text-vyuh-text-muted">
-                  SESSION ID: ACTIVE
+                  ROLE: {user?.role.toUpperCase()}
                 </span>
               </div>
               <h1 className="text-lg sm:text-xl font-bold tracking-tight text-vyuh-text-primary">
-                Welcome back, {user?.display_name || "Investigator"}
+                Welcome, {user?.display_name || "User"}
               </h1>
-              <p className="text-xs text-vyuh-text-secondary font-mono">
-                Assigned Role: <strong className="text-vyuh-text-code">[{user?.role.toUpperCase()}]</strong> &bull; Status: <strong className="text-vyuh-evidence-verified">[{user?.account_status.toUpperCase()}]</strong>
+              <p className="text-xs text-vyuh-text-secondary">
+                {isAnalystOrAdmin
+                  ? "Select an investigative workspace below to triage reports, inspect ThreatGraph links, or coordinate response cases."
+                  : "Check suspicious links, report cyber fraud, upload supporting evidence, or track your existing reports."}
               </p>
             </div>
 
-            <div className="flex items-center space-x-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href="/scanner"
+                className="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-mono font-semibold rounded-sm bg-vyuh-accent text-vyuh-canvas hover:bg-vyuh-accent-hover transition-colors"
+              >
+                <Search className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Quick Scan</span>
+              </Link>
               <Link
                 href="/settings"
                 className="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-mono rounded-sm bg-vyuh-surface border border-vyuh-border-hairline hover:border-vyuh-border-strong text-vyuh-text-primary transition-colors"
               >
-                <Key className="h-3.5 w-3.5 text-vyuh-accent" />
-                <span>Manage Sessions</span>
+                <Key className="h-3.5 w-3.5 text-vyuh-accent" aria-hidden="true" />
+                <span>Account &amp; Sessions</span>
               </Link>
             </div>
           </div>
 
-          {/* Quick Account Telemetry Summary */}
+          {/* Account Summary Strip */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs">
             <div className="border border-vyuh-border-hairline bg-vyuh-surface p-3.5 rounded-sm space-y-1">
-              <div className="text-[10px] text-vyuh-text-muted uppercase">Identity ID</div>
-              <div className="text-xs text-vyuh-text-code truncate">{user?.id}</div>
-              <div className="text-[10px] text-vyuh-text-secondary">UUIDv4 Cryptographic Identity</div>
-            </div>
-
-            <div className="border border-vyuh-border-hairline bg-vyuh-surface p-3.5 rounded-sm space-y-1">
-              <div className="text-[10px] text-vyuh-text-muted uppercase">Verified Contact</div>
-              <div className="text-xs text-vyuh-text-primary truncate">{user?.email}</div>
-              <div className="text-[10px] text-vyuh-evidence-verified">Normalized RFC Compliant</div>
-            </div>
-
-            <div className="border border-vyuh-border-hairline bg-vyuh-surface p-3.5 rounded-sm space-y-1">
-              <div className="text-[10px] text-vyuh-text-muted uppercase">Last Session Check</div>
-              <div className="text-xs text-vyuh-text-primary truncate">
-                {user?.last_login_at ? new Date(user.last_login_at).toLocaleTimeString() : "Current Session"}
+              <div className="text-[10px] text-vyuh-text-muted uppercase">Account Role</div>
+              <div className="text-xs text-vyuh-text-code uppercase font-semibold">
+                {user?.role}
               </div>
-              <div className="text-[10px] text-vyuh-text-secondary">Server-side HttpOnly Validated</div>
+              <div className="text-[10px] text-vyuh-text-secondary">
+                Status: {user?.account_status}
+              </div>
+            </div>
+
+            <div className="border border-vyuh-border-hairline bg-vyuh-surface p-3.5 rounded-sm space-y-1">
+              <div className="text-[10px] text-vyuh-text-muted uppercase">Registered Email</div>
+              <div className="text-xs text-vyuh-text-primary truncate">{user?.email}</div>
+              <div className="text-[10px] text-vyuh-evidence-verified">Verified Format</div>
+            </div>
+
+            <div className="border border-vyuh-border-hairline bg-vyuh-surface p-3.5 rounded-sm space-y-1">
+              <div className="text-[10px] text-vyuh-text-muted uppercase">Last Sign-In</div>
+              <div className="text-xs text-vyuh-text-primary truncate">
+                {user?.last_login_at
+                  ? new Date(user.last_login_at).toLocaleString()
+                  : "Current Session"}
+              </div>
+              <div className="text-[10px] text-vyuh-text-secondary">
+                HttpOnly Cookie + CSRF Protected
+              </div>
             </div>
           </div>
 
-          {/* Core Modules Grid (Phase 2 Operational Status + Future Slices) */}
+          {/* Role-Specific Primary Workflows */}
+          {isAnalystOrAdmin ? (
+            <section aria-labelledby="analyst-workspaces-heading" className="space-y-3">
+              <h2
+                id="analyst-workspaces-heading"
+                className="text-xs font-mono font-semibold uppercase tracking-wider text-vyuh-text-secondary"
+              >
+                Analyst &amp; Investigation Workspaces
+              </h2>
+              <div className="border border-vyuh-border-hairline bg-vyuh-surface rounded-sm divide-y divide-vyuh-border-subtle">
+                {analystWorkspaces.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="p-4 flex items-center justify-between gap-4 hover:bg-vyuh-surface-hover transition-colors"
+                    >
+                      <div className="flex items-start space-x-3">
+                        <Icon className="h-4 w-4 text-vyuh-accent shrink-0 mt-0.5" aria-hidden="true" />
+                        <div className="space-y-0.5">
+                          <div className="text-sm font-semibold text-vyuh-text-primary">
+                            {item.title}
+                          </div>
+                          <p className="text-xs text-vyuh-text-secondary">{item.description}</p>
+                        </div>
+                      </div>
+                      <ArrowRight className="h-4 w-4 text-vyuh-text-muted shrink-0" aria-hidden="true" />
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+          ) : (
+            <section aria-labelledby="citizen-guide-heading" className="space-y-3">
+              <h2
+                id="citizen-guide-heading"
+                className="text-xs font-mono font-semibold uppercase tracking-wider text-vyuh-text-secondary"
+              >
+                What You Can Do Here
+              </h2>
+              <div className="border border-vyuh-border-hairline bg-vyuh-surface rounded-sm divide-y divide-vyuh-border-subtle">
+                {citizenSteps.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.step}
+                      className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    >
+                      <div className="flex items-start space-x-3">
+                        <span className="h-6 w-6 rounded-sm bg-vyuh-elevated border border-vyuh-border-hairline flex items-center justify-center text-xs font-mono font-bold text-vyuh-accent shrink-0">
+                          {item.step}
+                        </span>
+                        <div className="space-y-1">
+                          <div className="flex items-center space-x-2">
+                            <Icon className="h-3.5 w-3.5 text-vyuh-text-secondary" aria-hidden="true" />
+                            <h3 className="text-sm font-semibold text-vyuh-text-primary">
+                              {item.title}
+                            </h3>
+                          </div>
+                          <p className="text-xs text-vyuh-text-secondary max-w-2xl leading-relaxed">
+                            {item.description}
+                          </p>
+                        </div>
+                      </div>
+                      <Link
+                        href={item.href}
+                        className="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-mono font-medium rounded-sm bg-vyuh-elevated border border-vyuh-border-hairline hover:border-vyuh-border-strong text-vyuh-text-primary shrink-0 self-start sm:self-center transition-colors"
+                      >
+                        <span>{item.cta}</span>
+                        <ArrowRight className="h-3 w-3 text-vyuh-accent" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          {/* Bottom Split: Official Resources + Live Backend Telemetry */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <ServiceStatusPanel />
-
-            {/* Intentional Empty State & Future Modules Preview */}
-            <div className="border border-vyuh-border-hairline bg-vyuh-surface rounded-sm p-4 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-vyuh-border-subtle">
+            <div className="border border-vyuh-border-hairline bg-vyuh-surface rounded-sm p-4 space-y-3">
+              <div className="flex items-center space-x-2 pb-2 border-b border-vyuh-border-subtle">
+                <PhoneCall className="h-4 w-4 text-vyuh-accent" aria-hidden="true" />
                 <h2 className="text-xs font-mono font-semibold uppercase tracking-wider text-vyuh-text-secondary">
-                  Investigative Capabilities Status
+                  Official Cybercrime Assistance Resources
                 </h2>
-                <span className="text-[11px] font-mono text-vyuh-text-muted">
-                  Phase 2 Foundation
-                </span>
               </div>
-
-              <div className="space-y-3">
-                <div className="p-3 rounded-sm bg-vyuh-elevated border border-vyuh-border-hairline space-y-1.5">
-                  <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="font-semibold text-vyuh-text-primary flex items-center space-x-1.5">
-                      <Search className="h-3.5 w-3.5 text-vyuh-text-muted" />
-                      <span>Threat IOC Scanner</span>
-                    </span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded-sm bg-vyuh-surface border border-vyuh-border-hairline text-vyuh-text-muted">
-                      [PHASE 3 QUEUED]
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-vyuh-text-muted">
-                    Multi-source hash, domain, and IP reputation analysis scheduled for implementation in Phase 3.
-                  </p>
-                </div>
-
-                <div className="p-3 rounded-sm bg-vyuh-elevated border border-vyuh-border-hairline space-y-1.5">
-                  <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="font-semibold text-vyuh-text-primary flex items-center space-x-1.5">
-                      <FileSpreadsheet className="h-3.5 w-3.5 text-vyuh-text-muted" />
-                      <span>Incident Reporting</span>
-                    </span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded-sm bg-vyuh-surface border border-vyuh-border-hairline text-vyuh-text-muted">
-                      [PHASE 4 QUEUED]
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-vyuh-text-muted">
-                    Digital fraud and victim reporting workflows scheduled for Phase 4.
-                  </p>
-                </div>
-
-                <div className="p-3 rounded-sm bg-vyuh-elevated border border-vyuh-border-hairline space-y-1.5">
-                  <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="font-semibold text-vyuh-text-primary flex items-center space-x-1.5">
-                      <FileCheck2 className="h-3.5 w-3.5 text-vyuh-text-muted" />
-                      <span>Evidence Cryptographic Vault</span>
-                    </span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded-sm bg-vyuh-surface border border-vyuh-border-hairline text-vyuh-text-muted">
-                      [PHASE 5 QUEUED]
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-vyuh-text-muted">
-                    Immutable SHA-256 evidence provenance and chain-of-custody tracking scheduled for Phase 5.
-                  </p>
-                </div>
-              </div>
-
-              {/* Anti-Slop Truth Disclosure */}
-              <div className="p-2.5 rounded-sm bg-vyuh-canvas border border-vyuh-border-subtle text-[11px] font-mono text-vyuh-text-muted">
-                <strong>Zero Fabricated Telemetry:</strong> In accordance with VYUH core standards, no mock attack counts or invented statistics are presented.
-              </div>
+              <p className="text-xs text-vyuh-text-secondary leading-relaxed">
+                VYUH assists with evidence preservation and threat analysis, but does not replace
+                official banking fraud desks or law enforcement. If money has been debited or an
+                account compromised:
+              </p>
+              <ul className="space-y-1.5 text-xs text-vyuh-text-secondary font-mono">
+                <li>
+                  &bull; India National Cybercrime Helpline:{" "}
+                  <strong className="text-vyuh-text-primary">1930</strong>
+                </li>
+                <li>
+                  &bull; National Cybercrime Reporting Portal:{" "}
+                  <span className="text-vyuh-text-code">cybercrime.gov.in</span>
+                </li>
+                <li>&bull; Contact your bank immediately to freeze affected UPI IDs or cards.</li>
+              </ul>
             </div>
+
+            <ServiceStatusPanel />
           </div>
         </div>
       </ApplicationShell>

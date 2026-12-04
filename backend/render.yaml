@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: vyuh-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    preDeployCommand: alembic upgrade head
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: SESSION_COOKIE_SAMESITE
+        value: none
+      - key: EVIDENCE_STORAGE_BACKEND
+        value: s3
+      - key: EXTERNAL_INTEL_ENABLED
+        value: "false"
+      - key: SECRET_KEY
+        sync: false
+      - key: EVIDENCE_ENCRYPTION_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: BACKEND_CORS_ORIGINS
+        sync: false
+      - key: EVIDENCE_S3_BUCKET
+        sync: false
+      - key: EVIDENCE_S3_REGION
+        sync: false
+      - key: EVIDENCE_S3_ENDPOINT_URL
+        sync: false
+      - key: EVIDENCE_S3_ACCESS_KEY_ID
+        sync: false
+      - key: EVIDENCE_S3_SECRET_ACCESS_KEY
+        sync: false

@@ -198,7 +198,7 @@ export default function ReportsHubPage() {
       await deleteMyReport(id);
       await loadHistory();
     } catch (err: unknown) {
-      alert(err instanceof Error ? err.message : "Failed to delete report.");
+      setErrorMessage(err instanceof Error ? err.message : "Failed to delete report.");
     }
   };
 

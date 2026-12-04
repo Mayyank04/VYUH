@@ -35,18 +35,25 @@ class Settings(BaseSettings):
     SECRET_KEY: str = "dev-secret-key-change-in-production-vyuh-cybersecurity-platform"
 
     @model_validator(mode="after")
-    def validate_production_secret(self) -> "Settings":
-        """Prevents accidental deployment in production with the default development SECRET_KEY."""
-        if (
-            self.ENVIRONMENT.lower() == "production"
-            and self.SECRET_KEY == "dev-secret-key-change-in-production-vyuh-cybersecurity-platform"
-        ):
-            raise ValueError("SECRET_KEY must be overridden in production environments.")
+    def validate_production_config(self) -> "Settings":
+        """Enforces strict security and persistence invariants in production."""
+        if self.ENVIRONMENT.lower() == "production":
+            if self.SECRET_KEY == "dev-secret-key-change-in-production-vyuh-cybersecurity-platform":
+                raise ValueError("SECRET_KEY must be overridden in production environments.")
+            if self.DATABASE_URL.strip().lower().startswith("sqlite"):
+                raise ValueError("SQLite is not permitted in production; configure PostgreSQL DATABASE_URL.")
+            if "*" in self.BACKEND_CORS_ORIGINS:
+                raise ValueError("Wildcard CORS origin '*' is prohibited when credentials are enabled.")
+            if not self.EVIDENCE_ENCRYPTION_KEY.strip():
+                raise ValueError("EVIDENCE_ENCRYPTION_KEY must be explicitly set in production.")
+            if self.EVIDENCE_STORAGE_BACKEND.lower() == "s3" and not self.EVIDENCE_S3_BUCKET.strip():
+                raise ValueError("EVIDENCE_S3_BUCKET is required when EVIDENCE_STORAGE_BACKEND=s3.")
         return self
     SESSION_COOKIE_NAME: str = "vyuh_session"
     SESSION_LIFETIME_SECONDS: int = 86400 * 7  # 7 days
     CSRF_COOKIE_NAME: str = "vyuh_csrf"
     SESSION_COOKIE_SAMESITE: str = "lax"
+    SESSION_COOKIE_DOMAIN: str | None = None
 
     @property
     def session_cookie_secure(self) -> bool:
@@ -61,11 +68,25 @@ class Settings(BaseSettings):
     # Rate Limiting
     RATE_LIMIT_PER_MINUTE: int = 120
     AUTH_RATE_LIMIT_PER_MINUTE: int = 15
-
-    # Evidence Vault Settings (Phase 5)
-    EVIDENCE_STORAGE_PATH: str = Field(
-        default="data/evidence", description="Base private directory for encrypted evidence vault"
+    RATE_LIMIT_REDIS_URL: str = Field(
+        default="", description="Optional Redis URL for shared multi-worker rate limiting"
     )
+
+    # Evidence Vault Settings (Phase 5 + Production Object Storage)
+    EVIDENCE_STORAGE_BACKEND: str = Field(
+        default="local", description="Storage adapter: 'local' (dev/test) or 's3' (durable object storage)"
+    )
+    EVIDENCE_STORAGE_PATH: str = Field(
+        default="data/evidence", description="Base private directory for local encrypted evidence vault"
+    )
+    EVIDENCE_S3_BUCKET: str = Field(default="", description="S3-compatible bucket name for durable evidence")
+    EVIDENCE_S3_REGION: str = Field(default="ap-south-1", description="S3 region")
+    EVIDENCE_S3_ENDPOINT_URL: str = Field(
+        default="", description="Optional custom S3-compatible endpoint URL (e.g. Cloudflare R2 / MinIO)"
+    )
+    EVIDENCE_S3_ACCESS_KEY_ID: str = Field(default="", description="S3 access key ID")
+    EVIDENCE_S3_SECRET_ACCESS_KEY: str = Field(default="", description="S3 secret access key")
+    EVIDENCE_S3_PREFIX: str = Field(default="vyuh-evidence/", description="Object key prefix inside bucket")
     EVIDENCE_ENCRYPTION_KEY: str = Field(
         default="", description="Base64 32-byte key for AES-256-GCM encryption at rest"
     )

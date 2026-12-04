@@ -54,6 +54,6 @@ async def test_system_info_endpoint():
         response = await client.get("/api/v1/system/info")
         assert response.status_code == 200
         data = response.json()
-        assert data["phase"] == 2
+        assert data["phase"] == 12
         assert "VYUH" in data["project"]
         assert "See the threat. Connect the evidence." in data["tagline"]

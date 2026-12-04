@@ -73,7 +73,7 @@ export default function RegisterPage() {
             CITIZEN INVESTIGATOR REGISTRATION
           </h1>
           <p className="text-xs text-vyuh-text-muted">
-            Join the decentralized community combating digital threats and cyber fraud.
+            Create a citizen account to scan suspicious links, report digital fraud, and track your evidence safely.
           </p>
         </div>
 

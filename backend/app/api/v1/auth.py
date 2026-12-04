@@ -45,6 +45,7 @@ router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 def _set_auth_cookies(response: Response, raw_session_token: str, csrf_token: str) -> None:
     """Sets HttpOnly session cookie and accessible CSRF cookie."""
+    cookie_domain = settings.SESSION_COOKIE_DOMAIN or None
     response.set_cookie(
         key=settings.SESSION_COOKIE_NAME,
         value=raw_session_token,
@@ -52,6 +53,7 @@ def _set_auth_cookies(response: Response, raw_session_token: str, csrf_token: st
         httponly=True,
         samesite=settings.SESSION_COOKIE_SAMESITE,
         secure=settings.session_cookie_secure,
+        domain=cookie_domain,
         path="/",
     )
     response.set_cookie(
@@ -61,14 +63,28 @@ def _set_auth_cookies(response: Response, raw_session_token: str, csrf_token: st
         httponly=False,  # Client JavaScript must read this to populate X-CSRF-Token header
         samesite=settings.SESSION_COOKIE_SAMESITE,
         secure=settings.session_cookie_secure,
+        domain=cookie_domain,
         path="/",
     )
 
 
 def _clear_auth_cookies(response: Response) -> None:
     """Clears authentication and CSRF cookies."""
-    response.delete_cookie(key=settings.SESSION_COOKIE_NAME, path="/")
-    response.delete_cookie(key=settings.CSRF_COOKIE_NAME, path="/")
+    cookie_domain = settings.SESSION_COOKIE_DOMAIN or None
+    response.delete_cookie(
+        key=settings.SESSION_COOKIE_NAME,
+        path="/",
+        domain=cookie_domain,
+        samesite=settings.SESSION_COOKIE_SAMESITE,
+        secure=settings.session_cookie_secure,
+    )
+    response.delete_cookie(
+        key=settings.CSRF_COOKIE_NAME,
+        path="/",
+        domain=cookie_domain,
+        samesite=settings.SESSION_COOKIE_SAMESITE,
+        secure=settings.session_cookie_secure,
+    )
 
 
 @router.post("/register", response_model=AuthSuccessResponse, status_code=status.HTTP_201_CREATED)

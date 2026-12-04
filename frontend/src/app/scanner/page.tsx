@@ -469,6 +469,9 @@ export default function ScannerPage() {
                 <p className="text-xs text-vyuh-text-secondary leading-relaxed max-w-2xl">
                   {currentResult.summary}
                 </p>
+                <p className="text-[11px] font-mono text-vyuh-text-muted">
+                  Notice: Static heuristic analysis surfaces risk indicators and is not a guarantee of safety. Never open untrusted links directly.
+                </p>
               </div>
 
               {/* Score Display Card */}
