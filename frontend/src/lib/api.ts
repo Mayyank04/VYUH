@@ -1,3 +1,5 @@
+import { ApiError } from "@/lib/errors/apiError";
+
 function validateHttpUrl(raw: string, varName: string): string {
   const trimmed = raw.trim().replace(/\/+$/, "");
   let parsed: URL;
@@ -59,24 +61,42 @@ export async function apiRequest<T>(
     }
   }
 
-  const response = await fetch(url, {
-    ...options,
-    headers,
-    credentials: "include",
-  });
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      ...options,
+      headers,
+      credentials: "include",
+    });
+  } catch {
+    throw new ApiError(
+      "Unable to reach the VYUH API server. Check your connection and try again.",
+      0,
+      "NETWORK_ERROR"
+    );
+  }
 
   if (!response.ok) {
     let errorDetail = `Request failed with status ${response.status}`;
+    let errorCode = `HTTP_${response.status}`;
+    let requestId: string | undefined = response.headers.get("X-Request-ID") || undefined;
+
     try {
       const errorJson = await response.json();
-      if (errorJson && typeof errorJson.detail === "string") {
+      if (errorJson?.error?.message && typeof errorJson.error.message === "string") {
+        errorDetail = errorJson.error.message;
+        errorCode = errorJson.error.code || errorCode;
+        requestId = errorJson.error.request_id || requestId;
+      } else if (errorJson && typeof errorJson.detail === "string") {
         errorDetail = errorJson.detail;
       }
     } catch {
-      // Use fallback errorDetail
+      // Preserve fallback message
     }
-    throw new Error(errorDetail);
+    throw new ApiError(errorDetail, response.status, errorCode, requestId);
   }
 
   return response.json() as Promise<T>;
 }
+
+export { ApiError };

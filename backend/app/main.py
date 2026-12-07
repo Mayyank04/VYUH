@@ -5,25 +5,15 @@ import sys
 from datetime import UTC, datetime
 
 import sqlalchemy as sa
-from fastapi import Depends, FastAPI, Request, Response, status
+from fastapi import Depends, FastAPI, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.ext.asyncio import AsyncSession
-from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.api.deps import get_db
-from app.api.v1.analyst_campaigns import router as analyst_campaigns_router
-from app.api.v1.analyst_evidence import router as analyst_evidence_router
-from app.api.v1.analyst_incidents import router as analyst_incidents_router
-from app.api.v1.analyst_intelligence import router as analyst_intelligence_router
-from app.api.v1.analyst_response import router as analyst_response_router
-from app.api.v1.analyst_risk import router as analyst_risk_router
-from app.api.v1.analyst_threatgraph import router as analyst_threatgraph_router
-from app.api.v1.auth import router as auth_router
-from app.api.v1.evidence import router as evidence_router
-from app.api.v1.incidents import router as incidents_router
-from app.api.v1.scanner import router as scanner_router
-from app.api.v1.users import router as users_router
+from app.api.router import api_v1_router
 from app.core.config import settings
+from app.core.exceptions import register_exception_handlers
+from app.core.middleware import RequestIDMiddleware, SecurityHeadersMiddleware
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -33,22 +23,9 @@ app = FastAPI(
     redoc_url="/redoc" if settings.ENVIRONMENT != "production" else None,
 )
 
-
-class SecurityHeadersMiddleware(BaseHTTPMiddleware):
-    """Enforces strict security headers across all API responses."""
-
-    async def dispatch(self, request: Request, call_next):
-        response = await call_next(request)
-        response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["X-Frame-Options"] = "DENY"
-        response.headers["X-XSS-Protection"] = "1; mode=block"
-        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
-        response.headers["Content-Security-Policy"] = "default-src 'self'; frame-ancestors 'none';"
-        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
-        return response
-
-
-# Security Middleware Stack
+# Global Exception Handlers & Security Middleware Stack
+register_exception_handlers(app)
+app.add_middleware(RequestIDMiddleware)
 app.add_middleware(SecurityHeadersMiddleware)
 app.add_middleware(
     CORSMiddleware,
@@ -58,19 +35,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# API Routers
-app.include_router(auth_router, prefix="/api/v1")
-app.include_router(users_router, prefix="/api/v1")
-app.include_router(scanner_router, prefix="/api/v1")
-app.include_router(incidents_router, prefix="/api/v1")
-app.include_router(analyst_incidents_router, prefix="/api/v1")
-app.include_router(evidence_router, prefix="/api/v1")
-app.include_router(analyst_evidence_router, prefix="/api/v1")
-app.include_router(analyst_threatgraph_router, prefix="/api/v1")
-app.include_router(analyst_campaigns_router, prefix="/api/v1")
-app.include_router(analyst_risk_router, prefix="/api/v1")
-app.include_router(analyst_intelligence_router, prefix="/api/v1")
-app.include_router(analyst_response_router, prefix="/api/v1")
+# Versioned API Router (/api/v1/*)
+app.include_router(api_v1_router)
 
 
 @app.get("/api/v1/health", tags=["System"])

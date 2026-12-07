@@ -88,3 +88,19 @@ def test_s3_adapter_encrypts_before_upload_and_blocks_traversal():
 
     decrypted = mgr.read_evidence(rel_key)
     assert decrypted == plaintext
+
+
+@pytest.mark.asyncio
+async def test_request_id_and_structured_error_envelope():
+    from httpx import ASGITransport, AsyncClient
+
+    from app.main import app
+
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        resp = await client.get("/api/v1/auth/me")
+        assert resp.status_code == 401
+        assert "x-request-id" in resp.headers
+        body = resp.json()
+        assert body["error"]["code"] == "HTTP_401"
+        assert body["error"]["request_id"] == resp.headers["x-request-id"]

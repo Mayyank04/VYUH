@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from "next/font/google";
+import { IBM_Plex_Mono, Newsreader, Source_Sans_3 } from "next/font/google";
 import { AuthProvider } from "@/context/AuthContext";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { ToastProvider } from "@/components/ui/Toast";
@@ -12,7 +12,7 @@ const newsreader = Newsreader({
   display: "swap",
 });
 
-const ibmPlexSans = IBM_Plex_Sans({
+const sourceSans = Source_Sans_3({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
@@ -40,7 +40,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
+      className={`${newsreader.variable} ${sourceSans.variable} ${ibmPlexMono.variable}`}
     >
       <body className="min-h-screen bg-vyuh-canvas text-vyuh-text-primary font-sans antialiased selection:bg-vyuh-accent/20 selection:text-vyuh-text-primary">
         <ThemeProvider>
