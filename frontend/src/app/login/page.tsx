@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
-import { Shield, Eye, EyeOff, Loader2, AlertCircle } from "lucide-react";
+import { Shield, Eye, EyeOff, Loader2, AlertCircle, Lock, CheckCircle2 } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -16,7 +16,6 @@ export default function LoginPage() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // If already logged in, redirect to dashboard
   React.useEffect(() => {
     if (isAuthenticated) {
       router.push("/dashboard");
@@ -27,142 +26,168 @@ export default function LoginPage() {
     e.preventDefault();
     setErrorMessage(null);
 
-    if (!email || !password) {
-      setErrorMessage("Please enter both email address and password.");
+    if (!email.trim() || !password) {
+      setErrorMessage("Please enter both your email address and password.");
       return;
     }
 
     setIsSubmitting(true);
     try {
-      await login(email, password);
+      await login(email.trim(), password);
       router.push("/dashboard");
     } catch (err: unknown) {
-      if (err instanceof Error) {
-        setErrorMessage(err.message);
-      } else {
-        setErrorMessage("An unexpected authentication error occurred.");
-      }
+      setErrorMessage(
+        err instanceof Error ? err.message : "An unexpected authentication error occurred."
+      );
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-vyuh-canvas flex flex-col justify-center items-center p-4">
-      <div className="w-full max-w-sm space-y-6">
-        {/* Brand Header */}
-        <div className="text-center space-y-2">
-          <Link href="/" className="inline-flex items-center space-x-2">
-            <div className="h-7 w-7 rounded-sm bg-vyuh-surface border border-vyuh-border-hairline flex items-center justify-center text-vyuh-accent">
-              <Shield className="h-4 w-4" aria-hidden="true" />
-            </div>
-            <span className="font-mono text-base font-bold tracking-wider text-vyuh-text-primary">
-              VYUH
-            </span>
-          </Link>
-          <h1 className="text-sm font-mono font-semibold text-vyuh-text-secondary">
-            THREAT INTELLIGENCE AUTHENTICATION
-          </h1>
-          <p className="text-xs text-vyuh-text-muted">
-            Enter your credentials to access the investigative workspace.
+    <div className="min-h-screen bg-vyuh-canvas text-vyuh-text-primary grid grid-cols-1 lg:grid-cols-12">
+      {/* Left Brand & Security Context */}
+      <div className="hidden lg:flex lg:col-span-5 bg-vyuh-elevated border-r border-vyuh-border-subtle p-12 flex-col justify-between">
+        <Link href="/" className="inline-flex items-center gap-2.5">
+          <div className="h-8 w-8 rounded-md bg-vyuh-accent text-white flex items-center justify-center shadow-tactile">
+            <Shield className="h-4 w-4" aria-hidden="true" />
+          </div>
+          <span className="font-semibold text-base tracking-tight">VYUH</span>
+        </Link>
+
+        <div className="space-y-5 max-w-sm">
+          <h2 className="text-2xl font-semibold tracking-tight text-vyuh-text-primary leading-snug">
+            See the threat. Connect the evidence. Protect the next victim.
+          </h2>
+          <p className="text-sm text-vyuh-text-secondary leading-relaxed">
+            Sign in to track your incident reports, upload encrypted evidence, or access your
+            assigned analyst investigation workspace.
           </p>
+          <ul className="space-y-2.5 text-xs text-vyuh-text-secondary pt-2">
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 text-vyuh-evidence-verified shrink-0" aria-hidden="true" />
+              <span>HttpOnly server-side sessions with CSRF protection</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 text-vyuh-evidence-verified shrink-0" aria-hidden="true" />
+              <span>Role-isolated access for citizens and analysts</span>
+            </li>
+          </ul>
         </div>
 
-        {/* Login Form Container */}
-        <div className="border border-vyuh-border-hairline bg-vyuh-surface rounded-sm p-5 space-y-4 shadow-tactile">
-          {errorMessage && (
-            <div
-              role="alert"
-              className="p-3 rounded-sm bg-vyuh-severity-critical-bg border border-vyuh-severity-critical-border flex items-start space-x-2 text-xs text-vyuh-severity-critical"
-            >
-              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>{errorMessage}</span>
-            </div>
-          )}
+        <div className="text-xs text-vyuh-text-muted flex items-center gap-2">
+          <Lock className="h-3.5 w-3.5 text-vyuh-accent" aria-hidden="true" />
+          <Link href="/privacy" className="hover:text-vyuh-text-primary transition-colors">
+            Read our Privacy &amp; Data Minimization Charter
+          </Link>
+        </div>
+      </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-1.5">
-              <label
-                htmlFor="email"
-                className="block text-xs font-mono text-vyuh-text-secondary"
+      {/* Right Login Form */}
+      <div className="lg:col-span-7 flex flex-col justify-center items-center p-6 sm:p-10">
+        <div className="w-full max-w-md space-y-6">
+          <div className="space-y-2">
+            <Link href="/" className="lg:hidden inline-flex items-center gap-2 mb-2">
+              <div className="h-7 w-7 rounded-md bg-vyuh-accent text-white flex items-center justify-center">
+                <Shield className="h-4 w-4" aria-hidden="true" />
+              </div>
+              <span className="font-semibold text-base">VYUH</span>
+            </Link>
+            <h1 className="text-2xl font-semibold tracking-tight text-vyuh-text-primary">
+              Sign in to VYUH
+            </h1>
+            <p className="text-sm text-vyuh-text-secondary">
+              Enter your account credentials to continue.
+            </p>
+          </div>
+
+          <div className="border border-vyuh-border-subtle bg-vyuh-surface rounded-lg p-6 space-y-5 shadow-card">
+            {errorMessage && (
+              <div
+                role="alert"
+                className="p-3 rounded-md bg-vyuh-severity-critical-bg border border-vyuh-severity-critical-border flex items-start gap-2.5 text-xs text-vyuh-severity-critical"
               >
-                Email Address
-              </label>
-              <input
-                id="email"
-                type="email"
-                autoComplete="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="analyst@agency.gov"
-                className="w-full px-3 py-2 text-xs font-mono rounded-sm bg-vyuh-canvas border border-vyuh-border-hairline focus:border-vyuh-accent focus:outline-none text-vyuh-text-primary placeholder:text-vyuh-text-muted transition-colors"
-              />
-            </div>
+                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{errorMessage}</span>
+              </div>
+            )}
 
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="email"
+                  className="block text-xs font-medium text-vyuh-text-primary"
+                >
+                  Email address
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="w-full h-10 px-3 text-sm rounded-md bg-vyuh-canvas border border-vyuh-border-hairline focus:border-vyuh-border-focus focus:outline-none text-vyuh-text-primary placeholder:text-vyuh-text-muted transition-colors"
+                />
+              </div>
+
+              <div className="space-y-1.5">
                 <label
                   htmlFor="password"
-                  className="block text-xs font-mono text-vyuh-text-secondary"
+                  className="block text-xs font-medium text-vyuh-text-primary"
                 >
                   Password
                 </label>
-                <span
-                  title="Self-service recovery will be introduced with email integration in a future phase"
-                  className="text-[10px] font-mono text-vyuh-text-muted cursor-help"
-                >
-                  Recovery: Not yet operational
-                </span>
+                <div className="relative">
+                  <input
+                    id="password"
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="current-password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Enter your password"
+                    className="w-full h-10 pl-3 pr-10 text-sm rounded-md bg-vyuh-canvas border border-vyuh-border-hairline focus:border-vyuh-border-focus focus:outline-none text-vyuh-text-primary placeholder:text-vyuh-text-muted transition-colors"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-2.5 top-2.5 p-1 text-vyuh-text-muted hover:text-vyuh-text-primary transition-colors"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                  >
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Eye className="h-4 w-4" aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
               </div>
-              <div className="relative">
-                <input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  autoComplete="current-password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••••"
-                  className="w-full px-3 py-2 pr-9 text-xs font-mono rounded-sm bg-vyuh-canvas border border-vyuh-border-hairline focus:border-vyuh-accent focus:outline-none text-vyuh-text-primary placeholder:text-vyuh-text-muted transition-colors"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-vyuh-text-muted hover:text-vyuh-text-secondary focus:outline-none"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                >
-                  {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                </button>
-              </div>
-            </div>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full py-2 px-4 rounded-sm bg-vyuh-accent text-vyuh-canvas font-mono font-semibold text-xs hover:bg-vyuh-accent-hover active:bg-vyuh-accent-active disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2 transition-colors shadow-tactile"
-            >
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                  <span>AUTHENTICATING...</span>
-                </>
-              ) : (
-                <span>AUTHENTICATE &amp; ENTER</span>
-              )}
-            </button>
-          </form>
-        </div>
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full h-10 rounded-md bg-vyuh-accent hover:bg-vyuh-accent-hover disabled:opacity-50 text-white text-sm font-medium transition-colors flex items-center justify-center gap-2 shadow-tactile"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    <span>Signing in...</span>
+                  </>
+                ) : (
+                  <span>Sign in</span>
+                )}
+              </button>
+            </form>
+          </div>
 
-        {/* Registration Link */}
-        <div className="text-center text-xs font-mono text-vyuh-text-muted">
-          New citizen investigator?{" "}
-          <Link
-            href="/register"
-            className="text-vyuh-accent hover:underline focus:outline-none focus:underline"
-          >
-            Create Citizen Account
-          </Link>
+          <p className="text-center text-xs text-vyuh-text-secondary">
+            Need a citizen account?{" "}
+            <Link href="/register" className="text-vyuh-accent font-medium hover:underline">
+              Register here
+            </Link>
+          </p>
         </div>
       </div>
     </div>

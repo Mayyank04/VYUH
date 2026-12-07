@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
-import { Shield, Eye, EyeOff, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
+import { Shield, Eye, EyeOff, Loader2, AlertCircle, CheckCircle2, Lock } from "lucide-react";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -28,8 +28,8 @@ export default function RegisterPage() {
     e.preventDefault();
     setErrorMessage(null);
 
-    if (password !== confirmPassword) {
-      setErrorMessage("Passwords do not match. Please verify.");
+    if (displayName.trim().length < 2) {
+      setErrorMessage("Please enter a display name of at least 2 characters.");
       return;
     }
 
@@ -38,16 +38,19 @@ export default function RegisterPage() {
       return;
     }
 
+    if (password !== confirmPassword) {
+      setErrorMessage("Passwords do not match. Please verify.");
+      return;
+    }
+
     setIsSubmitting(true);
     try {
-      await register(displayName, email, password);
+      await register(displayName.trim(), email.trim(), password);
       router.push("/dashboard");
     } catch (err: unknown) {
-      if (err instanceof Error) {
-        setErrorMessage(err.message);
-      } else {
-        setErrorMessage("An unexpected registration error occurred.");
-      }
+      setErrorMessage(
+        err instanceof Error ? err.message : "An unexpected registration error occurred."
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -57,184 +60,207 @@ export default function RegisterPage() {
   const isMatchValid = password.length > 0 && password === confirmPassword;
 
   return (
-    <div className="min-h-screen bg-vyuh-canvas flex flex-col justify-center items-center p-4">
-      <div className="w-full max-w-md space-y-6">
-        {/* Brand Header */}
-        <div className="text-center space-y-2">
-          <Link href="/" className="inline-flex items-center space-x-2">
-            <div className="h-7 w-7 rounded-sm bg-vyuh-surface border border-vyuh-border-hairline flex items-center justify-center text-vyuh-accent">
-              <Shield className="h-4 w-4" aria-hidden="true" />
-            </div>
-            <span className="font-mono text-base font-bold tracking-wider text-vyuh-text-primary">
-              VYUH
-            </span>
-          </Link>
-          <h1 className="text-sm font-mono font-semibold text-vyuh-text-secondary">
-            CITIZEN INVESTIGATOR REGISTRATION
-          </h1>
-          <p className="text-xs text-vyuh-text-muted">
-            Create a citizen account to scan suspicious links, report digital fraud, and track your evidence safely.
+    <div className="min-h-screen bg-vyuh-canvas text-vyuh-text-primary grid grid-cols-1 lg:grid-cols-12">
+      {/* Left Brand & Privacy Context */}
+      <div className="hidden lg:flex lg:col-span-5 bg-vyuh-elevated border-r border-vyuh-border-subtle p-12 flex-col justify-between">
+        <Link href="/" className="inline-flex items-center gap-2.5">
+          <div className="h-8 w-8 rounded-md bg-vyuh-accent text-white flex items-center justify-center shadow-tactile">
+            <Shield className="h-4 w-4" aria-hidden="true" />
+          </div>
+          <span className="font-semibold text-base tracking-tight">VYUH</span>
+        </Link>
+
+        <div className="space-y-5 max-w-sm">
+          <h2 className="text-2xl font-semibold tracking-tight text-vyuh-text-primary leading-snug">
+            Create your Citizen Account
+          </h2>
+          <p className="text-sm text-vyuh-text-secondary leading-relaxed">
+            Scan suspicious messages, submit structured fraud reports with automated sensitive-data
+            redaction, and upload encrypted supporting evidence.
           </p>
+          <ul className="space-y-2.5 text-xs text-vyuh-text-secondary pt-2">
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 text-vyuh-evidence-verified shrink-0" aria-hidden="true" />
+              <span>Passwords hashed with Argon2id—never stored in plaintext</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 text-vyuh-evidence-verified shrink-0" aria-hidden="true" />
+              <span>Your reports remain isolated to your account and authorized analysts</span>
+            </li>
+          </ul>
         </div>
 
-        {/* Form Container */}
-        <div className="border border-vyuh-border-hairline bg-vyuh-surface rounded-sm p-5 space-y-4 shadow-tactile">
-          {errorMessage && (
-            <div
-              role="alert"
-              className="p-3 rounded-sm bg-vyuh-severity-critical-bg border border-vyuh-severity-critical-border flex items-start space-x-2 text-xs text-vyuh-severity-critical"
-            >
-              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>{errorMessage}</span>
-            </div>
-          )}
+        <div className="text-xs text-vyuh-text-muted flex items-center gap-2">
+          <Lock className="h-3.5 w-3.5 text-vyuh-accent" aria-hidden="true" />
+          <Link href="/privacy" className="hover:text-vyuh-text-primary transition-colors">
+            Read our Privacy &amp; Data Minimization Charter
+          </Link>
+        </div>
+      </div>
 
-          <form onSubmit={handleSubmit} className="space-y-3.5">
-            <div className="space-y-1">
-              <label
-                htmlFor="displayName"
-                className="block text-xs font-mono text-vyuh-text-secondary"
-              >
-                Full Name / Alias
-              </label>
-              <input
-                id="displayName"
-                type="text"
-                autoComplete="name"
-                required
-                value={displayName}
-                onChange={(e) => setDisplayName(e.target.value)}
-                placeholder="Mayank Gautam"
-                className="w-full px-3 py-2 text-xs font-mono rounded-sm bg-vyuh-canvas border border-vyuh-border-hairline focus:border-vyuh-accent focus:outline-none text-vyuh-text-primary placeholder:text-vyuh-text-muted transition-colors"
-              />
-            </div>
+      {/* Right Registration Form */}
+      <div className="lg:col-span-7 flex flex-col justify-center items-center p-6 sm:p-10">
+        <div className="w-full max-w-md space-y-6">
+          <div className="space-y-2">
+            <Link href="/" className="lg:hidden inline-flex items-center gap-2 mb-2">
+              <div className="h-7 w-7 rounded-md bg-vyuh-accent text-white flex items-center justify-center">
+                <Shield className="h-4 w-4" aria-hidden="true" />
+              </div>
+              <span className="font-semibold text-base">VYUH</span>
+            </Link>
+            <h1 className="text-2xl font-semibold tracking-tight text-vyuh-text-primary">
+              Register Citizen Account
+            </h1>
+            <p className="text-sm text-vyuh-text-secondary">
+              Create a citizen account to scan suspicious links, report digital fraud, and track your
+              evidence safely.
+            </p>
+          </div>
 
-            <div className="space-y-1">
-              <label
-                htmlFor="email"
-                className="block text-xs font-mono text-vyuh-text-secondary"
+          <div className="border border-vyuh-border-subtle bg-vyuh-surface rounded-lg p-6 space-y-5 shadow-card">
+            {errorMessage && (
+              <div
+                role="alert"
+                className="p-3 rounded-md bg-vyuh-severity-critical-bg border border-vyuh-severity-critical-border flex items-start gap-2.5 text-xs text-vyuh-severity-critical"
               >
-                Email Address
-              </label>
-              <input
-                id="email"
-                type="email"
-                autoComplete="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="investigator@domain.org"
-                className="w-full px-3 py-2 text-xs font-mono rounded-sm bg-vyuh-canvas border border-vyuh-border-hairline focus:border-vyuh-accent focus:outline-none text-vyuh-text-primary placeholder:text-vyuh-text-muted transition-colors"
-              />
-            </div>
+                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{errorMessage}</span>
+              </div>
+            )}
 
-            <div className="space-y-1">
-              <label
-                htmlFor="password"
-                className="block text-xs font-mono text-vyuh-text-secondary"
-              >
-                Password
-              </label>
-              <div className="relative">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="displayName"
+                  className="block text-xs font-medium text-vyuh-text-primary"
+                >
+                  Full name or alias
+                </label>
                 <input
-                  id="password"
+                  id="displayName"
+                  type="text"
+                  required
+                  value={displayName}
+                  onChange={(e) => setDisplayName(e.target.value)}
+                  placeholder="Aarav Sharma"
+                  className="w-full h-10 px-3 text-sm rounded-md bg-vyuh-canvas border border-vyuh-border-hairline focus:border-vyuh-border-focus focus:outline-none text-vyuh-text-primary placeholder:text-vyuh-text-muted transition-colors"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="email"
+                  className="block text-xs font-medium text-vyuh-text-primary"
+                >
+                  Email address
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="w-full h-10 px-3 text-sm rounded-md bg-vyuh-canvas border border-vyuh-border-hairline focus:border-vyuh-border-focus focus:outline-none text-vyuh-text-primary placeholder:text-vyuh-text-muted transition-colors"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="password"
+                  className="block text-xs font-medium text-vyuh-text-primary"
+                >
+                  Password
+                </label>
+                <div className="relative">
+                  <input
+                    id="password"
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="new-password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Minimum 8 characters"
+                    className="w-full h-10 pl-3 pr-10 text-sm rounded-md bg-vyuh-canvas border border-vyuh-border-hairline focus:border-vyuh-border-focus focus:outline-none text-vyuh-text-primary placeholder:text-vyuh-text-muted transition-colors"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-2.5 top-2.5 p-1 text-vyuh-text-muted hover:text-vyuh-text-primary transition-colors"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                  >
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Eye className="h-4 w-4" aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="confirmPassword"
+                  className="block text-xs font-medium text-vyuh-text-primary"
+                >
+                  Confirm password
+                </label>
+                <input
+                  id="confirmPassword"
                   type={showPassword ? "text" : "password"}
                   autoComplete="new-password"
                   required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Minimum 8 characters"
-                  className="w-full px-3 py-2 pr-9 text-xs font-mono rounded-sm bg-vyuh-canvas border border-vyuh-border-hairline focus:border-vyuh-accent focus:outline-none text-vyuh-text-primary placeholder:text-vyuh-text-muted transition-colors"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Re-enter password"
+                  className="w-full h-10 px-3 text-sm rounded-md bg-vyuh-canvas border border-vyuh-border-hairline focus:border-vyuh-border-focus focus:outline-none text-vyuh-text-primary placeholder:text-vyuh-text-muted transition-colors"
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-vyuh-text-muted hover:text-vyuh-text-secondary"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                >
-                  {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                </button>
               </div>
-            </div>
 
-            <div className="space-y-1">
-              <label
-                htmlFor="confirmPassword"
-                className="block text-xs font-mono text-vyuh-text-secondary"
-              >
-                Confirm Password
-              </label>
-              <input
-                id="confirmPassword"
-                type={showPassword ? "text" : "password"}
-                autoComplete="new-password"
-                required
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Re-enter password"
-                className="w-full px-3 py-2 text-xs font-mono rounded-sm bg-vyuh-canvas border border-vyuh-border-hairline focus:border-vyuh-accent focus:outline-none text-vyuh-text-primary placeholder:text-vyuh-text-muted transition-colors"
-              />
-            </div>
-
-            {/* Password Validation Indicators */}
-            <div className="p-2.5 rounded-sm bg-vyuh-canvas border border-vyuh-border-subtle space-y-1 text-[11px] font-mono">
-              <div className="flex items-center space-x-1.5">
-                <CheckCircle2
-                  className={`h-3 w-3 ${
+              {/* Live Password Requirements */}
+              <div className="rounded-md bg-vyuh-base border border-vyuh-border-subtle p-3 space-y-1.5 text-xs">
+                <div
+                  className={`flex items-center gap-2 ${
                     isLengthValid ? "text-vyuh-evidence-verified" : "text-vyuh-text-muted"
                   }`}
-                  aria-hidden="true"
-                />
-                <span className={isLengthValid ? "text-vyuh-text-primary" : "text-vyuh-text-muted"}>
-                  At least 8 characters
-                </span>
-              </div>
-              <div className="flex items-center space-x-1.5">
-                <CheckCircle2
-                  className={`h-3 w-3 ${
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>At least 8 characters</span>
+                </div>
+                <div
+                  className={`flex items-center gap-2 ${
                     isMatchValid ? "text-vyuh-evidence-verified" : "text-vyuh-text-muted"
                   }`}
-                  aria-hidden="true"
-                />
-                <span className={isMatchValid ? "text-vyuh-text-primary" : "text-vyuh-text-muted"}>
-                  Passwords match
-                </span>
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Passwords match</span>
+                </div>
               </div>
-            </div>
 
-            {/* Role Transparency Disclosure */}
-            <div className="p-2.5 rounded-sm bg-vyuh-elevated border border-vyuh-border-hairline text-[11px] font-mono text-vyuh-text-secondary">
-              <strong className="text-vyuh-text-code">[ROLE GOVERNANCE]</strong> All new registrations
-              receive the immutable <strong className="text-vyuh-text-primary">Citizen</strong> role.
-              Administrative elevation is strictly controlled via backend authorization policies.
-            </div>
+              <button
+                type="submit"
+                disabled={isSubmitting || !isLengthValid || !isMatchValid}
+                className="w-full h-10 rounded-md bg-vyuh-accent hover:bg-vyuh-accent-hover disabled:opacity-50 text-white text-sm font-medium transition-colors flex items-center justify-center gap-2 shadow-tactile"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    <span>Creating account...</span>
+                  </>
+                ) : (
+                  <span>Create Citizen Account</span>
+                )}
+              </button>
+            </form>
+          </div>
 
-            <button
-              type="submit"
-              disabled={isSubmitting || !isLengthValid || !isMatchValid}
-              className="w-full py-2 px-4 rounded-sm bg-vyuh-accent text-vyuh-canvas font-mono font-semibold text-xs hover:bg-vyuh-accent-hover active:bg-vyuh-accent-active disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2 transition-colors shadow-tactile"
-            >
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                  <span>CREATING ACCOUNT...</span>
-                </>
-              ) : (
-                <span>REGISTER CITIZEN ACCOUNT</span>
-              )}
-            </button>
-          </form>
-        </div>
-
-        {/* Login Link */}
-        <div className="text-center text-xs font-mono text-vyuh-text-muted">
-          Already have an account?{" "}
-          <Link
-            href="/login"
-            className="text-vyuh-accent hover:underline focus:outline-none focus:underline"
-          >
-            Authenticate Here
-          </Link>
+          <p className="text-center text-xs text-vyuh-text-secondary">
+            Already have an account?{" "}
+            <Link href="/login" className="text-vyuh-accent font-medium hover:underline">
+              Sign in
+            </Link>
+          </p>
         </div>
       </div>
     </div>

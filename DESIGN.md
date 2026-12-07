@@ -2,21 +2,20 @@
 
 **Product:** VYUH (Unified Digital Threat Intelligence & Protection Platform)  
 **Tagline:** *See the threat. Connect the evidence. Protect the next victim.*  
-**Version:** 1.1.0 (Phase 12 Product Transformation)  
+**Version:** 2.0.0 (Light-First Editorial Enterprise Security Design System)  
 **Standard:** Antigravity Global Frontend Design Quality Standard  
 
 ---
 
 ## 1. Product Identity & Design Principles
 
-VYUH is a high-precision, evidence-first digital threat intelligence and cybersecurity investigation platform. It provides security analysts and digital forensics teams with deep situational awareness, cryptographic evidence verification, and threat actor network correlation.
+VYUH is a high-precision, evidence-first digital threat intelligence and cybersecurity investigation platform serving both everyday citizens and security analysts.
 
 ### Core Design Principles:
-1. **Evidence-First Over Decoration:** Every visual element must convey authentic operational telemetry or provide functional interaction. Decorative filler, fake charts, and ornamental animations are strictly forbidden.
-2. **Calm Precision:** Incident response environments are high-stress. Interfaces must use restrained maritime dark navy foundations, razor-sharp hairline borders, and predictable layout grids to minimize cognitive load.
-3. **High Data Density Without Clutter:** Display complex IOCs, IP addresses, CVEs, and cryptographic hashes cleanly using tabular typography (`JetBrains Mono`) and structured data tables.
-4. **Explainable Telemetry:** Machine learning scores and threat assessments must always present verifiable feature contributions and evidence provenance.
-5. **Universal Accessibility:** High-contrast text (> 7:1 for body copy), strict WCAG 2.1 AA compliance, and zero reliance on color alone for critical status indicators.
+1. **Light-First Editorial Clarity:** Uses a warm alabaster/neutral light canvas (`#f8fafc`) and crisp white surfaces (`#ffffff`) as the primary theme, paired with a full `.dark` mode (`#080c14`) toggled via `ThemeProvider`.
+2. **Evidence-First Over Decoration:** Every visual element conveys authentic operational telemetry or provides functional interaction. Decorative filler, purple gradients, glowing orbs, and fake charts are strictly forbidden.
+3. **Approachable for Citizens, Rigorous for Analysts:** Plain-language guidance for citizens; dense tabular typography (`IBM Plex Mono`) and structured graphs for analysts.
+4. **Universal Accessibility:** High-contrast text, visible focus rings (`--vyuh-border-focus`), `prefers-reduced-motion` support, and zero reliance on color alone for severity/status indicators.
 
 ---
 

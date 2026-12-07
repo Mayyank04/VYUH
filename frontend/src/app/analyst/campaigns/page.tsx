@@ -175,7 +175,7 @@ export default function AnalystCampaignWorkstationPage() {
   const getStatusBadge = (status: CampaignStatus | string) => {
     switch (status) {
       case "candidate":
-        return "bg-cyan-950/60 text-cyan-300 border-cyan-800";
+        return "bg-vyuh-accent-subtle text-vyuh-accent border-vyuh-accent/40";
       case "confirmed":
         return "bg-emerald-950/60 text-emerald-300 border-emerald-800";
       case "under_review":
@@ -196,15 +196,12 @@ export default function AnalystCampaignWorkstationPage() {
           {/* 1. Operational Telemetry Header */}
           <header className="border-b border-vyuh-border-hairline bg-vyuh-elevated px-4 py-2 flex flex-wrap items-center justify-between gap-3 shrink-0">
             <div className="flex items-center space-x-3">
-              <div className="p-1.5 bg-cyan-950/40 border border-cyan-800 rounded-xs text-cyan-400">
+              <div className="p-1.5 bg-vyuh-accent-subtle border border-vyuh-accent/30 rounded-md text-vyuh-accent">
                 <Workflow className="h-4 w-4" />
               </div>
               <div>
                 <h1 className="text-sm font-semibold text-vyuh-text-primary flex items-center space-x-2">
                   <span>Campaign Analysis & Clustered Threat Detection</span>
-                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-xs bg-cyan-950 text-cyan-300 border border-cyan-800">
-                    Phase 7
-                  </span>
                 </h1>
                 <p className="text-[11px] text-vyuh-text-secondary">
                   Explainable cross-incident pattern discovery & analyst validation
@@ -231,7 +228,7 @@ export default function AnalystCampaignWorkstationPage() {
               <button
                 onClick={handleTriggerDetection}
                 disabled={isDetecting}
-                className="px-3 py-1 bg-cyan-900/40 hover:bg-cyan-800/50 border border-cyan-700/60 text-cyan-300 rounded-xs flex items-center space-x-1.5 transition-colors disabled:opacity-50"
+                className="px-3 py-1 bg-vyuh-accent-subtle hover:opacity-90 border border-vyuh-accent/40 text-vyuh-accent rounded-md flex items-center space-x-1.5 transition-colors disabled:opacity-50"
               >
                 <Play className={`h-3 w-3 ${isDetecting ? "animate-spin" : ""}`} />
                 <span>{isDetecting ? "Detecting..." : "Run Detection Engine"}</span>
@@ -241,7 +238,7 @@ export default function AnalystCampaignWorkstationPage() {
 
           {/* Notification Banner */}
           {notification && (
-            <div className="bg-cyan-950/40 border-b border-cyan-800/60 px-4 py-1.5 text-xs text-cyan-300 font-mono flex items-center justify-between">
+            <div className="bg-vyuh-accent-subtle border-b border-vyuh-accent/30 px-4 py-1.5 text-xs text-vyuh-accent font-mono flex items-center justify-between">
               <span>{notification}</span>
               <button onClick={() => setNotification(null)} className="text-cyan-400 hover:text-cyan-200">
                 <X className="h-3 w-3" />
@@ -302,7 +299,7 @@ export default function AnalystCampaignWorkstationPage() {
                       }}
                       className={`px-2 py-0.5 rounded-xs transition-colors shrink-0 ${
                         statusFilter === tab.id
-                          ? "bg-cyan-950 text-cyan-300 border border-cyan-800 font-semibold"
+                          ? "bg-vyuh-accent-subtle text-vyuh-accent border border-vyuh-accent/40 font-semibold"
                           : "text-vyuh-text-muted hover:text-vyuh-text-secondary"
                       }`}
                     >
@@ -330,7 +327,7 @@ export default function AnalystCampaignWorkstationPage() {
                       onClick={() => setSelectedCampaignId(camp.id)}
                       className={`p-3 cursor-pointer transition-colors ${
                         selectedCampaignId === camp.id
-                          ? "bg-cyan-950/30 border-l-2 border-l-cyan-400"
+                          ? "bg-vyuh-accent-subtle/60 border-l-2 border-l-vyuh-accent"
                           : "hover:bg-vyuh-elevated/40"
                       }`}
                     >
@@ -491,7 +488,7 @@ export default function AnalystCampaignWorkstationPage() {
                         onClick={() => setActiveTab(tab.id as any)}
                         className={`px-3 py-2 border-b-2 transition-colors ${
                           activeTab === tab.id
-                            ? "border-cyan-400 text-cyan-300 font-semibold"
+                            ? "border-vyuh-accent text-vyuh-accent font-semibold"
                             : "border-transparent text-vyuh-text-muted hover:text-vyuh-text-secondary"
                         }`}
                       >
@@ -515,7 +512,7 @@ export default function AnalystCampaignWorkstationPage() {
                                 Rule: {exp.rule_identifier}
                               </span>
                               <div className="flex items-center space-x-2">
-                                <span className="text-[10px] font-mono px-2 py-0.5 bg-cyan-950 text-cyan-300 border border-cyan-800 rounded-xs uppercase">
+                                <span className="text-[10px] font-mono px-2 py-0.5 bg-vyuh-accent-subtle text-vyuh-accent border border-vyuh-accent/30 rounded uppercase">
                                   Specificity: {exp.signal_specificity}
                                 </span>
                                 <span className="text-[10px] font-mono px-2 py-0.5 bg-emerald-950 text-emerald-300 border border-emerald-800 rounded-xs uppercase">

@@ -125,7 +125,7 @@ export default function IntelligenceProviderSettingsPage() {
                           className={`text-[10px] font-mono uppercase px-1.5 py-0.5 rounded-xs border ${
                             p.is_configured
                               ? "text-emerald-400 bg-emerald-950 border-emerald-900"
-                              : "text-slate-400 bg-slate-900 border-slate-800"
+                              : "text-vyuh-severity-info bg-vyuh-severity-info-bg border-vyuh-severity-info-border"
                           }`}
                         >
                           {p.is_configured ? "KEY CONFIGURED" : "NOT CONFIGURED"}

@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import Home from "../src/app/page";
 import { AuthProvider } from "../src/context/AuthContext";
+import { ThemeProvider } from "../src/context/ThemeContext";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({
@@ -12,44 +13,48 @@ vi.mock("next/navigation", () => ({
 }));
 
 describe("VYUH Public Landing Page", () => {
-  it("renders the VYUH branding, tagline, and primary actions", () => {
+  it("renders the VYUH hero headline, description, and primary CTAs", () => {
     render(
-      <AuthProvider>
-        <Home />
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <Home />
+        </AuthProvider>
+      </ThemeProvider>
     );
     expect(screen.getAllByText("VYUH").length).toBeGreaterThan(0);
     expect(
-      screen.getByText("See the threat. Connect the evidence. Protect the next victim.")
+      screen.getByText("Every digital threat leaves a trail. Make it visible.")
     ).toBeDefined();
-    expect(screen.getByText("Scan Suspicious URL or Message")).toBeDefined();
-    expect(screen.getByText("Create Citizen Account")).toBeDefined();
-    expect(screen.getAllByText("Sign In").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Check a suspicious message").length).toBeGreaterThan(0);
+    expect(screen.getByText("Explore VYUH")).toBeDefined();
   });
 
-  it("explains all 5 integrated platform workflow stages", () => {
+  it("explains all 6 integrated workflow stages", () => {
     render(
-      <AuthProvider>
-        <Home />
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <Home />
+        </AuthProvider>
+      </ThemeProvider>
     );
-    expect(screen.getByText("How the Platform Works")).toBeDefined();
-    expect(screen.getAllByText("Threat Scanner").length).toBeGreaterThan(0);
-    expect(screen.getByText("Privacy-First Incident Reporting")).toBeDefined();
-    expect(screen.getAllByText("Encrypted Evidence Vault").length).toBeGreaterThan(0);
-    expect(screen.getByText("ThreatGraph & Campaign Detection")).toBeDefined();
-    expect(screen.getByText("Risk Engine & Response Desk")).toBeDefined();
+    expect(screen.getByText("Identify suspicious activity")).toBeDefined();
+    expect(screen.getByText("Report incidents safely")).toBeDefined();
+    expect(screen.getByText("Preserve cryptographic evidence")).toBeDefined();
+    expect(screen.getByText("Connect related threats")).toBeDefined();
+    expect(screen.getByText("Understand risk transparently")).toBeDefined();
+    expect(screen.getByText("Coordinate human-led response")).toBeDefined();
   });
 
-  it("displays privacy architecture, FAQ, and responsible-use disclaimers", () => {
+  it("displays privacy principles, FAQ, and responsible-use disclaimers", () => {
     render(
-      <AuthProvider>
-        <Home />
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <Home />
+        </AuthProvider>
+      </ThemeProvider>
     );
-    expect(screen.getByText("End-to-End Investigation Pipeline")).toBeDefined();
-    expect(screen.getByText("Privacy & Security Architecture")).toBeDefined();
-    expect(screen.getByText("Responsible-Use & Scope Notice")).toBeDefined();
+    expect(screen.getByText("Privacy & Security Principles")).toBeDefined();
+    expect(screen.getByText("Responsible-Use & Honest Scope")).toBeDefined();
     expect(screen.getByText("Frequently Asked Questions")).toBeDefined();
     expect(screen.getByText("not a guarantee of safety")).toBeDefined();
   });

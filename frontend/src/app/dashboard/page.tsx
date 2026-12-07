@@ -1,18 +1,29 @@
 "use client";
 
-import React from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { ApplicationShell } from "@/components/ApplicationShell";
 import { ServiceStatusPanel } from "@/components/ServiceStatusPanel";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { Badge, BadgeTone } from "@/components/ui/Badge";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { AlertBanner } from "@/components/ui/AlertBanner";
+import { CardSkeleton } from "@/components/ui/Skeleton";
 import { useAuth } from "@/context/AuthContext";
+import { fetchMyReports, fetchAnalystQueue } from "@/lib/incidentApi";
+import { fetchCampaignStats } from "@/lib/campaignApi";
+import { fetchAnalystEvidenceInventory } from "@/lib/evidenceApi";
+import { fetchResponseOverview } from "@/lib/responseApi";
+import type { IncidentReportListItem } from "@/types/incident";
+import type { CampaignStats } from "@/types/campaign";
+import type { ResponseDashboardOverview } from "@/types/response";
 import {
   ArrowRight,
   FileCheck2,
   FileSpreadsheet,
   Gauge,
   Globe,
-  Key,
   PhoneCall,
   Radio,
   Search,
@@ -21,262 +32,477 @@ import {
   Workflow,
 } from "lucide-react";
 
+const STATUS_LABELS: Record<string, { label: string; tone: BadgeTone }> = {
+  submitted: { label: "Submitted", tone: "info" },
+  triage: { label: "In Triage", tone: "medium" },
+  under_review: { label: "Under Review", tone: "medium" },
+  needs_information: { label: "Needs Info", tone: "warning" },
+  escalated: { label: "Escalated", tone: "high" },
+  resolved: { label: "Resolved", tone: "success" },
+  closed: { label: "Closed", tone: "neutral" },
+};
+
 export default function DashboardPage() {
   const { user } = useAuth();
-  const isAnalystOrAdmin = user?.role === "analyst" || user?.role === "administrator";
+  const isAnalyst = user?.role === "analyst" || user?.role === "administrator";
 
-  const citizenSteps = [
+  const [myReports, setMyReports] = useState<IncidentReportListItem[]>([]);
+  const [analystQueue, setAnalystQueue] = useState<IncidentReportListItem[]>([]);
+  const [analystQueueTotal, setAnalystQueueTotal] = useState<number>(0);
+  const [campaignStats, setCampaignStats] = useState<CampaignStats | null>(null);
+  const [evidenceTotal, setEvidenceTotal] = useState<number>(0);
+  const [responseOverview, setResponseOverview] = useState<ResponseDashboardOverview | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const loadDashboardData = useCallback(async () => {
+    if (!user) return;
+    setLoading(true);
+    setError(null);
+    try {
+      if (isAnalyst) {
+        const [queueRes, campRes, evRes, respRes] = await Promise.all([
+          fetchAnalystQueue(1, 5),
+          fetchCampaignStats(),
+          fetchAnalystEvidenceInventory(1, 1),
+          fetchResponseOverview(),
+        ]);
+        setAnalystQueue(queueRes.items);
+        setAnalystQueueTotal(queueRes.total);
+        setCampaignStats(campRes);
+        setEvidenceTotal(evRes.total);
+        setResponseOverview(respRes);
+      } else {
+        const res = await fetchMyReports(1, 5);
+        setMyReports(res.items);
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to load workspace data.");
+    } finally {
+      setLoading(false);
+    }
+  }, [user, isAnalyst]);
+
+  useEffect(() => {
+    loadDashboardData();
+  }, [loadDashboardData]);
+
+  const citizenActions = [
     {
       step: "1",
-      title: "Check a Suspicious URL or Message",
+      title: "Check a suspicious message or link",
       description:
-        "Paste a suspicious link, SMS, or WhatsApp text into the local Threat Scanner to inspect heuristic risk signals before interacting.",
+        "Paste an unknown SMS, WhatsApp text, or URL into our scanner to inspect phishing signals safely without opening the link.",
       href: "/scanner",
       cta: "Open Threat Scanner",
       icon: Search,
     },
     {
       step: "2",
-      title: "Submit an Incident Report",
+      title: "Report an online fraud incident",
       description:
-        "Use the 4-step reporting desk to document what happened. Sensitive identifiers like Aadhaar or card numbers are scrubbed automatically.",
+        "Follow our guided 4-step form to document what happened. Card numbers and Aadhaar patterns are scrubbed automatically.",
       href: "/reports",
       cta: "Report an Incident",
       icon: FileSpreadsheet,
     },
     {
       step: "3",
-      title: "Upload Evidence & Track Status",
+      title: "Track an existing report & upload evidence",
       description:
-        "Open any submitted report to attach screenshots or message captures (encrypted with AES-256-GCM) and track analyst review updates.",
-      href: "/reports",
+        "Open any submitted report below to attach screenshots or message captures and check analyst review updates.",
+      href: "#my-reports",
       cta: "View My Reports",
       icon: FileCheck2,
     },
   ];
 
-  const analystWorkspaces = [
-    {
-      title: "Analyst Triage Queue",
-      description: "Review incoming citizen reports, assign priority, and manage lifecycle states.",
-      href: "/analyst/reports",
-      icon: ShieldAlert,
-    },
-    {
-      title: "Global Evidence Vault",
-      description: "Verify SHA-256 integrity and inspect hash-linked chain-of-custody ledgers.",
-      href: "/analyst/evidence",
-      icon: FileCheck2,
-    },
-    {
-      title: "ThreatGraph Canvas",
-      description: "Explore cross-incident entity relationships, paths, and generic-infra dampening.",
-      href: "/analyst/threatgraph",
-      icon: Share2,
-    },
-    {
-      title: "Campaign Detection",
-      description: "Review clustered campaign candidates, supporting pivots, and split/merge actions.",
-      href: "/analyst/campaigns",
-      icon: Workflow,
-    },
-    {
-      title: "Risk Intelligence",
-      description: "Inspect deterministic 0–100 risk scores, factor breakdowns, and overrides.",
-      href: "/analyst/risk",
-      icon: Gauge,
-    },
-    {
-      title: "External Intelligence",
-      description: "Run strictly opt-in, manual indicator lookups across configured providers.",
-      href: "/analyst/intelligence",
-      icon: Globe,
-    },
-    {
-      title: "Response Desk",
-      description: "Coordinate playbooks, Lead Analyst approvals, manual logs, and victim guidance.",
-      href: "/analyst/response",
-      icon: Radio,
-    },
+  const analystTools = [
+    { title: "Incident Triage Queue", href: "/analyst/reports", icon: ShieldAlert },
+    { title: "Evidence Vault", href: "/analyst/evidence", icon: FileCheck2 },
+    { title: "ThreatGraph", href: "/analyst/threatgraph", icon: Share2 },
+    { title: "Campaigns", href: "/analyst/campaigns", icon: Workflow },
+    { title: "Risk Intelligence", href: "/analyst/risk", icon: Gauge },
+    { title: "External Intelligence", href: "/analyst/intelligence", icon: Globe },
+    { title: "Response Desk", href: "/analyst/response", icon: Radio },
   ];
 
   return (
     <ProtectedRoute>
       <ApplicationShell>
-        <div className="space-y-6 max-w-6xl mx-auto pb-8">
-          {/* Operator Greeting Banner */}
-          <div className="border border-vyuh-border-hairline bg-vyuh-elevated rounded-sm p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-sm bg-vyuh-accent/15 border border-vyuh-accent/40 text-vyuh-accent">
-                  AUTHENTICATED SESSION
-                </span>
-                <span className="text-[11px] font-mono text-vyuh-text-muted">
-                  ROLE: {user?.role.toUpperCase()}
-                </span>
-              </div>
-              <h1 className="text-lg sm:text-xl font-bold tracking-tight text-vyuh-text-primary">
-                Welcome, {user?.display_name || "User"}
-              </h1>
-              <p className="text-xs text-vyuh-text-secondary">
-                {isAnalystOrAdmin
-                  ? "Select an investigative workspace below to triage reports, inspect ThreatGraph links, or coordinate response cases."
-                  : "Check suspicious links, report cyber fraud, upload supporting evidence, or track your existing reports."}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
+        <div className="max-w-6xl mx-auto space-y-8 pb-8">
+          <PageHeader
+            title={`Welcome, ${user?.display_name || "User"}`}
+            description={
+              isAnalyst
+                ? "Review pending incident reports, inspect ThreatGraph connections, and coordinate verified response cases."
+                : "What can you do here? Check a suspicious message, report an online fraud incident, or track your submitted reports."
+            }
+            badge={
+              <Badge tone="info" showIcon>
+                {user?.role.toUpperCase()}
+              </Badge>
+            }
+            actions={
               <Link
                 href="/scanner"
-                className="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-mono font-semibold rounded-sm bg-vyuh-accent text-vyuh-canvas hover:bg-vyuh-accent-hover transition-colors"
+                className="h-9 inline-flex items-center gap-2 px-4 rounded-md bg-vyuh-accent hover:bg-vyuh-accent-hover text-white text-xs font-medium transition-colors shadow-tactile"
               >
                 <Search className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Quick Scan</span>
+                <span>Check a message or link</span>
               </Link>
-              <Link
-                href="/settings"
-                className="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-mono rounded-sm bg-vyuh-surface border border-vyuh-border-hairline hover:border-vyuh-border-strong text-vyuh-text-primary transition-colors"
-              >
-                <Key className="h-3.5 w-3.5 text-vyuh-accent" aria-hidden="true" />
-                <span>Account &amp; Sessions</span>
-              </Link>
-            </div>
-          </div>
+            }
+          />
 
-          {/* Account Summary Strip */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs">
-            <div className="border border-vyuh-border-hairline bg-vyuh-surface p-3.5 rounded-sm space-y-1">
-              <div className="text-[10px] text-vyuh-text-muted uppercase">Account Role</div>
-              <div className="text-xs text-vyuh-text-code uppercase font-semibold">
-                {user?.role}
-              </div>
-              <div className="text-[10px] text-vyuh-text-secondary">
-                Status: {user?.account_status}
-              </div>
-            </div>
-
-            <div className="border border-vyuh-border-hairline bg-vyuh-surface p-3.5 rounded-sm space-y-1">
-              <div className="text-[10px] text-vyuh-text-muted uppercase">Registered Email</div>
-              <div className="text-xs text-vyuh-text-primary truncate">{user?.email}</div>
-              <div className="text-[10px] text-vyuh-evidence-verified">Verified Format</div>
-            </div>
-
-            <div className="border border-vyuh-border-hairline bg-vyuh-surface p-3.5 rounded-sm space-y-1">
-              <div className="text-[10px] text-vyuh-text-muted uppercase">Last Sign-In</div>
-              <div className="text-xs text-vyuh-text-primary truncate">
-                {user?.last_login_at
-                  ? new Date(user.last_login_at).toLocaleString()
-                  : "Current Session"}
-              </div>
-              <div className="text-[10px] text-vyuh-text-secondary">
-                HttpOnly Cookie + CSRF Protected
-              </div>
-            </div>
-          </div>
-
-          {/* Role-Specific Primary Workflows */}
-          {isAnalystOrAdmin ? (
-            <section aria-labelledby="analyst-workspaces-heading" className="space-y-3">
-              <h2
-                id="analyst-workspaces-heading"
-                className="text-xs font-mono font-semibold uppercase tracking-wider text-vyuh-text-secondary"
-              >
-                Analyst &amp; Investigation Workspaces
-              </h2>
-              <div className="border border-vyuh-border-hairline bg-vyuh-surface rounded-sm divide-y divide-vyuh-border-subtle">
-                {analystWorkspaces.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="p-4 flex items-center justify-between gap-4 hover:bg-vyuh-surface-hover transition-colors"
-                    >
-                      <div className="flex items-start space-x-3">
-                        <Icon className="h-4 w-4 text-vyuh-accent shrink-0 mt-0.5" aria-hidden="true" />
-                        <div className="space-y-0.5">
-                          <div className="text-sm font-semibold text-vyuh-text-primary">
-                            {item.title}
-                          </div>
-                          <p className="text-xs text-vyuh-text-secondary">{item.description}</p>
-                        </div>
-                      </div>
-                      <ArrowRight className="h-4 w-4 text-vyuh-text-muted shrink-0" aria-hidden="true" />
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
-          ) : (
-            <section aria-labelledby="citizen-guide-heading" className="space-y-3">
-              <h2
-                id="citizen-guide-heading"
-                className="text-xs font-mono font-semibold uppercase tracking-wider text-vyuh-text-secondary"
-              >
-                What You Can Do Here
-              </h2>
-              <div className="border border-vyuh-border-hairline bg-vyuh-surface rounded-sm divide-y divide-vyuh-border-subtle">
-                {citizenSteps.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div
-                      key={item.step}
-                      className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                    >
-                      <div className="flex items-start space-x-3">
-                        <span className="h-6 w-6 rounded-sm bg-vyuh-elevated border border-vyuh-border-hairline flex items-center justify-center text-xs font-mono font-bold text-vyuh-accent shrink-0">
-                          {item.step}
-                        </span>
-                        <div className="space-y-1">
-                          <div className="flex items-center space-x-2">
-                            <Icon className="h-3.5 w-3.5 text-vyuh-text-secondary" aria-hidden="true" />
-                            <h3 className="text-sm font-semibold text-vyuh-text-primary">
-                              {item.title}
-                            </h3>
-                          </div>
-                          <p className="text-xs text-vyuh-text-secondary max-w-2xl leading-relaxed">
-                            {item.description}
-                          </p>
-                        </div>
-                      </div>
-                      <Link
-                        href={item.href}
-                        className="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-mono font-medium rounded-sm bg-vyuh-elevated border border-vyuh-border-hairline hover:border-vyuh-border-strong text-vyuh-text-primary shrink-0 self-start sm:self-center transition-colors"
-                      >
-                        <span>{item.cta}</span>
-                        <ArrowRight className="h-3 w-3 text-vyuh-accent" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
+          {error && (
+            <AlertBanner
+              tone="error"
+              title="Unable to load dashboard data"
+              message={error}
+              action={
+                <button
+                  type="button"
+                  onClick={loadDashboardData}
+                  className="px-3 py-1.5 rounded bg-vyuh-surface border border-vyuh-border-hairline text-vyuh-text-primary text-xs font-medium"
+                >
+                  Retry
+                </button>
+              }
+            />
           )}
 
-          {/* Bottom Split: Official Resources + Live Backend Telemetry */}
+          {isAnalyst ? (
+            <>
+              {/* Live Analyst Telemetry Summary */}
+              {loading ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <CardSkeleton />
+                  <CardSkeleton />
+                  <CardSkeleton />
+                  <CardSkeleton />
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <Link
+                    href="/analyst/reports"
+                    className="border border-vyuh-border-subtle bg-vyuh-surface hover:border-vyuh-border-strong rounded-lg p-5 space-y-1 shadow-tactile transition-colors"
+                  >
+                    <div className="text-xs font-medium text-vyuh-text-secondary">
+                      Incident Reports
+                    </div>
+                    <div className="text-2xl font-semibold tabular-nums text-vyuh-text-primary">
+                      {analystQueueTotal}
+                    </div>
+                    <div className="text-xs text-vyuh-accent">Open triage queue &rarr;</div>
+                  </Link>
+
+                  <Link
+                    href="/analyst/campaigns"
+                    className="border border-vyuh-border-subtle bg-vyuh-surface hover:border-vyuh-border-strong rounded-lg p-5 space-y-1 shadow-tactile transition-colors"
+                  >
+                    <div className="text-xs font-medium text-vyuh-text-secondary">
+                      Campaign Candidates
+                    </div>
+                    <div className="text-2xl font-semibold tabular-nums text-vyuh-text-primary">
+                      {campaignStats?.total_campaigns ?? 0}
+                    </div>
+                    <div className="text-xs text-vyuh-text-muted">
+                      {campaignStats?.confirmed_campaigns ?? 0} confirmed
+                    </div>
+                  </Link>
+
+                  <Link
+                    href="/analyst/evidence"
+                    className="border border-vyuh-border-subtle bg-vyuh-surface hover:border-vyuh-border-strong rounded-lg p-5 space-y-1 shadow-tactile transition-colors"
+                  >
+                    <div className="text-xs font-medium text-vyuh-text-secondary">
+                      Evidence Items
+                    </div>
+                    <div className="text-2xl font-semibold tabular-nums text-vyuh-text-primary">
+                      {evidenceTotal}
+                    </div>
+                    <div className="text-xs text-vyuh-accent">Inspect vault &rarr;</div>
+                  </Link>
+
+                  <Link
+                    href="/analyst/response"
+                    className="border border-vyuh-border-subtle bg-vyuh-surface hover:border-vyuh-border-strong rounded-lg p-5 space-y-1 shadow-tactile transition-colors"
+                  >
+                    <div className="text-xs font-medium text-vyuh-text-secondary">
+                      Response Cases
+                    </div>
+                    <div className="text-2xl font-semibold tabular-nums text-vyuh-text-primary">
+                      {responseOverview?.open_cases ?? 0}
+                    </div>
+                    <div className="text-xs text-vyuh-text-muted">
+                      {responseOverview?.awaiting_approval_count ?? 0} awaiting approval
+                    </div>
+                  </Link>
+                </div>
+              )}
+
+              {/* Recent Incident Queue Table */}
+              <section className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-sm font-semibold text-vyuh-text-primary">
+                    Recent Incident Queue
+                  </h2>
+                  <Link
+                    href="/analyst/reports"
+                    className="text-xs font-medium text-vyuh-accent hover:underline"
+                  >
+                    View all reports &rarr;
+                  </Link>
+                </div>
+
+                {loading ? (
+                  <CardSkeleton />
+                ) : analystQueue.length === 0 ? (
+                  <EmptyState
+                    icon={<ShieldAlert className="h-5 w-5" />}
+                    title="No incident reports in queue"
+                    description="New citizen submissions will appear here for analyst triage."
+                  />
+                ) : (
+                  <div className="border border-vyuh-border-subtle bg-vyuh-surface rounded-lg overflow-hidden shadow-tactile">
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left border-collapse text-sm">
+                        <thead>
+                          <tr className="border-b border-vyuh-border-subtle bg-vyuh-base text-xs font-medium text-vyuh-text-secondary">
+                            <th className="py-3 px-4">Reference</th>
+                            <th className="py-3 px-4">Category</th>
+                            <th className="py-3 px-4">Status</th>
+                            <th className="py-3 px-4">Submitted</th>
+                            <th className="py-3 px-4 text-right">Action</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-vyuh-border-subtle">
+                          {analystQueue.map((inc) => {
+                            const st = STATUS_LABELS[inc.status] || {
+                              label: inc.status,
+                              tone: "neutral" as BadgeTone,
+                            };
+                            return (
+                              <tr
+                                key={inc.id}
+                                className="hover:bg-vyuh-surface-hover/60 transition-colors"
+                              >
+                                <td className="py-3 px-4 font-mono text-xs font-medium text-vyuh-text-code">
+                                  {inc.report_reference}
+                                </td>
+                                <td className="py-3 px-4 text-xs text-vyuh-text-primary capitalize">
+                                  {inc.category.replace(/_/g, " ")}
+                                </td>
+                                <td className="py-3 px-4">
+                                  <Badge tone={st.tone}>{st.label}</Badge>
+                                </td>
+                                <td className="py-3 px-4 text-xs text-vyuh-text-muted tabular-nums">
+                                  {new Date(inc.submitted_at).toLocaleDateString()}
+                                </td>
+                                <td className="py-3 px-4 text-right">
+                                  <Link
+                                    href={`/analyst/reports/${inc.id}`}
+                                    className="text-xs font-medium text-vyuh-accent hover:underline"
+                                  >
+                                    Investigate &rarr;
+                                  </Link>
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+              </section>
+
+              {/* Analyst Quick Workspaces */}
+              <section className="space-y-3">
+                <h2 className="text-sm font-semibold text-vyuh-text-primary">
+                  Investigation Workspaces
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  {analystTools.map((tool) => {
+                    const Icon = tool.icon;
+                    return (
+                      <Link
+                        key={tool.href}
+                        href={tool.href}
+                        className="border border-vyuh-border-subtle bg-vyuh-surface hover:border-vyuh-border-strong rounded-md p-3.5 flex items-center justify-between gap-2 transition-colors shadow-tactile"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <Icon className="h-4 w-4 text-vyuh-accent shrink-0" aria-hidden="true" />
+                          <span className="text-xs font-medium text-vyuh-text-primary truncate">
+                            {tool.title}
+                          </span>
+                        </div>
+                        <ArrowRight className="h-3.5 w-3.5 text-vyuh-text-muted shrink-0" aria-hidden="true" />
+                      </Link>
+                    );
+                  })}
+                </div>
+              </section>
+            </>
+          ) : (
+            <>
+              {/* Citizen 3 Primary Actions */}
+              <section aria-labelledby="citizen-actions-heading" className="space-y-3">
+                <h2
+                  id="citizen-actions-heading"
+                  className="text-sm font-semibold text-vyuh-text-primary"
+                >
+                  What you can do here
+                </h2>
+                <div className="border border-vyuh-border-subtle bg-vyuh-surface rounded-lg divide-y divide-vyuh-border-subtle shadow-card">
+                  {citizenActions.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <div
+                        key={item.step}
+                        className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                      >
+                        <div className="flex items-start gap-3.5">
+                          <span className="h-7 w-7 rounded-full bg-vyuh-accent-subtle text-vyuh-accent flex items-center justify-center text-xs font-semibold shrink-0">
+                            {item.step}
+                          </span>
+                          <div className="space-y-1">
+                            <div className="flex items-center gap-2">
+                              <Icon
+                                className="h-4 w-4 text-vyuh-text-secondary"
+                                aria-hidden="true"
+                              />
+                              <h3 className="text-sm font-semibold text-vyuh-text-primary">
+                                {item.title}
+                              </h3>
+                            </div>
+                            <p className="text-xs sm:text-sm text-vyuh-text-secondary max-w-2xl leading-relaxed">
+                              {item.description}
+                            </p>
+                          </div>
+                        </div>
+                        <Link
+                          href={item.href}
+                          className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-md border border-vyuh-border-hairline bg-vyuh-base hover:bg-vyuh-surface-hover text-xs font-medium text-vyuh-text-primary shrink-0 self-start sm:self-center transition-colors"
+                        >
+                          <span>{item.cta}</span>
+                          <ArrowRight className="h-3.5 w-3.5 text-vyuh-accent" aria-hidden="true" />
+                        </Link>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+
+              {/* Citizen's Actual Reports */}
+              <section id="my-reports" className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-sm font-semibold text-vyuh-text-primary">
+                    My Submitted Reports
+                  </h2>
+                  <Link
+                    href="/reports"
+                    className="text-xs font-medium text-vyuh-accent hover:underline"
+                  >
+                    Open full reporting desk &rarr;
+                  </Link>
+                </div>
+
+                {loading ? (
+                  <CardSkeleton />
+                ) : myReports.length === 0 ? (
+                  <EmptyState
+                    icon={<FileSpreadsheet className="h-5 w-5" />}
+                    title="You have not submitted any reports yet"
+                    description="If you received a phishing link, scam SMS, or fraudulent UPI request, submit a report to preserve evidence and receive a tracking reference."
+                    action={
+                      <Link
+                        href="/reports"
+                        className="h-9 inline-flex items-center gap-1.5 px-4 rounded-md bg-vyuh-accent hover:bg-vyuh-accent-hover text-white text-xs font-medium transition-colors"
+                      >
+                        <span>Report an Incident</span>
+                      </Link>
+                    }
+                  />
+                ) : (
+                  <div className="border border-vyuh-border-subtle bg-vyuh-surface rounded-lg overflow-hidden shadow-tactile">
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left border-collapse text-sm">
+                        <thead>
+                          <tr className="border-b border-vyuh-border-subtle bg-vyuh-base text-xs font-medium text-vyuh-text-secondary">
+                            <th className="py-3 px-4">Reference ID</th>
+                            <th className="py-3 px-4">Category</th>
+                            <th className="py-3 px-4">Status</th>
+                            <th className="py-3 px-4">Submitted</th>
+                            <th className="py-3 px-4 text-right">Details</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-vyuh-border-subtle">
+                          {myReports.map((rep) => {
+                            const st = STATUS_LABELS[rep.status] || {
+                              label: rep.status,
+                              tone: "neutral" as BadgeTone,
+                            };
+                            return (
+                              <tr
+                                key={rep.id}
+                                className="hover:bg-vyuh-surface-hover/60 transition-colors"
+                              >
+                                <td className="py-3 px-4 font-mono text-xs font-medium text-vyuh-text-code">
+                                  {rep.report_reference}
+                                </td>
+                                <td className="py-3 px-4 text-xs text-vyuh-text-primary capitalize">
+                                  {rep.category.replace(/_/g, " ")}
+                                </td>
+                                <td className="py-3 px-4">
+                                  <Badge tone={st.tone}>{st.label}</Badge>
+                                </td>
+                                <td className="py-3 px-4 text-xs text-vyuh-text-muted tabular-nums">
+                                  {new Date(rep.submitted_at).toLocaleDateString()}
+                                </td>
+                                <td className="py-3 px-4 text-right">
+                                  <Link
+                                    href={`/reports/${rep.id}`}
+                                    className="text-xs font-medium text-vyuh-accent hover:underline"
+                                  >
+                                    Track &amp; Evidence &rarr;
+                                  </Link>
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+              </section>
+            </>
+          )}
+
+          {/* Bottom Split: Official Resources & Live Service Health */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="border border-vyuh-border-hairline bg-vyuh-surface rounded-sm p-4 space-y-3">
-              <div className="flex items-center space-x-2 pb-2 border-b border-vyuh-border-subtle">
+            <div className="border border-vyuh-border-subtle bg-vyuh-surface rounded-lg p-5 space-y-3 shadow-tactile">
+              <div className="flex items-center gap-2 pb-2.5 border-b border-vyuh-border-subtle">
                 <PhoneCall className="h-4 w-4 text-vyuh-accent" aria-hidden="true" />
-                <h2 className="text-xs font-mono font-semibold uppercase tracking-wider text-vyuh-text-secondary">
-                  Official Cybercrime Assistance Resources
+                <h2 className="text-sm font-semibold text-vyuh-text-primary">
+                  Official Cybercrime Assistance
                 </h2>
               </div>
-              <p className="text-xs text-vyuh-text-secondary leading-relaxed">
-                VYUH assists with evidence preservation and threat analysis, but does not replace
-                official banking fraud desks or law enforcement. If money has been debited or an
-                account compromised:
+              <p className="text-xs sm:text-sm text-vyuh-text-secondary leading-relaxed">
+                If money has been debited or an account was compromised, contact official channels
+                immediately in addition to documenting evidence in VYUH:
               </p>
-              <ul className="space-y-1.5 text-xs text-vyuh-text-secondary font-mono">
+              <ul className="space-y-1.5 text-xs sm:text-sm text-vyuh-text-secondary">
                 <li>
                   &bull; India National Cybercrime Helpline:{" "}
-                  <strong className="text-vyuh-text-primary">1930</strong>
+                  <strong className="font-mono text-vyuh-text-primary">1930</strong>
                 </li>
                 <li>
-                  &bull; National Cybercrime Reporting Portal:{" "}
-                  <span className="text-vyuh-text-code">cybercrime.gov.in</span>
+                  &bull; National Reporting Portal:{" "}
+                  <span className="font-mono text-vyuh-text-code">cybercrime.gov.in</span>
                 </li>
-                <li>&bull; Contact your bank immediately to freeze affected UPI IDs or cards.</li>
+                <li>&bull; Contact your bank immediately to freeze affected cards or UPI IDs.</li>
               </ul>
             </div>
 

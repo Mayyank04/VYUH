@@ -166,7 +166,7 @@ describe("VYUH Phase 6 ThreatGraph Intelligence Canvas Tests", () => {
     render(<ThreatGraphWorkstationPage />);
 
     expect(screen.getByText(/ThreatGraph Intelligence Canvas/i)).toBeDefined();
-    expect(screen.getByText(/Phase 6/i)).toBeDefined();
+    expect(screen.getByText(/Cross-incident entity correlation and explainable link analysis/i)).toBeDefined();
 
     await waitFor(() => {
       expect(screen.getByText("142")).toBeDefined(); // total entities

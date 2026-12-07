@@ -185,15 +185,12 @@ export default function ThreatGraphWorkstationPage() {
         {/* Top Operational Telemetry Bar */}
         <header className="border-b border-vyuh-border-hairline bg-vyuh-elevated px-4 py-2 flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div className="flex items-center space-x-3">
-            <div className="p-1.5 bg-cyan-950/40 border border-cyan-800 rounded-xs text-cyan-400">
+            <div className="p-1.5 bg-vyuh-accent-subtle border border-vyuh-accent/30 rounded-md text-vyuh-accent">
               <Share2 className="h-4 w-4" />
             </div>
             <div>
               <h1 className="text-sm font-semibold text-vyuh-text-primary flex items-center space-x-2">
                 <span>ThreatGraph Intelligence Canvas</span>
-                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-xs bg-cyan-950 text-cyan-300 border border-cyan-800">
-                  Phase 6
-                </span>
               </h1>
               <p className="text-[11px] text-vyuh-text-secondary">
                 Cross-incident entity correlation and explainable link analysis
@@ -247,7 +244,7 @@ export default function ThreatGraphWorkstationPage() {
 
         {/* Global Notification Banner */}
         {notification && (
-          <div className="bg-cyan-950/60 border-b border-cyan-800/80 px-4 py-1.5 text-xs text-cyan-200 flex items-center justify-between">
+          <div className="bg-vyuh-accent-subtle border-b border-vyuh-accent/30 px-4 py-1.5 text-xs text-vyuh-accent flex items-center justify-between">
             <span className="flex items-center space-x-2 font-mono">
               <CheckCircle2 className="h-3.5 w-3.5 text-cyan-400" />
               <span>{notification}</span>
@@ -352,7 +349,7 @@ export default function ThreatGraphWorkstationPage() {
                 onClick={() => setActiveTab("canvas")}
                 className={`px-2.5 py-1 text-xs rounded-xs flex items-center space-x-1 transition-colors ${
                   activeTab === "canvas"
-                    ? "bg-cyan-950 text-cyan-300 border border-cyan-800"
+                    ? "bg-vyuh-accent-subtle text-vyuh-accent border border-vyuh-accent/40 font-semibold"
                     : "text-vyuh-text-secondary hover:text-vyuh-text-primary"
                 }`}
               >
@@ -363,7 +360,7 @@ export default function ThreatGraphWorkstationPage() {
                 onClick={() => setActiveTab("inventory")}
                 className={`px-2.5 py-1 text-xs rounded-xs flex items-center space-x-1 transition-colors ${
                   activeTab === "inventory"
-                    ? "bg-cyan-950 text-cyan-300 border border-cyan-800"
+                    ? "bg-vyuh-accent-subtle text-vyuh-accent border border-vyuh-accent/40 font-semibold"
                     : "text-vyuh-text-secondary hover:text-vyuh-text-primary"
                 }`}
               >

@@ -193,7 +193,7 @@ describe("VYUH Phase 7 Campaign Analysis Workstation Tests", () => {
     render(<AnalystCampaignWorkstationPage />);
 
     expect(screen.getByText(/Campaign Analysis & Clustered Threat Detection/i)).toBeDefined();
-    expect(screen.getByText(/Phase 7/i)).toBeDefined();
+    expect(screen.getByText(/Explainable cross-incident pattern discovery/i)).toBeDefined();
 
     await waitFor(() => {
       expect(screen.getByText("7")).toBeDefined(); // active candidates

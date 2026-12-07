@@ -43,9 +43,9 @@ export function getRiskBandBadgeClasses(band: string): string {
     case "moderate":
       return "text-yellow-400 bg-yellow-950 border-yellow-900";
     case "low":
-      return "text-cyan-400 bg-cyan-950 border-cyan-900";
+      return "text-vyuh-severity-low bg-vyuh-severity-low-bg border-vyuh-severity-low-border";
     default:
-      return "text-slate-400 bg-slate-900 border-slate-800";
+      return "text-vyuh-severity-info bg-vyuh-severity-info-bg border-vyuh-severity-info-border";
   }
 }
 
@@ -495,7 +495,7 @@ export function RiskDossierPanel({
         )}
 
         {activeTab === "trace" && (
-          <pre className="p-3 bg-vyuh-canvas border border-vyuh-border-subtle rounded-xs text-[11px] font-mono text-cyan-300 overflow-x-auto">
+          <pre className="p-3 bg-vyuh-canvas border border-vyuh-border-subtle rounded-md text-[11px] font-mono text-vyuh-text-code overflow-x-auto">
             {JSON.stringify(assessment.calculation_trace, null, 2)}
           </pre>
         )}

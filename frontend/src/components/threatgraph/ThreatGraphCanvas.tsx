@@ -437,7 +437,15 @@ export function ThreatGraphCanvas({
                   e.stopPropagation();
                   onSelectEdge(edge);
                 }}
-                className="cursor-pointer group"
+                style={{
+                  opacity:
+                    selectedNodeId &&
+                    edge.source !== selectedNodeId &&
+                    edge.target !== selectedNodeId
+                      ? 0.22
+                      : 1,
+                }}
+                className="cursor-pointer group transition-opacity"
               >
                 <line
                   x1={p1.x}
@@ -460,15 +468,15 @@ export function ThreatGraphCanvas({
                       width="76"
                       height="18"
                       rx="3"
-                      fill="#0b1320"
-                      stroke={isSelected ? "#38bdf8" : "#1f2d42"}
+                      fill="var(--vyuh-elevated)"
+                      stroke={isSelected ? "var(--vyuh-accent)" : "var(--vyuh-border-hairline)"}
                       strokeWidth="1"
                     />
                     <text
                       x="0"
                       y="3"
                       textAnchor="middle"
-                      fill={isSelected ? "#38bdf8" : "#94a3b8"}
+                      fill={isSelected ? "var(--vyuh-accent)" : "var(--vyuh-text-secondary)"}
                       fontSize="9"
                       fontFamily="monospace"
                       fontWeight="bold"
@@ -485,7 +493,15 @@ export function ThreatGraphCanvas({
           {nodes.map((node) => {
             const pos = positionsRef.current.get(node.id) || { x: 0, y: 0 };
             const isSelected = selectedNodeId === node.id;
-            const { border, bg, text, icon: IconComponent } = getNodeStyling(
+            const isConnectedToSelected =
+              !selectedNodeId ||
+              isSelected ||
+              edges.some(
+                (e) =>
+                  (e.source === selectedNodeId && e.target === node.id) ||
+                  (e.target === selectedNodeId && e.source === node.id)
+              );
+            const { border, bg, icon: IconComponent } = getNodeStyling(
               node.entity_type,
               isSelected
             );
@@ -497,7 +513,8 @@ export function ThreatGraphCanvas({
               <g
                 key={node.id}
                 transform={`translate(${pos.x}, ${pos.y})`}
-                className="cursor-pointer"
+                style={{ opacity: isConnectedToSelected ? 1 : 0.25 }}
+                className="cursor-pointer transition-opacity"
                 onClick={(e) => {
                   e.stopPropagation();
                   onSelectNode(node);
@@ -586,11 +603,11 @@ export function ThreatGraphCanvas({
                   x="0"
                   y={radius + 14}
                   textAnchor="middle"
-                  fill={isSelected ? "#38bdf8" : text}
+                  fill={isSelected ? "var(--vyuh-accent)" : "var(--vyuh-text-primary)"}
                   fontSize="11"
                   fontFamily="system-ui, sans-serif"
-                  fontWeight={isSelected ? "600" : "400"}
-                  className="drop-shadow-sm select-none"
+                  fontWeight={isSelected ? "600" : "500"}
+                  className="select-none"
                 >
                   {node.safe_label.length > 20
                     ? `${node.safe_label.slice(0, 19)}…`

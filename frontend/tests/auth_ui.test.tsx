@@ -23,7 +23,7 @@ describe("VYUH Phase 2 Authentication & Privacy Interface Tests", () => {
       </AuthProvider>
     );
 
-    expect(screen.getByLabelText("Email Address")).toBeDefined();
+    expect(screen.getByLabelText("Email address")).toBeDefined();
     const passwordInput = screen.getByLabelText("Password") as HTMLInputElement;
     expect(passwordInput).toBeDefined();
     expect(passwordInput.type).toBe("password");
@@ -32,8 +32,7 @@ describe("VYUH Phase 2 Authentication & Privacy Interface Tests", () => {
     const toggleBtn = screen.getByLabelText("Show password");
     fireEvent.click(toggleBtn);
     expect(passwordInput.type).toBe("text");
-    expect(screen.getByText("AUTHENTICATE & ENTER")).toBeDefined();
-    expect(screen.getByText("Recovery: Not yet operational")).toBeDefined();
+    expect(screen.getByRole("button", { name: /^Sign in$/i })).toBeDefined();
   });
 
   it("renders the Registration interface and validates password feedback", () => {
@@ -43,20 +42,17 @@ describe("VYUH Phase 2 Authentication & Privacy Interface Tests", () => {
       </AuthProvider>
     );
 
-    expect(screen.getByLabelText("Full Name / Alias")).toBeDefined();
-    expect(screen.getByLabelText("Email Address")).toBeDefined();
+    expect(screen.getByLabelText("Full name or alias")).toBeDefined();
+    expect(screen.getByLabelText("Email address")).toBeDefined();
     expect(screen.getByLabelText("Password")).toBeDefined();
-    expect(screen.getByLabelText("Confirm Password")).toBeDefined();
+    expect(screen.getByLabelText("Confirm password")).toBeDefined();
 
-    // Verify role disclosure text
-    expect(screen.getByText(/All new registrations receive the immutable/i)).toBeDefined();
-
-    const submitBtn = screen.getByRole("button", { name: /register citizen account/i }) as HTMLButtonElement;
+    const submitBtn = screen.getByRole("button", { name: /create citizen account/i }) as HTMLButtonElement;
     expect(submitBtn.disabled).toBe(true);
 
     // Enter matching 8+ character password
     const pwdInput = screen.getByLabelText("Password");
-    const confirmInput = screen.getByLabelText("Confirm Password");
+    const confirmInput = screen.getByLabelText("Confirm password");
     fireEvent.change(pwdInput, { target: { value: "SecurePass123!" } });
     fireEvent.change(confirmInput, { target: { value: "SecurePass123!" } });
 

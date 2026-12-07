@@ -42,7 +42,7 @@ function verdictBadgeClasses(verdict: string): string {
     case "unavailable":
       return "text-amber-400 bg-amber-950 border-amber-900";
     default:
-      return "text-slate-400 bg-slate-900 border-slate-800";
+      return "text-vyuh-severity-info bg-vyuh-severity-info-bg border-vyuh-severity-info-border";
   }
 }
 
@@ -538,7 +538,7 @@ export default function AnalystIntelligencePage() {
                             {r.tags.map((t) => (
                               <span
                                 key={t}
-                                className="text-[10px] font-mono px-1.5 py-0.5 bg-vyuh-elevated border border-vyuh-border-hairline text-cyan-300 rounded-xs"
+                                className="text-[10px] font-mono px-1.5 py-0.5 bg-vyuh-elevated border border-vyuh-border-hairline text-vyuh-text-code rounded"
                               >
                                 {t}
                               </span>
