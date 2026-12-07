@@ -68,6 +68,12 @@ class Settings(BaseSettings):
     # Rate Limiting
     RATE_LIMIT_PER_MINUTE: int = 120
     AUTH_RATE_LIMIT_PER_MINUTE: int = 15
+    SCANNER_RATE_LIMIT_PER_MINUTE: int = 60
+    UPLOAD_RATE_LIMIT_PER_MINUTE: int = 30
+    TRUST_PROXY_HEADERS: bool = Field(
+        default=False,
+        description="Trust X-Forwarded-For only when deployed behind a trusted reverse proxy",
+    )
     RATE_LIMIT_REDIS_URL: str = Field(
         default="", description="Optional Redis URL for shared multi-worker rate limiting"
     )

@@ -18,6 +18,7 @@ from app.schemas.evidence import (
 )
 from app.services.evidence_service import EvidenceService
 from app.services.evidence_validation import EvidenceValidationError, EvidenceValidator, ValidatedEvidenceFile
+from app.services.rate_limiter import auth_rate_limiter
 
 router = APIRouter(tags=["Evidence Vault"])
 
@@ -43,6 +44,9 @@ async def upload_evidence_to_report(
     Validates file signatures, enforces quotas, encrypts at rest using AES-256-GCM,
     and logs cryptographic chain-of-custody milestones.
     """
+    await auth_rate_limiter.check_rate_limit(
+        f"evidence_upload:{current_user.id}", max_requests=settings.UPLOAD_RATE_LIMIT_PER_MINUTE
+    )
     if not files:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

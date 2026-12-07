@@ -3,10 +3,11 @@
 import uuid
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_current_user, get_optional_current_user, verify_csrf_protection
+from app.core.config import settings
 from app.db.session import get_db
 from app.models.enums import IncidentCategory
 from app.models.user import User
@@ -16,6 +17,7 @@ from app.schemas.incident import (
     IncidentReportListResponse,
 )
 from app.services.incident_service import IncidentService
+from app.services.rate_limiter import auth_rate_limiter, get_client_ip
 
 router = APIRouter(prefix="/reports", tags=["Incident Reporting"])
 incident_service = IncidentService()
@@ -68,11 +70,16 @@ async def get_categories() -> list[dict[str, Any]]:
 )
 async def submit_incident_report(
     payload: IncidentReportCreateRequest,
+    request: Request,
     db: AsyncSession = Depends(get_db),
     current_user: User | None = Depends(get_optional_current_user),
     _csrf: None = Depends(verify_csrf_protection),
 ) -> IncidentReportDetailResponse:
     """Intakes structured incident reports, extracts indicators, assigns initial priority, and persists."""
+    actor_key = str(current_user.id) if current_user else get_client_ip(request)
+    await auth_rate_limiter.check_rate_limit(
+        f"report_create:{actor_key}", max_requests=settings.UPLOAD_RATE_LIMIT_PER_MINUTE
+    )
     report = await incident_service.create_report(
         payload=payload,
         reporter_user=current_user,

@@ -6,6 +6,8 @@ from collections import defaultdict
 
 from fastapi import HTTPException, Request
 
+from app.core.config import settings
+
 
 class InMemoryRateLimiter:
     """Tracks request timestamps per client IP within sliding time windows."""
@@ -50,8 +52,9 @@ auth_rate_limiter = InMemoryRateLimiter()
 
 
 def get_client_ip(request: Request) -> str:
-    """Extracts client IP address safely, checking x-forwarded-for header if present."""
-    forwarded = request.headers.get("x-forwarded-for")
-    if forwarded:
-        return forwarded.split(",")[0].strip()
+    """Extracts client IP safely; ignores X-Forwarded-For unless TRUST_PROXY_HEADERS is enabled."""
+    if settings.TRUST_PROXY_HEADERS:
+        forwarded = request.headers.get("x-forwarded-for")
+        if forwarded:
+            return forwarded.split(",")[0].strip()
     return request.client.host if request.client else "127.0.0.1"

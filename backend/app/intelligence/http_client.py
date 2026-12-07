@@ -1,8 +1,10 @@
 """Hardened HTTPS Client for External Threat Intelligence Providers (VYUH Phase 9)."""
 
 import asyncio
+import ipaddress
 import json
 import logging
+import socket
 from typing import Any
 from urllib.parse import urlparse
 
@@ -40,6 +42,30 @@ class SecureIntelHttpClient:
                 message=f"Target host '{host}' is not on the approved provider allowlist.",
                 provider_id=provider_id,
             )
+
+    @staticmethod
+    def validate_resolved_ip(host: str, provider_id: str) -> None:
+        """Blocks DNS resolution to private, loopback, link-local, or reserved IP ranges."""
+        try:
+            addr_infos = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
+        except socket.gaierror:
+            return
+        for info in addr_infos:
+            ip_str = info[4][0]
+            ip_obj = ipaddress.ip_address(ip_str)
+            if (
+                ip_obj.is_private
+                or ip_obj.is_loopback
+                or ip_obj.is_link_local
+                or ip_obj.is_reserved
+                or ip_obj.is_multicast
+                or ip_obj.is_unspecified
+            ):
+                raise ProviderLookupError(
+                    code="ssrf_private_ip_blocked",
+                    message="Resolved provider IP falls in a blocked private or reserved range.",
+                    provider_id=provider_id,
+                )
 
     @classmethod
     async def request_json(
@@ -87,6 +113,8 @@ class SecureIntelHttpClient:
                         json=json_body,
                     )
                 else:
+                    host = (urlparse(url).hostname or "").lower()
+                    cls.validate_resolved_ip(host, provider_id)
                     async with httpx.AsyncClient(
                         timeout=timeout,
                         follow_redirects=False,
