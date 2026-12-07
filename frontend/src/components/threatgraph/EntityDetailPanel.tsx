@@ -80,7 +80,7 @@ export function EntityDetailPanel({
   return (
     <div className="w-full md:w-96 bg-vyuh-elevated border-l border-vyuh-border-hairline flex flex-col h-full overflow-y-auto">
       {/* Header */}
-      <div className="p-4 border-b border-vyuh-border-hairline flex items-center justify-between sticky top-0 bg-vyuh-elevated/95 backdrop-blur-xs z-10">
+      <div className="p-4 border-b border-vyuh-border-hairline flex items-center justify-between sticky top-0 bg-vyuh-elevated z-10">
         <div>
           <div className="flex items-center space-x-2">
             <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded-xs bg-vyuh-surface border border-vyuh-border-hairline text-cyan-400">

@@ -209,7 +209,7 @@ export function CampaignMiniGraph({ graphData }: CampaignMiniGraphProps) {
 
       {/* Hover Tooltip */}
       {hoveredNode && (
-        <div className="absolute bottom-3 left-3 pointer-events-none p-2 bg-vyuh-elevated/95 border border-vyuh-border-hairline rounded-xs text-[11px] font-mono text-vyuh-text-primary shadow-lg max-w-xs space-y-0.5">
+        <div className="absolute bottom-3 left-3 pointer-events-none p-2 bg-vyuh-elevated/95 border border-vyuh-border-hairline rounded-xs text-[11px] font-mono text-vyuh-text-primary shadow-card max-w-xs space-y-0.5">
           <div className="flex items-center space-x-1.5">
             <span
               className="w-2 h-2 rounded-full"

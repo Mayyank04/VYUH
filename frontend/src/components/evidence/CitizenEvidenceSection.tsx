@@ -483,8 +483,8 @@ export function CitizenEvidenceSection({ reportId }: CitizenEvidenceSectionProps
 
       {/* Preview Modal */}
       {previewItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-          <div className="bg-vyuh-elevated border border-vyuh-border-hairline rounded-sm max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4">
+          <div className="bg-vyuh-elevated border border-vyuh-border-hairline rounded-sm max-w-3xl w-full max-h-[85vh] flex flex-col shadow-elevated">
             <div className="flex items-center justify-between p-4 border-b border-vyuh-border-hairline bg-vyuh-surface">
               <div className="flex items-center space-x-2">
                 <FileCheck className="w-4 h-4 text-vyuh-accent" />
@@ -544,8 +544,8 @@ export function CitizenEvidenceSection({ reportId }: CitizenEvidenceSectionProps
 
       {/* Deletion Request Modal */}
       {deletionItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-          <div className="bg-vyuh-elevated border border-vyuh-border-hairline rounded-sm max-w-md w-full p-5 space-y-4 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4">
+          <div className="bg-vyuh-elevated border border-vyuh-border-hairline rounded-sm max-w-md w-full p-5 space-y-4 shadow-elevated">
             <div className="flex items-center space-x-2 text-vyuh-verdict-critical">
               <AlertTriangle className="w-5 h-5 shrink-0" />
               <h3 className="text-xs font-mono font-bold uppercase">

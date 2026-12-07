@@ -406,7 +406,7 @@ export default function AnalystResponseDeskPage() {
                       onClick={() => selectCase(c.id)}
                       className={`w-full text-left p-3 transition-colors ${
                         selectedCase?.id === c.id
-                          ? "bg-vyuh-surface-active border-l-2 border-l-cyan-400"
+                          ? "bg-vyuh-accent-subtle text-vyuh-text-primary"
                           : "hover:bg-vyuh-surface-hover"
                       }`}
                     >

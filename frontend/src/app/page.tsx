@@ -4,10 +4,10 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { useTheme } from "@/context/ThemeContext";
+import { InteractiveProductDemo } from "@/components/demo/InteractiveProductDemo";
 import {
   AlertTriangle,
   ArrowRight,
-  CheckCircle2,
   FileCheck2,
   FileSpreadsheet,
   Gauge,
@@ -30,7 +30,7 @@ const SIX_STAGES = [
     href: "/scanner",
     icon: Search,
     description:
-      "Paste a suspicious URL or SMS/WhatsApp message into the Threat Scanner. Deterministic static rules surface phishing signals and extract defanged indicators without opening the link.",
+      "Paste a suspicious URL or SMS message into the Threat Scanner. Deterministic static rules surface phishing signals and extract defanged indicators without opening the link.",
   },
   {
     step: "02",
@@ -66,7 +66,7 @@ const SIX_STAGES = [
     href: "/analyst/risk",
     icon: Gauge,
     description:
-      "The Risk Engine computes a repeatable 0–100 score across severity, impact, exposure, and corroboration—always separating risk score from confidence and missing-data notes.",
+      "The Risk Engine computes a repeatable 0 to 100 score across severity, impact, exposure, and corroboration, always separating risk score from confidence and missing information.",
   },
   {
     step: "06",
@@ -106,13 +106,13 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-vyuh-canvas text-vyuh-text-primary flex flex-col">
       {/* Top Navigation */}
-      <header className="sticky top-0 z-40 border-b border-vyuh-border-subtle bg-vyuh-elevated/95">
+      <header className="sticky top-0 z-40 border-b border-vyuh-border-subtle bg-vyuh-elevated">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
-            <div className="h-8 w-8 rounded-md bg-vyuh-accent text-white flex items-center justify-center shadow-tactile">
+            <div className="h-8 w-8 rounded bg-vyuh-accent text-white flex items-center justify-center shadow-tactile">
               <Shield className="h-4 w-4" aria-hidden="true" />
             </div>
-            <span className="font-semibold text-base tracking-tight text-vyuh-text-primary">
+            <span className="font-serif font-semibold text-lg tracking-tight text-vyuh-text-primary">
               VYUH
             </span>
           </Link>
@@ -124,6 +124,9 @@ export default function Home() {
             <a href="#product" className="hover:text-vyuh-text-primary transition-colors">
               Product
             </a>
+            <a href="#demo" className="hover:text-vyuh-text-primary transition-colors">
+              Live demo
+            </a>
             <a href="#how-it-works" className="hover:text-vyuh-text-primary transition-colors">
               How it works
             </a>
@@ -134,7 +137,7 @@ export default function Home() {
               For analysts
             </a>
             <a href="#security-privacy" className="hover:text-vyuh-text-primary transition-colors">
-              Security &amp; privacy
+              Privacy &amp; trust
             </a>
           </nav>
 
@@ -143,7 +146,7 @@ export default function Home() {
               type="button"
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-              className="h-9 w-9 inline-flex items-center justify-center rounded-md border border-vyuh-border-hairline bg-vyuh-surface text-vyuh-text-secondary hover:text-vyuh-text-primary transition-colors"
+              className="h-9 w-9 inline-flex items-center justify-center rounded border border-vyuh-border-hairline bg-vyuh-surface text-vyuh-text-secondary hover:text-vyuh-text-primary transition-colors"
             >
               {theme === "light" ? (
                 <Moon className="h-4 w-4" aria-hidden="true" />
@@ -156,7 +159,7 @@ export default function Home() {
               {isAuthenticated && user ? (
                 <Link
                   href="/dashboard"
-                  className="h-9 inline-flex items-center gap-1.5 px-4 rounded-md bg-vyuh-accent hover:bg-vyuh-accent-hover text-white text-sm font-medium transition-colors shadow-tactile"
+                  className="h-9 inline-flex items-center gap-1.5 px-4 rounded bg-vyuh-accent hover:bg-vyuh-accent-hover text-white text-sm font-medium transition-colors shadow-tactile"
                 >
                   <span>Open Workspace</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -165,13 +168,13 @@ export default function Home() {
                 <>
                   <Link
                     href="/login"
-                    className="h-9 inline-flex items-center px-3.5 rounded-md border border-vyuh-border-hairline bg-vyuh-surface hover:bg-vyuh-surface-hover text-sm font-medium text-vyuh-text-primary transition-colors"
+                    className="h-9 inline-flex items-center px-3.5 rounded border border-vyuh-border-hairline bg-vyuh-surface hover:bg-vyuh-surface-hover text-sm font-medium text-vyuh-text-primary transition-colors"
                   >
                     Login
                   </Link>
                   <Link
                     href="/register"
-                    className="h-9 inline-flex items-center px-4 rounded-md bg-vyuh-accent hover:bg-vyuh-accent-hover text-white text-sm font-medium transition-colors shadow-tactile"
+                    className="h-9 inline-flex items-center px-4 rounded bg-vyuh-accent hover:bg-vyuh-accent-hover text-white text-sm font-medium transition-colors shadow-tactile"
                   >
                     Get started
                   </Link>
@@ -183,7 +186,7 @@ export default function Home() {
               type="button"
               onClick={() => setMobileNavOpen(!mobileNavOpen)}
               aria-label="Toggle navigation menu"
-              className="lg:hidden h-9 w-9 inline-flex items-center justify-center rounded-md border border-vyuh-border-hairline bg-vyuh-surface text-vyuh-text-secondary"
+              className="lg:hidden h-9 w-9 inline-flex items-center justify-center rounded border border-vyuh-border-hairline bg-vyuh-surface text-vyuh-text-secondary"
             >
               {mobileNavOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -196,6 +199,9 @@ export default function Home() {
               <a href="#product" onClick={() => setMobileNavOpen(false)} className="py-1.5">
                 Product
               </a>
+              <a href="#demo" onClick={() => setMobileNavOpen(false)} className="py-1.5">
+                Live demo
+              </a>
               <a href="#how-it-works" onClick={() => setMobileNavOpen(false)} className="py-1.5">
                 How it works
               </a>
@@ -206,14 +212,14 @@ export default function Home() {
                 For analysts
               </a>
               <a href="#security-privacy" onClick={() => setMobileNavOpen(false)} className="py-1.5">
-                Security &amp; privacy
+                Privacy &amp; trust
               </a>
             </nav>
             <div className="pt-2 border-t border-vyuh-border-subtle flex items-center gap-2">
               {isAuthenticated && user ? (
                 <Link
                   href="/dashboard"
-                  className="flex-1 h-10 inline-flex items-center justify-center rounded-md bg-vyuh-accent text-white text-sm font-medium"
+                  className="flex-1 h-10 inline-flex items-center justify-center rounded bg-vyuh-accent text-white text-sm font-medium"
                 >
                   Open Workspace
                 </Link>
@@ -221,13 +227,13 @@ export default function Home() {
                 <>
                   <Link
                     href="/login"
-                    className="flex-1 h-10 inline-flex items-center justify-center rounded-md border border-vyuh-border-hairline bg-vyuh-surface text-sm font-medium"
+                    className="flex-1 h-10 inline-flex items-center justify-center rounded border border-vyuh-border-hairline bg-vyuh-surface text-sm font-medium"
                   >
                     Login
                   </Link>
                   <Link
                     href="/register"
-                    className="flex-1 h-10 inline-flex items-center justify-center rounded-md bg-vyuh-accent text-white text-sm font-medium"
+                    className="flex-1 h-10 inline-flex items-center justify-center rounded bg-vyuh-accent text-white text-sm font-medium"
                   >
                     Get started
                   </Link>
@@ -241,138 +247,69 @@ export default function Home() {
       <main className="flex-1">
         {/* Hero Section */}
         <section id="product" className="border-b border-vyuh-border-subtle bg-vyuh-elevated">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-vyuh-border-hairline bg-vyuh-canvas text-xs font-medium text-vyuh-text-secondary">
-                <span className="h-2 w-2 rounded-full bg-vyuh-accent" aria-hidden="true" />
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-5 space-y-6 pt-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded border border-vyuh-border-subtle bg-vyuh-canvas text-xs font-medium text-vyuh-text-secondary">
                 <span>Unified Digital Threat Intelligence &amp; Protection</span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-vyuh-text-primary leading-[1.12]">
-                Every digital threat leaves a trail. Make it visible.
+              <h1 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-vyuh-text-primary leading-[1.1]">
+                See the threat. Understand the evidence.
               </h1>
 
-              <p className="text-base sm:text-lg text-vyuh-text-secondary leading-relaxed max-w-xl">
-                VYUH helps people identify suspicious digital activity, report incidents and connect
-                threat intelligence so investigations can protect the next potential victim.
+              <p className="text-base sm:text-lg text-vyuh-text-secondary leading-relaxed">
+                VYUH helps people examine suspicious digital activity, report online fraud and
+                connect threat indicators so analysts can investigate related incidents.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href="/scanner"
-                  className="h-11 inline-flex items-center gap-2 px-5 rounded-md bg-vyuh-accent hover:bg-vyuh-accent-hover text-white text-sm font-medium transition-colors shadow-tactile"
+                  className="h-11 inline-flex items-center gap-2 px-5 rounded bg-vyuh-accent hover:bg-vyuh-accent-hover text-white text-sm font-medium transition-colors shadow-tactile"
                 >
                   <Search className="h-4 w-4" aria-hidden="true" />
                   <span>Check a suspicious message</span>
                 </Link>
                 <a
                   href="#how-it-works"
-                  className="h-11 inline-flex items-center gap-2 px-5 rounded-md border border-vyuh-border-hairline bg-vyuh-surface hover:bg-vyuh-surface-hover text-sm font-medium text-vyuh-text-primary transition-colors"
+                  className="h-11 inline-flex items-center gap-2 px-5 rounded border border-vyuh-border-hairline bg-vyuh-surface hover:bg-vyuh-surface-hover text-sm font-medium text-vyuh-text-primary transition-colors"
                 >
-                  <span>Explore VYUH</span>
+                  <span>Explore the platform</span>
                   <ArrowRight className="h-4 w-4 text-vyuh-text-muted" aria-hidden="true" />
                 </a>
               </div>
 
               <p className="text-xs text-vyuh-text-muted">
-                Privacy-conscious &bull; Explainable heuristics &bull; Human-led response
+                Privacy-conscious analysis, explainable rules, and human-led response.
               </p>
             </div>
 
-            {/* Realistic Product Interface Preview (Explicitly Illustrative Synthetic Example) */}
-            <div className="lg:col-span-6">
-              <div className="border border-vyuh-border-hairline bg-vyuh-canvas rounded-lg shadow-elevated overflow-hidden">
-                <div className="px-4 py-2.5 border-b border-vyuh-border-subtle bg-vyuh-base flex items-center justify-between text-xs">
-                  <span className="font-medium text-vyuh-text-primary">
-                    Product Preview &mdash; Threat Analysis &amp; Graph Trail
-                  </span>
-                  <span className="font-mono text-[11px] text-vyuh-text-muted">
-                    Illustrative Synthetic Sample
-                  </span>
-                </div>
-
-                <div className="p-5 space-y-4">
-                  {/* Step 1: Message Assessment */}
-                  <div className="border border-vyuh-border-subtle bg-vyuh-surface rounded-md p-4 space-y-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-medium text-vyuh-text-secondary">
-                        1. Suspicious SMS Triage
-                      </span>
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-vyuh-severity-high-bg border border-vyuh-severity-high-border text-vyuh-severity-high">
-                        <AlertTriangle className="h-3 w-3" aria-hidden="true" />
-                        High Risk Signal
-                      </span>
-                    </div>
-                    <p className="text-xs font-mono text-vyuh-text-primary bg-vyuh-base border border-vyuh-border-subtle rounded p-2.5">
-                      &ldquo;Urgent: Your KYC will expire in 2 hours. Verify now at
-                      hxxp://verify-kyc-portal[.]example/kyc-update&rdquo;
-                    </p>
-                    <div className="flex flex-wrap gap-2 text-[11px] text-vyuh-text-secondary">
-                      <span className="px-2 py-0.5 rounded bg-vyuh-base border border-vyuh-border-subtle">
-                        Urgency pressure lure
-                      </span>
-                      <span className="px-2 py-0.5 rounded bg-vyuh-base border border-vyuh-border-subtle">
-                        KYC impersonation keyword
-                      </span>
-                      <span className="px-2 py-0.5 rounded bg-vyuh-base border border-vyuh-border-subtle">
-                        Extracted: verify-kyc-portal[.]example
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Step 2: Connected Investigation Trail */}
-                  <div className="border border-vyuh-border-subtle bg-vyuh-surface rounded-md p-4 space-y-2.5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-medium text-vyuh-text-secondary">
-                        2. ThreatGraph Cross-Incident Trail
-                      </span>
-                      <span className="text-[11px] font-mono text-vyuh-accent">
-                        Shared Pivot Detected
-                      </span>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-                      <span className="px-2.5 py-1 rounded bg-vyuh-base border border-vyuh-border-hairline text-vyuh-text-primary">
-                        VYUH-2026-DEMO01
-                      </span>
-                      <ArrowRight className="h-3.5 w-3.5 text-vyuh-text-muted" aria-hidden="true" />
-                      <span className="px-2.5 py-1 rounded bg-vyuh-accent-subtle border border-vyuh-accent/30 text-vyuh-accent font-medium">
-                        verify-kyc-portal[.]example
-                      </span>
-                      <ArrowRight className="h-3.5 w-3.5 text-vyuh-text-muted" aria-hidden="true" />
-                      <span className="px-2.5 py-1 rounded bg-vyuh-base border border-vyuh-border-hairline text-vyuh-text-primary">
-                        Campaign Review
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-vyuh-text-muted">
-                      Generic providers (e.g. gmail.com) are dampened automatically so analysts focus
-                      on high-specificity shared infrastructure.
-                    </p>
-                  </div>
-                </div>
-              </div>
+            {/* Interactive Product Demonstration */}
+            <div id="demo" className="lg:col-span-7">
+              <InteractiveProductDemo />
             </div>
           </div>
         </section>
 
-        {/* How VYUH Works: 6-Stage Storytelling */}
+        {/* How VYUH Works: 6-Stage Editorial Process */}
         <section id="how-it-works" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-8">
           <div className="max-w-2xl space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-vyuh-text-primary">
+            <h2 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-vyuh-text-primary">
               From a single suspicious message to coordinated protection
             </h2>
             <p className="text-sm sm:text-base text-vyuh-text-secondary leading-relaxed">
-              Every step preserves evidence integrity, explains why an indicator was flagged, and
+              Every stage preserves evidence integrity, explains why an indicator was flagged, and
               keeps human judgment in control.
             </p>
           </div>
 
-          <div className="border border-vyuh-border-subtle bg-vyuh-surface rounded-lg divide-y divide-vyuh-border-subtle shadow-card">
+          <div className="border border-vyuh-border-subtle bg-vyuh-surface rounded-md divide-y divide-vyuh-border-subtle shadow-card">
             {SIX_STAGES.map((stage) => {
               const Icon = stage.icon;
               return (
                 <div
                   key={stage.step}
-                  className="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-start hover:bg-vyuh-surface-hover/50 transition-colors"
+                  className="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-start hover:bg-vyuh-surface-hover/60 transition-colors"
                 >
                   <div className="md:col-span-4 flex items-start gap-3.5">
                     <span className="text-xs font-mono font-semibold text-vyuh-accent pt-1 tabular-nums">
@@ -408,18 +345,18 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Citizen & Analyst Workflows (Editorial Two-Column Split) */}
-        <section className="border-y border-vyuh-border-subtle bg-vyuh-base/60">
+        {/* Citizen & Analyst Workflows (Editorial Split) */}
+        <section className="border-y border-vyuh-border-subtle bg-vyuh-base/70">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div
               id="for-citizens"
-              className="border border-vyuh-border-subtle bg-vyuh-surface rounded-lg p-6 sm:p-8 space-y-5 shadow-card"
+              className="border border-vyuh-border-subtle bg-vyuh-surface rounded-md p-6 sm:p-8 space-y-5 shadow-card"
             >
               <div className="space-y-1.5">
                 <span className="text-xs font-semibold uppercase tracking-wider text-vyuh-accent">
                   For Citizens
                 </span>
-                <h2 className="text-xl sm:text-2xl font-semibold text-vyuh-text-primary">
+                <h2 className="font-serif text-2xl font-medium text-vyuh-text-primary">
                   Clear guidance without technical jargon
                 </h2>
                 <p className="text-sm text-vyuh-text-secondary leading-relaxed">
@@ -427,20 +364,11 @@ export default function Home() {
                   scam and wants to check it safely and report it.
                 </p>
               </div>
-              <ul className="space-y-2.5 text-sm text-vyuh-text-secondary">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-vyuh-evidence-verified shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>Check suspicious links and messages locally without opening them.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-vyuh-evidence-verified shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>Submit guided reports with automatic card and Aadhaar redaction.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-vyuh-evidence-verified shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>Upload encrypted evidence, track status, and view helpline resources.</span>
-                </li>
-              </ul>
+              <ol className="space-y-2.5 text-sm text-vyuh-text-secondary list-decimal pl-5">
+                <li>Check suspicious links and messages locally without opening them.</li>
+                <li>Submit guided reports with automatic card and Aadhaar redaction.</li>
+                <li>Upload encrypted evidence, track status, and view helpline resources.</li>
+              </ol>
               <div className="pt-2">
                 <Link
                   href="/scanner"
@@ -454,13 +382,13 @@ export default function Home() {
 
             <div
               id="for-analysts"
-              className="border border-vyuh-border-subtle bg-vyuh-surface rounded-lg p-6 sm:p-8 space-y-5 shadow-card"
+              className="border border-vyuh-border-subtle bg-vyuh-surface rounded-md p-6 sm:p-8 space-y-5 shadow-card"
             >
               <div className="space-y-1.5">
                 <span className="text-xs font-semibold uppercase tracking-wider text-vyuh-accent">
                   For Security Analysts
                 </span>
-                <h2 className="text-xl sm:text-2xl font-semibold text-vyuh-text-primary">
+                <h2 className="font-serif text-2xl font-medium text-vyuh-text-primary">
                   Explainable cross-incident investigation
                 </h2>
                 <p className="text-sm text-vyuh-text-secondary leading-relaxed">
@@ -468,20 +396,11 @@ export default function Home() {
                   custody, and deterministic campaign clustering.
                 </p>
               </div>
-              <ul className="space-y-2.5 text-sm text-vyuh-text-secondary">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-vyuh-evidence-verified shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>Explore entity relationships and shortest paths in ThreatGraph.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-vyuh-evidence-verified shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>Review, split, or merge campaign candidates with full audit trails.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-vyuh-evidence-verified shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>Coordinate Response Desk approvals, manual logs, and victim guidance.</span>
-                </li>
-              </ul>
+              <ol className="space-y-2.5 text-sm text-vyuh-text-secondary list-decimal pl-5">
+                <li>Explore entity relationships and shortest paths in ThreatGraph.</li>
+                <li>Review, split, or merge campaign candidates with full audit trails.</li>
+                <li>Coordinate Response Desk approvals, manual logs, and victim guidance.</li>
+              </ol>
               <div className="pt-2">
                 <Link
                   href="/login"
@@ -500,14 +419,14 @@ export default function Home() {
           id="security-privacy"
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 lg:grid-cols-2 gap-8"
         >
-          <div className="border border-vyuh-border-subtle bg-vyuh-surface rounded-lg p-6 space-y-4 shadow-card">
+          <div className="border border-vyuh-border-subtle bg-vyuh-surface rounded-md p-6 space-y-4 shadow-card">
             <div className="flex items-center gap-2.5">
               <Lock className="h-5 w-5 text-vyuh-accent" aria-hidden="true" />
-              <h2 className="text-lg font-semibold text-vyuh-text-primary">
+              <h2 className="font-serif text-xl font-medium text-vyuh-text-primary">
                 Privacy &amp; Security Principles
               </h2>
             </div>
-            <ul className="space-y-2.5 text-sm text-vyuh-text-secondary leading-relaxed">
+            <ul className="space-y-2.5 text-sm text-vyuh-text-secondary leading-relaxed list-disc pl-5">
               <li>
                 <strong className="text-vyuh-text-primary">Strict Role Isolation:</strong> Citizens
                 access only their own reports, evidence, and handed-off guidance.
@@ -523,7 +442,7 @@ export default function Home() {
               </li>
               <li>
                 <strong className="text-vyuh-text-primary">Explainable Assessments:</strong> Every
-                finding and risk factor cites deterministic rules—never black-box scores.
+                finding and risk factor cites deterministic rules rather than opaque scores.
               </li>
             </ul>
             <Link
@@ -535,10 +454,10 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="border border-vyuh-border-subtle bg-vyuh-base rounded-lg p-6 space-y-4">
+          <div className="border border-vyuh-border-subtle bg-vyuh-base rounded-md p-6 space-y-4">
             <div className="flex items-center gap-2.5">
               <AlertTriangle className="h-5 w-5 text-vyuh-evidence-unverified" aria-hidden="true" />
-              <h2 className="text-lg font-semibold text-vyuh-text-primary">
+              <h2 className="font-serif text-xl font-medium text-vyuh-text-primary">
                 Responsible-Use &amp; Honest Scope
               </h2>
             </div>
@@ -558,16 +477,16 @@ export default function Home() {
         </section>
 
         {/* FAQ */}
-        <section className="border-t border-vyuh-border-subtle bg-vyuh-base/40">
+        <section className="border-t border-vyuh-border-subtle bg-vyuh-base/50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-6">
-            <h2 className="text-2xl font-semibold tracking-tight text-vyuh-text-primary">
+            <h2 className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-vyuh-text-primary">
               Frequently Asked Questions
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {FAQ_ITEMS.map((item) => (
                 <div
                   key={item.q}
-                  className="border border-vyuh-border-subtle bg-vyuh-surface rounded-lg p-5 space-y-2 shadow-tactile"
+                  className="border border-vyuh-border-subtle bg-vyuh-surface rounded-md p-5 space-y-2 shadow-tactile"
                 >
                   <h3 className="text-sm font-semibold text-vyuh-text-primary">{item.q}</h3>
                   <p className="text-sm text-vyuh-text-secondary leading-relaxed">{item.a}</p>
@@ -580,7 +499,7 @@ export default function Home() {
         {/* Final CTA */}
         <section className="border-t border-vyuh-border-subtle bg-vyuh-elevated">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center space-y-5">
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-vyuh-text-primary">
+            <h2 className="font-serif text-3xl font-medium tracking-tight text-vyuh-text-primary">
               Ready to check a suspicious message or report an incident?
             </h2>
             <p className="text-sm sm:text-base text-vyuh-text-secondary max-w-xl mx-auto">
@@ -590,14 +509,14 @@ export default function Home() {
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/scanner"
-                className="h-11 inline-flex items-center gap-2 px-5 rounded-md bg-vyuh-accent hover:bg-vyuh-accent-hover text-white text-sm font-medium transition-colors shadow-tactile"
+                className="h-11 inline-flex items-center gap-2 px-5 rounded bg-vyuh-accent hover:bg-vyuh-accent-hover text-white text-sm font-medium transition-colors shadow-tactile"
               >
                 <Search className="h-4 w-4" aria-hidden="true" />
                 <span>Check a suspicious message</span>
               </Link>
               <Link
                 href="/register"
-                className="h-11 inline-flex items-center gap-2 px-5 rounded-md border border-vyuh-border-hairline bg-vyuh-surface hover:bg-vyuh-surface-hover text-sm font-medium text-vyuh-text-primary transition-colors"
+                className="h-11 inline-flex items-center gap-2 px-5 rounded border border-vyuh-border-hairline bg-vyuh-surface hover:bg-vyuh-surface-hover text-sm font-medium text-vyuh-text-primary transition-colors"
               >
                 <span>Create Citizen Account</span>
               </Link>
@@ -612,7 +531,7 @@ export default function Home() {
           <div className="flex items-center gap-2">
             <Shield className="h-4 w-4 text-vyuh-accent" aria-hidden="true" />
             <span>
-              VYUH &mdash; See the threat. Connect the evidence. Protect the next victim.
+              VYUH: See the threat. Connect the evidence. Protect the next victim.
             </span>
           </div>
           <nav aria-label="Footer links" className="flex flex-wrap items-center gap-5">
@@ -623,13 +542,13 @@ export default function Home() {
               Report Fraud
             </Link>
             <Link href="/privacy" className="hover:text-vyuh-text-primary transition-colors">
-              Privacy Charter
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-vyuh-text-primary transition-colors">
+              Terms of Service
             </Link>
             <Link href="/login" className="hover:text-vyuh-text-primary transition-colors">
               Sign In
-            </Link>
-            <Link href="/register" className="hover:text-vyuh-text-primary transition-colors">
-              Register
             </Link>
           </nav>
         </div>

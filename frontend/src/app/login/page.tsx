@@ -63,15 +63,9 @@ export default function LoginPage() {
             Sign in to track your incident reports, upload encrypted evidence, or access your
             assigned analyst investigation workspace.
           </p>
-          <ul className="space-y-2.5 text-xs text-vyuh-text-secondary pt-2">
-            <li className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-vyuh-evidence-verified shrink-0" aria-hidden="true" />
-              <span>HttpOnly server-side sessions with CSRF protection</span>
-            </li>
-            <li className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-vyuh-evidence-verified shrink-0" aria-hidden="true" />
-              <span>Role-isolated access for citizens and analysts</span>
-            </li>
+          <ul className="space-y-2 text-xs text-vyuh-text-secondary pt-2 list-disc pl-4">
+            <li>HttpOnly server-side sessions with CSRF protection</li>
+            <li>Role-isolated access for citizens and analysts</li>
           </ul>
         </div>
 

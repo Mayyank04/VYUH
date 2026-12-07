@@ -78,15 +78,9 @@ export default function RegisterPage() {
             Scan suspicious messages, submit structured fraud reports with automated sensitive-data
             redaction, and upload encrypted supporting evidence.
           </p>
-          <ul className="space-y-2.5 text-xs text-vyuh-text-secondary pt-2">
-            <li className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-vyuh-evidence-verified shrink-0" aria-hidden="true" />
-              <span>Passwords hashed with Argon2id—never stored in plaintext</span>
-            </li>
-            <li className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-vyuh-evidence-verified shrink-0" aria-hidden="true" />
-              <span>Your reports remain isolated to your account and authorized analysts</span>
-            </li>
+          <ul className="space-y-2 text-xs text-vyuh-text-secondary pt-2 list-disc pl-4">
+            <li>Passwords hashed with Argon2id and never stored in plaintext</li>
+            <li>Your reports remain isolated to your account and authorized analysts</li>
           </ul>
         </div>
 

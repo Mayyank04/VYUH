@@ -279,7 +279,7 @@ export default function AnalystRiskWorkstationPage() {
                         onClick={() => setSelected(item)}
                         className={`w-full text-left p-3 transition-colors ${
                           isSelected
-                            ? "bg-vyuh-surface-active border-l-2 border-l-cyan-400"
+                            ? "bg-vyuh-accent-subtle text-vyuh-text-primary"
                             : "hover:bg-vyuh-surface-hover"
                         }`}
                       >

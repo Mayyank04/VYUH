@@ -45,8 +45,8 @@ export function CampaignReviewModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4">
-      <div className="w-full max-w-lg bg-vyuh-elevated border border-vyuh-border-hairline rounded-sm shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4">
+      <div className="w-full max-w-lg bg-vyuh-elevated border border-vyuh-border-hairline rounded-sm shadow-elevated overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         {/* Header */}
         <div className="px-5 py-4 border-b border-vyuh-border-hairline flex items-center justify-between bg-vyuh-surface">
           <div className="flex items-center space-x-2.5">

@@ -9,7 +9,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Badge, BadgeTone } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { AlertBanner } from "@/components/ui/AlertBanner";
-import { CardSkeleton } from "@/components/ui/Skeleton";
+import { CardSkeleton, TableSkeleton } from "@/components/ui/Skeleton";
 import { useAuth } from "@/context/AuthContext";
 import { fetchMyReports, fetchAnalystQueue } from "@/lib/incidentApi";
 import { fetchCampaignStats } from "@/lib/campaignApi";
@@ -256,7 +256,7 @@ export default function DashboardPage() {
                 </div>
 
                 {loading ? (
-                  <CardSkeleton />
+                  <TableSkeleton rows={4} />
                 ) : analystQueue.length === 0 ? (
                   <EmptyState
                     icon={<ShieldAlert className="h-5 w-5" />}
@@ -409,7 +409,7 @@ export default function DashboardPage() {
                 </div>
 
                 {loading ? (
-                  <CardSkeleton />
+                  <TableSkeleton rows={3} />
                 ) : myReports.length === 0 ? (
                   <EmptyState
                     icon={<FileSpreadsheet className="h-5 w-5" />}

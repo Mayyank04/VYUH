@@ -633,7 +633,7 @@ export function ThreatGraphCanvas({
       </svg>
 
       {/* Floating Canvas Controls Toolbar */}
-      <div className="absolute bottom-4 left-4 z-10 flex items-center space-x-1.5 bg-vyuh-elevated border border-vyuh-border-hairline p-1.5 rounded-sm shadow-lg text-vyuh-text-secondary">
+      <div className="absolute bottom-4 left-4 z-10 flex items-center space-x-1.5 bg-vyuh-elevated border border-vyuh-border-hairline p-1.5 rounded-sm shadow-card text-vyuh-text-secondary">
         <button
           onClick={() => setZoom((z) => Math.min(2.8, z * 1.15))}
           className="p-1.5 hover:text-vyuh-text-primary hover:bg-vyuh-surface rounded-xs transition-colors"

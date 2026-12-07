@@ -2,7 +2,7 @@
 
 **Product:** VYUH (Unified Digital Threat Intelligence & Protection Platform)  
 **Tagline:** *See the threat. Connect the evidence. Protect the next victim.*  
-**Version:** 2.0.0 (Light-First Editorial Enterprise Security Design System)  
+**Version:** 2.1.0 (Editorial Intelligence Light-First Design System)  
 **Standard:** Antigravity Global Frontend Design Quality Standard  
 
 ---
@@ -12,10 +12,10 @@
 VYUH is a high-precision, evidence-first digital threat intelligence and cybersecurity investigation platform serving both everyday citizens and security analysts.
 
 ### Core Design Principles:
-1. **Light-First Editorial Clarity:** Uses a warm alabaster/neutral light canvas (`#f8fafc`) and crisp white surfaces (`#ffffff`) as the primary theme, paired with a full `.dark` mode (`#080c14`) toggled via `ThemeProvider`.
-2. **Evidence-First Over Decoration:** Every visual element conveys authentic operational telemetry or provides functional interaction. Decorative filler, purple gradients, glowing orbs, and fake charts are strictly forbidden.
-3. **Approachable for Citizens, Rigorous for Analysts:** Plain-language guidance for citizens; dense tabular typography (`IBM Plex Mono`) and structured graphs for analysts.
-4. **Universal Accessibility:** High-contrast text, visible focus rings (`--vyuh-border-focus`), `prefers-reduced-motion` support, and zero reliance on color alone for severity/status indicators.
+1. **Editorial Intelligence Palette:** Uses a warm mineral canvas (`#F3F1EA`), elevated ivory surfaces (`#FAF9F5`), deep mineral ink (`#202923`), secondary slate (`#626C65`), muted petrol accent (`#326C70`), and fine borders (`#DADDD4`). A restrained `.dark` mode (`#121614` / `#1F2622`) is available via `ThemeProvider`.
+2. **Typography Hierarchy:** `Newsreader` for expressive editorial headings, `IBM Plex Sans` for interface copy, and `IBM Plex Mono` strictly for technical identifiers, hashes, and forensic data.
+3. **Evidence-First Over Decoration:** No harsh gradients, pure white glare, rainbow coloring, heavy `shadow-2xl` drop shadows, glassmorphism, radial orbs, sparkle icons, or fake testimonials.
+4. **Universal Accessibility:** High-contrast text, visible focus rings (`--vyuh-border-focus`), `prefers-reduced-motion` support, layout-matched skeleton loaders, and zero reliance on color alone for severity/status indicators.
 
 ---
 

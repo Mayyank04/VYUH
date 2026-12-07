@@ -327,7 +327,7 @@ export default function AnalystCampaignWorkstationPage() {
                       onClick={() => setSelectedCampaignId(camp.id)}
                       className={`p-3 cursor-pointer transition-colors ${
                         selectedCampaignId === camp.id
-                          ? "bg-vyuh-accent-subtle/60 border-l-2 border-l-vyuh-accent"
+                          ? "bg-vyuh-accent-subtle text-vyuh-text-primary"
                           : "hover:bg-vyuh-elevated/40"
                       }`}
                     >

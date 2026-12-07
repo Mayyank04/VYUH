@@ -314,7 +314,7 @@ export default function ReportsHubPage() {
               </span>
             </div>
             <p className="leading-relaxed">
-              If you have experienced digital fraud, stay calm—fraudsters use psychological pressure to deceive victims. Submitting this report helps analyze indicators and protect others.
+              If you have experienced digital fraud, stay calm: fraudsters use psychological pressure to deceive victims. Submitting this report helps analyze indicators and protect others.
               <strong className="text-vyuh-text-primary"> Note:</strong> VYUH is an independent threat investigation platform. If you lost funds, immediately call your bank and file a complaint on the National Cybercrime Portal at <strong className="text-vyuh-accent">cybercrime.gov.in</strong> or dial <strong className="text-vyuh-accent">1930</strong>.
             </p>
           </div>
@@ -382,7 +382,7 @@ export default function ReportsHubPage() {
                     >
                       {categories.map((cat) => (
                         <option key={cat.id} value={cat.id}>
-                          {cat.title} — {cat.description.slice(0, 70)}...
+                          {cat.title}: {cat.description.slice(0, 70)}...
                         </option>
                       ))}
                     </select>

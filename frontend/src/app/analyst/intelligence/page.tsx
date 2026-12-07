@@ -434,7 +434,7 @@ export default function AnalystIntelligencePage() {
                       onClick={() => setSelectedLookup(lk)}
                       className={`w-full text-left p-3 transition-colors ${
                         selectedLookup?.id === lk.id
-                          ? "bg-vyuh-surface-active border-l-2 border-l-cyan-400"
+                          ? "bg-vyuh-accent-subtle text-vyuh-text-primary"
                           : "hover:bg-vyuh-surface-hover"
                       }`}
                     >

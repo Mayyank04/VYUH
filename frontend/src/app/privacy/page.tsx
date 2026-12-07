@@ -1,123 +1,102 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { ApplicationShell } from "@/components/ApplicationShell";
-import { Lock, ShieldCheck, Database, EyeOff, FileText, CheckCircle2 } from "lucide-react";
+import { Lock } from "lucide-react";
+
+const PRIVACY_SECTIONS = [
+  {
+    title: "1. Data Collected",
+    body: "VYUH collects only the information required to authenticate users, run threat scans, process incident reports, preserve uploaded evidence, and maintain security audit logs.",
+  },
+  {
+    title: "2. Account Information",
+    body: "Registration stores your email address, normalized email, display name, role (defaulting to citizen), and an Argon2id password hash. Plaintext passwords are never stored or logged. Session tokens are stored as SHA-256 hashes and transmitted via HttpOnly cookies.",
+  },
+  {
+    title: "3. Incident Report Information",
+    body: "Incident submissions store category, summary, timestamps, channel details, optional loss estimates, and extracted technical indicators (defanged for display).",
+  },
+  {
+    title: "4. Uploaded Evidence",
+    body: "Supporting files (such as screenshots, EML files, PDFs, or text captures) are validated by extension and magic bytes, then stored with metadata, SHA-256 digests, and an append-only chain-of-custody log.",
+  },
+  {
+    title: "5. Sensitive-Data Minimisation",
+    body: "Before incident persistence, VYUH scans text fields to redact recognized payment card numbers and Aadhaar patterns. You should still avoid entering unnecessary personal or banking secrets.",
+  },
+  {
+    title: "6. Storage and Encryption",
+    body: "Evidence files are encrypted at rest using AES-256-GCM authenticated encryption before being written to local storage (development) or private S3-compatible object storage (production).",
+  },
+  {
+    title: "7. Access Controls",
+    body: "Server-side role-based access control (RBAC) restricts citizen users to their own reports, evidence, and handed-off victim guidance.",
+  },
+  {
+    title: "8. Analyst Access",
+    body: "Authorized analysts and administrators can review submitted reports, verify evidence integrity, explore ThreatGraph relationships, review campaigns, and coordinate Response Desk cases. All privileged actions are recorded in audit logs.",
+  },
+  {
+    title: "9. External Intelligence Consent",
+    body: "External intelligence integrations (URLhaus, ThreatFox, AbuseIPDB) are disabled by default. When explicitly enabled and manually triggered by an analyst, only sanitized technical indicators are sent, never raw victim narratives.",
+  },
+  {
+    title: "10. Data Retention",
+    body: "Authenticated sessions expire after 7 days unless revoked earlier. Incident and evidence retention schedules follow the operating organization's configured retention policy ([PLACEHOLDER: Insert organization retention schedule]).",
+  },
+  {
+    title: "11. Deletion Requests",
+    body: "Citizens can submit an evidence deletion request from their report detail view. Analysts review requests while preserving audit trail integrity. Standard filesystem or object-storage deletion removes active access, but VYUH does not promise guaranteed physical media erasure across backup or cloud infrastructure.",
+  },
+  {
+    title: "12. Third-Party Infrastructure",
+    body: "When deployed to cloud infrastructure (such as Vercel for frontend delivery, a persistent Python host for the FastAPI backend, Managed PostgreSQL, and S3-compatible object storage), those infrastructure providers process encrypted or operational data under their respective security controls.",
+  },
+  {
+    title: "13. Security Limitations",
+    body: "No software system can guarantee absolute anonymity or complete immunity from compromise. Heuristic scans are not a guarantee of safety, and ThreatGraph links do not constitute legal attribution.",
+  },
+  {
+    title: "14. User Rights and Contact Process",
+    body: "You may request review, correction, or deletion of your account or evidence through your account settings or by contacting the platform operator: [PLACEHOLDER: Privacy Officer / privacy-contact@example.com].",
+  },
+];
 
 export default function PrivacyPage() {
   return (
     <ApplicationShell>
-      <div className="space-y-6 max-w-4xl mx-auto pb-8">
-        {/* Header */}
-        <div className="border border-vyuh-border-hairline bg-vyuh-elevated rounded-sm p-4 sm:p-5 space-y-1">
-          <div className="flex items-center space-x-2 text-[10px] font-mono font-bold text-vyuh-accent">
-            <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>TRANSPARENCY &amp; DATA PRIVACY CHARTER</span>
+      <div className="max-w-4xl mx-auto space-y-6 pb-10">
+        <div className="border border-vyuh-border-subtle bg-vyuh-elevated rounded-md p-5 sm:p-6 space-y-2">
+          <div className="flex items-center gap-2 text-xs font-medium text-vyuh-accent">
+            <Lock className="h-4 w-4" aria-hidden="true" />
+            <span>PRIVACY POLICY &amp; DATA MINIMISATION CHARTER</span>
           </div>
-          <h1 className="text-lg sm:text-xl font-bold tracking-tight text-vyuh-text-primary">
-            Data Minimization, Security &amp; Evidence Privacy Policy
+          <h1 className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-vyuh-text-primary">
+            How VYUH Handles Your Information
           </h1>
-          <p className="text-xs text-vyuh-text-secondary font-mono">
-            VYUH is built around privacy-conscious data handling, role isolation, and explicit consent.
+          <p className="text-sm text-vyuh-text-secondary">
+            Accurate overview of data collection, encryption, access controls, and limitations.
           </p>
         </div>
 
-        <div className="space-y-4">
-          {/* Section 1 */}
-          <div className="border border-vyuh-border-hairline bg-vyuh-surface p-5 rounded-sm space-y-2">
-            <div className="flex items-center space-x-2 text-xs font-mono font-semibold text-vyuh-text-primary">
-              <Database className="h-4 w-4 text-vyuh-accent" aria-hidden="true" />
-              <h2>1. What Data VYUH Collects &amp; Stores</h2>
-            </div>
-            <p className="text-xs text-vyuh-text-secondary leading-relaxed">
-              VYUH collects only the information needed to authenticate your account, analyze
-              submitted indicators, and preserve incident evidence:
-            </p>
-            <ul className="text-xs text-vyuh-text-secondary space-y-1.5 list-disc pl-5 font-mono">
-              <li>
-                <strong className="text-vyuh-text-primary">Account Credentials:</strong> Email
-                address, normalized email, display name, and an Argon2id password hash. Plaintext
-                passwords are never stored or logged.
-              </li>
-              <li>
-                <strong className="text-vyuh-text-primary">Server-Side Sessions:</strong> SHA-256
-                hashes of session tokens, creation timestamps, and expiration times. Raw session
-                tokens are transmitted only via HttpOnly cookies.
-              </li>
-              <li>
-                <strong className="text-vyuh-text-primary">Incident Reports:</strong> Structured
-                fraud details, timestamps, and defanged technical indicators. Payment card numbers
-                and Aadhaar patterns are scrubbed before persistence.
-              </li>
-              <li>
-                <strong className="text-vyuh-text-primary">Encrypted Evidence:</strong> Uploaded
-                screenshots, emails, and documents stored with AES-256-GCM encryption and an
-                append-only SHA-256 hash-linked custody ledger.
-              </li>
-            </ul>
-          </div>
+        <div className="border border-vyuh-border-subtle bg-vyuh-surface rounded-md divide-y divide-vyuh-border-subtle">
+          {PRIVACY_SECTIONS.map((sec) => (
+            <section key={sec.title} className="p-5 space-y-1.5">
+              <h2 className="text-sm font-semibold text-vyuh-text-primary">{sec.title}</h2>
+              <p className="text-sm text-vyuh-text-secondary leading-relaxed">{sec.body}</p>
+            </section>
+          ))}
+        </div>
 
-          {/* Section 2 */}
-          <div className="border border-vyuh-border-hairline bg-vyuh-surface p-5 rounded-sm space-y-2">
-            <div className="flex items-center space-x-2 text-xs font-mono font-semibold text-vyuh-text-primary">
-              <EyeOff className="h-4 w-4 text-vyuh-evidence-verified" aria-hidden="true" />
-              <h2>2. Who Can Access Your Data &amp; External Intelligence</h2>
-            </div>
-            <p className="text-xs text-vyuh-text-secondary leading-relaxed">
-              Citizens can view only their own incident reports, uploaded evidence, and handed-off
-              victim guidance. Authorized analysts and administrators access triage, ThreatGraph,
-              Campaign Detection, Risk Scoring, and Response Desk workflows under role-based access
-              controls and audit logging.
-            </p>
-            <p className="text-xs text-vyuh-text-secondary leading-relaxed">
-              External threat-intelligence lookups are <strong>disabled by default</strong> and
-              never run automatically. When explicitly triggered by an analyst, only sanitized
-              technical indicators are queried—never raw victim narratives or personal details.
-            </p>
-          </div>
-
-          {/* Section 3 */}
-          <div className="border border-vyuh-border-hairline bg-vyuh-surface p-5 rounded-sm space-y-2">
-            <div className="flex items-center space-x-2 text-xs font-mono font-semibold text-vyuh-text-primary">
-              <ShieldCheck className="h-4 w-4 text-vyuh-accent" aria-hidden="true" />
-              <h2>3. What Scanning Can and Cannot Establish</h2>
-            </div>
-            <p className="text-xs text-vyuh-text-secondary leading-relaxed">
-              The Threat Scanner evaluates URLs and messages locally using deterministic static
-              heuristics without opening target links. A low risk score indicates no known
-              heuristic rules matched—it is <strong>not a guarantee of safety</strong>. Similarly,
-              ThreatGraph links and campaign clusters reflect shared technical indicators for
-              analyst review, not legal attribution.
-            </p>
-          </div>
-
-          {/* Section 4 */}
-          <div className="border border-vyuh-border-hairline bg-vyuh-surface p-5 rounded-sm space-y-2">
-            <div className="flex items-center space-x-2 text-xs font-mono font-semibold text-vyuh-text-primary">
-              <FileText className="h-4 w-4 text-vyuh-text-muted" aria-hidden="true" />
-              <h2>4. Retention, Deletion Requests &amp; Honest Scope</h2>
-            </div>
-            <div className="text-xs text-vyuh-text-secondary space-y-1.5 font-mono">
-              <div className="flex items-start space-x-2">
-                <CheckCircle2 className="h-3.5 w-3.5 text-vyuh-accent shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Sessions automatically expire after 7 days unless revoked earlier.</span>
-              </div>
-              <div className="flex items-start space-x-2">
-                <CheckCircle2 className="h-3.5 w-3.5 text-vyuh-accent shrink-0 mt-0.5" aria-hidden="true" />
-                <span>
-                  Citizens can submit evidence deletion requests directly from their report detail
-                  view; analysts review requests while preserving audit trail integrity.
-                </span>
-              </div>
-              <div className="flex items-start space-x-2">
-                <CheckCircle2 className="h-3.5 w-3.5 text-vyuh-accent shrink-0 mt-0.5" aria-hidden="true" />
-                <span>
-                  VYUH does not promise absolute anonymity, guaranteed physical media erasure on
-                  shared infrastructure, or automated external takedowns.
-                </span>
-              </div>
-            </div>
-          </div>
+        <div className="text-xs text-vyuh-text-muted flex items-center justify-between pt-2">
+          <Link href="/terms" className="text-vyuh-accent hover:underline">
+            View Terms of Service
+          </Link>
+          <Link href="/" className="hover:text-vyuh-text-primary">
+            Return to Home
+          </Link>
         </div>
       </div>
     </ApplicationShell>

@@ -69,8 +69,8 @@ export function MergeEntityModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-xs p-4">
-      <div className="bg-vyuh-elevated border border-vyuh-border-hairline rounded-sm max-w-lg w-full overflow-hidden shadow-2xl flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4">
+      <div className="bg-vyuh-elevated border border-vyuh-border-hairline rounded-sm max-w-lg w-full overflow-hidden shadow-elevated flex flex-col">
         {/* Header */}
         <div className="p-4 border-b border-vyuh-border-hairline flex items-center justify-between">
           <div className="flex items-center space-x-2">

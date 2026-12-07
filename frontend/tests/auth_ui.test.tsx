@@ -66,8 +66,8 @@ describe("VYUH Phase 2 Authentication & Privacy Interface Tests", () => {
       </AuthProvider>
     );
 
-    expect(screen.getByText(/Data Minimization, Security & Evidence Privacy Policy/i)).toBeDefined();
-    expect(screen.getByText(/Who Can Access Your Data & External Intelligence/i)).toBeDefined();
-    expect(screen.getByText(/What Scanning Can and Cannot Establish/i)).toBeDefined();
+    expect(screen.getByText(/How VYUH Handles Your Information/i)).toBeDefined();
+    expect(screen.getByText(/9\. External Intelligence Consent/i)).toBeDefined();
+    expect(screen.getByText(/13\. Security Limitations/i)).toBeDefined();
   });
 });
